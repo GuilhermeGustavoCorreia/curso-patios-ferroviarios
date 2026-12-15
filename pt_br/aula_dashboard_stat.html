@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aula · Dashboard, classe Stat e Parameter Variation · Pátios Ferroviários</title>
+<link rel="icon" type="image/png" href="../../img/avatar_genoa.png">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{--navy:#1F3A5F;--navy2:#0d2240;--coral:#C2492E;--gold:#D4A23C;--cream:#F6E6B6;--ink:#2B2B2B;--muted:#6B6B6B;--accent:#00a1e0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter','Segoe UI',Tahoma,sans-serif;color:var(--ink);line-height:1.65;background:#fff;}
+  .topnav{position:fixed;top:0;left:0;right:0;height:54px;background:rgba(31,58,95,.97);backdrop-filter:blur(6px);z-index:900;display:flex;align-items:center;gap:6px;padding:0 18px;box-shadow:0 2px 10px rgba(0,0,0,.18);}
+  .topnav .brand{display:flex;align-items:center;gap:10px;margin-right:auto;}
+  .topnav .brand img{height:24px;}
+  .topnav .brand span{color:#fff;font-weight:700;font-size:.85em;letter-spacing:1px;}
+  .topnav a.navlink{color:#cdd9ea;text-decoration:none;font-size:.76em;font-weight:600;padding:7px 9px;border-radius:7px;}
+  .topnav a.navlink:hover{color:#fff;background:rgba(255,255,255,.12);}
+  .topnav .toolbtn{background:var(--gold);color:#1a1a1a;border:none;font-family:inherit;font-weight:700;font-size:.76em;padding:8px 12px;border-radius:7px;cursor:pointer;}
+  .topnav .toolbtn.ghost{background:transparent;color:#cdd9ea;border:1px solid rgba(255,255,255,.28);}
+  @media(max-width:980px){.topnav a.navlink{display:none;}}
+  .slide{min-height:100vh;padding:90px 80px 70px;display:flex;flex-direction:column;justify-content:center;border-bottom:4px solid var(--navy);position:relative;page-break-after:always;scroll-margin-top:54px;}
+  .slide-cover{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;text-align:center;}
+  .slide-cover .kicker{color:var(--gold);letter-spacing:4px;font-size:.85em;font-weight:700;margin-bottom:14px;}
+  .slide-cover h1{font-size:2.8em;font-weight:800;line-height:1.12;margin-bottom:14px;}
+  .slide-cover .sub{font-size:1.22em;font-weight:300;color:#90caf9;max-width:780px;margin:0 auto;}
+  .slide-cover .ref{margin-top:24px;font-size:.85em;color:#b0bec5;font-style:italic;}
+  .slide-cover .logos{display:flex;gap:50px;justify-content:center;align-items:center;margin-top:32px;}
+  .slide-cover .logos img{height:42px;}
+  .kicker{color:var(--gold);letter-spacing:4px;font-size:.8em;font-weight:700;margin-bottom:10px;}
+  h2.t{font-size:1.9em;color:var(--navy);margin-bottom:18px;border-bottom:3px solid var(--accent);padding-bottom:10px;}
+  h3{color:var(--navy);font-size:1.12em;margin:14px 0 8px;}
+  p,li{font-size:1.02em;color:#333;line-height:1.7;}
+  .lead{font-size:1.14em;color:#444;max-width:920px;margin-bottom:12px;}
+  ul{padding-left:22px;margin:8px 0;}
+  li{margin-bottom:6px;}
+  strong{color:var(--navy);}
+  code{background:#eef2f7;border:1px solid #dce4ef;border-radius:4px;padding:1px 6px;font-size:.9em;color:var(--coral);font-family:Consolas,Monaco,monospace;}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;}
+  .two.t{align-items:flex-start;}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  @media(max-width:860px){.two,.three{grid-template-columns:1fr;}}
+  .box{background:#f5f8fc;border:1px solid #dce4ef;border-radius:10px;padding:16px 20px;margin:10px 0;}
+  .box h3{margin-top:0;}
+  .rail-box{background:#fbeae5;border:2px solid var(--coral);border-radius:12px;padding:16px 22px;margin:12px 0;}
+  .rail-box h3{color:var(--coral);margin-top:0;}
+  .rail-box .tag{font-size:.7em;font-weight:700;letter-spacing:1px;color:#fff;background:var(--coral);padding:3px 9px;border-radius:20px;}
+  .warn{background:#fff3e0;border:2px solid #ffb74d;border-radius:12px;padding:14px 20px;margin:12px 0;}
+  .warn h3{color:#e65100;margin-top:0;}
+  .good{background:#e8f5e9;border:2px solid #66bb6a;border-radius:12px;padding:14px 20px;margin:12px 0;}
+  .good h3{color:#2e7d32;margin-top:0;}
+  .code{font-family:Consolas,Monaco,monospace;font-size:.84em;background:#1a1a2e;color:#cfe0ff;padding:14px 16px;border-radius:8px;line-height:1.6;overflow:auto;}
+  .code .c{color:#7a8aa0;}.code .k{color:#d4a23c;}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.95em;}
+  th{background:var(--navy);color:#fff;text-align:left;padding:9px 13px;}
+  td{padding:8px 13px;border-bottom:1px solid #ddd;vertical-align:top;}
+  tr:nth-child(even) td{background:#f5f8fc;}
+  .slide-num{position:absolute;bottom:20px;right:30px;font-size:.78em;color:#aaa;}
+  .slide-cover .slide-num{color:#90caf9;opacity:.5;}
+  .slide-logo-link{position:absolute;top:64px;right:30px;z-index:10;display:block;line-height:0;}
+  .slide-logo{height:28px;}
+  .footnote{font-size:.82em;color:var(--muted);margin-top:10px;}
+  body.doc .slide{min-height:auto;padding:46px 70px;justify-content:flex-start;}
+  body.doc .slide-cover{min-height:60vh;justify-content:center;}
+  body.doc .slide-num{position:static;text-align:right;margin-top:18px;}
+  @media print{.topnav{display:none!important;}.slide{min-height:auto;padding:30px 36px;border-bottom:1px solid #ccc;}.slide-num{display:none;}.slide-logo-link{top:16px;}.slide-cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;}th,.rail-box,.warn,.good{-webkit-print-color-adjust:exact;print-color-adjust:exact;}body{font-size:11px;}}
+</style>
+</head>
+<body class="aula">
+<nav class="topnav">
+  <div class="brand"><img src="../../img/avatar_genoa.png" alt="Genoa"><span>DIA 2 · DASHBOARD &amp; STAT</span></div>
+  <a class="navlink" href="#capa">Início</a>
+  <a class="navlink" href="#porque">Por código</a>
+  <a class="navlink" href="#stat">Classe Stat</a>
+  <a class="navlink" href="#dashboard">Dashboard</a>
+  <a class="navlink" href="#paramvar">Parameter Variation</a>
+  <a class="navlink" href="#maos">Mãos à obra</a>
+  <button class="toolbtn" id="modeBtn" onclick="toggleMode()">Modo: Aula</button>
+  <button class="toolbtn ghost" onclick="window.print()">Imprimir</button>
+</nav>
+
+<!-- 1 CAPA -->
+<div class="slide slide-cover" id="capa">
+  <div class="kicker">DIA 2 · FATIA 3 · KPIs</div>
+  <h1>Dashboard e estatística por código</h1>
+  <p class="sub">O pátio produz números; falta organizá-los. Uma classe Stat concentra os KPIs, o dashboard nasce de código, e o Parameter Variation varre cenários.</p>
+  <div class="ref">A classe Stat vem no repositório do curso. Prepara a análise do Dia 3.</div>
+  <div class="logos"><img src="../../img/Genoa_logo_branco.png" alt="Genoa"><img src="../../img/anylogic_white.png" alt="AnyLogic"></div>
+  <div class="slide-num">1</div>
+</div>
+
+<!-- 2 POR CÓDIGO -->
+<div class="slide" id="porque">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">UMA ESCOLHA DELIBERADA</div>
+  <h2 class="t">Por que montar o dashboard por código</h2>
+  <div class="two t">
+    <div>
+      <p class="lead">Arrastar gráficos resolve um modelo. Num projeto que evolui e roda em lote, o dashboard precisa ser <strong>reproduzível</strong>: nascer de código que você versiona e parametriza.</p>
+      <ul>
+        <li><strong>Versionável</strong>: o gráfico está no Git, não só no .alp.</li>
+        <li><strong>Parametrizável</strong>: muda o cenário, o dashboard se ajusta.</li>
+        <li><strong>Reutilizável</strong>: o mesmo painel serve ao próximo pátio.</li>
+      </ul>
+    </div>
+    <div class="good"><h3>O ganho didático</h3><p>Quem monta o dashboard por código entende <em>o que</em> está sendo medido e como. Deixa de ser um gráfico bonito e vira um instrumento que você controla.</p></div>
+  </div>
+  <div class="slide-num">2</div>
+</div>
+
+<!-- 3 CLASSE STAT -->
+<div class="slide" id="stat">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">ORIENTAÇÃO A OBJETOS NA PRÁTICA</div>
+  <h2 class="t">A classe Stat: os KPIs num lugar só</h2>
+  <div class="two t">
+    <div>
+      <p class="lead">Em vez de estatísticas espalhadas pelo modelo, uma classe concentra a coleta e o cálculo de cada indicador. Um objeto <code>Stat</code> por KPI.</p>
+      <ul>
+        <li><strong>Encapsula</strong>: a lógica de média, desvio e histograma fica dentro da classe.</li>
+        <li><strong>Reseta</strong>: entre réplicas, zera sem você caçar variável por variável.</li>
+        <li><strong>Exporta</strong>: devolve o resultado pronto para o dashboard e para o Parameter Variation.</li>
+      </ul>
+      <p class="footnote">É também a aula de classes e Helper: ver a mesma ideia servir a vários KPIs mostra o valor de encapsular.</p>
+    </div>
+    <div>
+      <div class="code"><span class="c">// um objeto Stat por indicador</span><br>Stat permanencia = <span class="k">new</span> Stat(<span style="color:#90caf9">"permanencia"</span>);<br><br><span class="c">// a cada vagão que sai do pátio</span><br>permanencia.add( tempoNoPatio );<br><br><span class="c">// no fim da réplica</span><br><span class="k">double</span> media = permanencia.mean();<br><span class="k">double</span> p95 = permanencia.percentile(95);<br>permanencia.reset();</div>
+    </div>
+  </div>
+  <div class="slide-num">3</div>
+</div>
+
+<!-- 4 DASHBOARD -->
+<div class="slide" id="dashboard">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">GRÁFICOS E TABELAS POR CÓDIGO</div>
+  <h2 class="t">O painel nasce da Stat</h2>
+  <div class="two t">
+    <div>
+      <p class="lead">Com a Stat alimentando, o dashboard vira uma vista: gráficos e tabelas criados e populados por código, lendo os mesmos objetos de KPI.</p>
+      <ul>
+        <li><strong>Gráfico por código</strong>: criar o chart e o dataset, apontar para a Stat, atualizar no evento certo.</li>
+        <li><strong>Tabela por código</strong>: throughput por produto, ocupação por linha, tempo de virador.</li>
+        <li><strong>Interface de entrada</strong>: parâmetros do cenário num painel, lidos no startup.</li>
+      </ul>
+    </div>
+    <div class="box"><h3>O que o cliente quer ver</h3><p>Trens/dia processados, ocupação das linhas, fila média na garganta, tempo no virador. Quatro números que respondem "o pátio aguenta?". O resto é diagnóstico interno.</p></div>
+  </div>
+  <p class="footnote">Elementos 3D (silos, estações, virador) entram como leitura visual; úteis na apresentação, desde que não virem o ponto C da curva de complexidade.</p>
+  <div class="slide-num">4</div>
+</div>
+
+<!-- 5 PARAMETERS VARIATION -->
+<div class="slide" id="paramvar">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">DE 1 RODADA PARA MUITAS</div>
+  <h2 class="t">Parameter Variation usando a Stat</h2>
+  <div class="two t">
+    <div>
+      <p class="lead">Uma rodada conta uma história; o cliente decide por cenários. O Parameter Variation varre combinações de parâmetros e coleta o KPI via Stat, em cada ponto.</p>
+      <ul>
+        <li>Varrer, por exemplo, nº de viradores × nº de linhas de recepção.</li>
+        <li>Em cada ponto, várias réplicas (porque agora há aleatoriedade: falhas, chegadas).</li>
+        <li>A Stat devolve média e intervalo; você monta a superfície de resposta.</li>
+      </ul>
+      <div class="rail-box"><span class="tag">ENTRA NO DIA 3</span><h3>Isto vira a recomendação</h3><p>"Com 2 viradores e 1 linha a mais, a capacidade sobe de X para Y" é a frase que o Parameter Variation produz, e que fecha a apresentação.</p></div>
+    </div>
+    <div class="warn"><h3>Atenção ao desempenho</h3><p>Varrer cenários × réplicas multiplica o tempo de execução. Se o modelo está lento, o Parameter Variation não termina a tempo. É exatamente o gargalo que o Dia 3 ataca.</p></div>
+  </div>
+  <div class="slide-num">5</div>
+</div>
+
+<!-- 6 MÃOS À OBRA -->
+<div class="slide" id="maos">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">HANDS-ON · DIA 2 (TARDE)</div>
+  <h2 class="t">Mãos à obra: medir para decidir</h2>
+  <table>
+    <tr><th>#</th><th>Passo</th><th>Resultado</th></tr>
+    <tr><td>1</td><td>Trazer a classe <code>Stat</code> do repositório e instanciar os KPIs</td><td>Coleta concentrada</td></tr>
+    <tr><td>2</td><td>Alimentar a Stat na operação (permanência, fila, virador)</td><td>Números saindo</td></tr>
+    <tr><td>3</td><td>Montar gráficos e tabelas por código, lendo a Stat</td><td>Dashboard reproduzível</td></tr>
+    <tr><td>4</td><td>Configurar um Parameter Variation usando a Stat</td><td>Varredura de cenários</td></tr>
+    <tr><td>5</td><td>Commit no AnyLogic Cloud</td><td>Versão "dashboard" publicada</td></tr>
+  </table>
+  <div class="rail-box"><span class="tag">ENTREGÁVEL</span><h3>O pátio agora se explica sozinho: KPIs, painel e uma varredura de cenários.</h3><p>Resta empacotar o que se repete (biblioteca Java) e dar o acabamento 3D.</p></div>
+  <div class="slide-num">6</div>
+</div>
+
+<!-- 7 TAKEAWAYS -->
+<div class="slide slide-cover" id="fim">
+  <div class="kicker">PARA LEVAR PARA O TECLADO</div>
+  <h1>Meça com intenção</h1>
+  <p class="sub">Dashboard por código, não arrastado · um objeto Stat por KPI · o painel lê a Stat · Parameter Variation vira recomendação · performance decide se a varredura termina.</p>
+  <div class="ref">Classe Stat: repositório do curso. Pátio: Itaguaí.</div>
+  <div class="slide-num">7</div>
+</div>
+
+<script>
+  function toggleMode(){var b=document.body,btn=document.getElementById('modeBtn');
+    if(b.classList.contains('aula')){b.classList.remove('aula');b.classList.add('doc');btn.textContent='Modo: Documento';}
+    else{b.classList.remove('doc');b.classList.add('aula');btn.textContent='Modo: Aula';}}
+  var secs=Array.from(document.querySelectorAll('.slide[id]')),lks=Array.from(document.querySelectorAll('.topnav a.navlink'));
+  function onScroll(){var pos=scrollY+120,cur=secs[0];secs.forEach(function(s){if(s.offsetTop<=pos)cur=s;});
+    lks.forEach(function(l){l.style.background=(l.getAttribute('href')==='#'+cur.id)?'rgba(255,255,255,.18)':'transparent';});}
+  addEventListener('scroll',onScroll);onScroll();
+</script>
+</body>
+</html>

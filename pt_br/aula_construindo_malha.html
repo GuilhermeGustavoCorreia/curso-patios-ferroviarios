@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aula · Construindo a malha ferroviária · Pátios Ferroviários</title>
+<link rel="icon" type="image/png" href="../../img/avatar_genoa.png">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{--navy:#1F3A5F;--navy2:#0d2240;--coral:#C2492E;--gold:#D4A23C;--cream:#F6E6B6;--ink:#2B2B2B;--muted:#6B6B6B;--accent:#00a1e0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter','Segoe UI',Tahoma,sans-serif;color:var(--ink);line-height:1.65;background:#fff;}
+
+  .topnav{position:fixed;top:0;left:0;right:0;height:54px;background:rgba(31,58,95,.97);backdrop-filter:blur(6px);z-index:900;display:flex;align-items:center;gap:6px;padding:0 18px;box-shadow:0 2px 10px rgba(0,0,0,.18);}
+  .topnav .brand{display:flex;align-items:center;gap:10px;margin-right:auto;}
+  .topnav .brand img{height:24px;}
+  .topnav .brand span{color:#fff;font-weight:700;font-size:.85em;letter-spacing:1px;}
+  .topnav a.navlink{color:#cdd9ea;text-decoration:none;font-size:.76em;font-weight:600;padding:7px 9px;border-radius:7px;}
+  .topnav a.navlink:hover{color:#fff;background:rgba(255,255,255,.12);}
+  .topnav .toolbtn{background:var(--gold);color:#1a1a1a;border:none;font-family:inherit;font-weight:700;font-size:.76em;padding:8px 12px;border-radius:7px;cursor:pointer;}
+  .topnav .toolbtn.ghost{background:transparent;color:#cdd9ea;border:1px solid rgba(255,255,255,.28);}
+  @media(max-width:980px){.topnav a.navlink{display:none;}}
+
+  .slide{min-height:100vh;padding:90px 80px 70px;display:flex;flex-direction:column;justify-content:center;border-bottom:4px solid var(--navy);position:relative;page-break-after:always;scroll-margin-top:54px;}
+  .slide-cover{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;text-align:center;}
+  .slide-cover .kicker{color:var(--gold);letter-spacing:4px;font-size:.85em;font-weight:700;margin-bottom:14px;}
+  .slide-cover h1{font-size:2.8em;font-weight:800;line-height:1.12;margin-bottom:14px;}
+  .slide-cover .sub{font-size:1.22em;font-weight:300;color:#90caf9;max-width:780px;margin:0 auto;}
+  .slide-cover .ref{margin-top:24px;font-size:.85em;color:#b0bec5;font-style:italic;}
+  .slide-cover .logos{display:flex;gap:50px;justify-content:center;align-items:center;margin-top:32px;}
+  .slide-cover .logos img{height:42px;}
+
+  .kicker{color:var(--gold);letter-spacing:4px;font-size:.8em;font-weight:700;margin-bottom:10px;}
+  h2.t{font-size:1.9em;color:var(--navy);margin-bottom:18px;border-bottom:3px solid var(--accent);padding-bottom:10px;}
+  h3{color:var(--navy);font-size:1.12em;margin:14px 0 8px;}
+  p,li{font-size:1.02em;color:#333;line-height:1.7;}
+  .lead{font-size:1.14em;color:#444;max-width:920px;margin-bottom:12px;}
+  ul{padding-left:22px;margin:8px 0;}
+  li{margin-bottom:6px;}
+  strong{color:var(--navy);}
+  code{background:#eef2f7;border:1px solid #dce4ef;border-radius:4px;padding:1px 6px;font-size:.9em;color:var(--coral);font-family:Consolas,Monaco,monospace;}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;}
+  .two.t{align-items:flex-start;}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  @media(max-width:860px){.two,.three{grid-template-columns:1fr;}}
+
+  .box{background:#f5f8fc;border:1px solid #dce4ef;border-radius:10px;padding:16px 20px;margin:10px 0;}
+  .box h3{margin-top:0;}
+  .rail-box{background:#fbeae5;border:2px solid var(--coral);border-radius:12px;padding:16px 22px;margin:12px 0;}
+  .rail-box h3{color:var(--coral);margin-top:0;}
+  .rail-box .tag{font-size:.7em;font-weight:700;letter-spacing:1px;color:#fff;background:var(--coral);padding:3px 9px;border-radius:20px;}
+  .warn{background:#fff3e0;border:2px solid #ffb74d;border-radius:12px;padding:14px 20px;margin:12px 0;}
+  .warn h3{color:#e65100;margin-top:0;}
+  .good{background:#e8f5e9;border:2px solid #66bb6a;border-radius:12px;padding:14px 20px;margin:12px 0;}
+  .good h3{color:#2e7d32;margin-top:0;}
+  .step{display:grid;grid-template-columns:34px 1fr;gap:12px;margin-bottom:10px;align-items:start;}
+  .step .h{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9em;}
+  .step p{margin:0;font-size:.98em;}
+
+  figure{margin:0;text-align:center;}
+  figure img{max-width:100%;border:1px solid #e2e7ee;border-radius:8px;background:#fff;}
+  .figcap{font-size:.8em;color:var(--muted);font-style:italic;margin-top:8px;}
+
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.95em;}
+  th{background:var(--navy);color:#fff;text-align:left;padding:9px 13px;}
+  td{padding:8px 13px;border-bottom:1px solid #ddd;vertical-align:top;}
+  tr:nth-child(even) td{background:#f5f8fc;}
+
+  .slide-num{position:absolute;bottom:20px;right:30px;font-size:.78em;color:#aaa;}
+  .slide-cover .slide-num{color:#90caf9;opacity:.5;}
+  .slide-logo-link{position:absolute;top:64px;right:30px;z-index:10;display:block;line-height:0;}
+  .slide-logo{height:28px;}
+  .footnote{font-size:.82em;color:var(--muted);margin-top:10px;}
+  .src{font-size:.72em;color:#9aa7bd;}
+
+  body.doc .slide{min-height:auto;padding:46px 70px;justify-content:flex-start;}
+  body.doc .slide-cover{min-height:60vh;justify-content:center;}
+  body.doc .slide-num{position:static;text-align:right;margin-top:18px;}
+
+  @media print{
+    .topnav{display:none!important;}
+    .slide{min-height:auto;padding:30px 36px;border-bottom:1px solid #ccc;}
+    .slide-num{display:none;}.slide-logo-link{top:16px;}
+    .slide-cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    th,.rail-box,.warn,.good{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    body{font-size:11px;}
+  }
+</style>
+</head>
+<body class="aula">
+
+<nav class="topnav">
+  <div class="brand"><img src="../../img/avatar_genoa.png" alt="Genoa"><span>DIA 1 · CONSTRUINDO A MALHA</span></div>
+  <a class="navlink" href="#capa">Início</a>
+  <a class="navlink" href="#componentes">Dois componentes</a>
+  <a class="navlink" href="#caminhos">Caminhos</a>
+  <a class="navlink" href="#fluxo">Nosso fluxo</a>
+  <a class="navlink" href="#santos">Santos</a>
+  <a class="navlink" href="#switch">Switch</a>
+  <a class="navlink" href="#ajuste">Ajuste</a>
+  <a class="navlink" href="#armadilhas">Armadilhas</a>
+  <a class="navlink" href="#maos">Mãos à obra</a>
+  <button class="toolbtn" id="modeBtn" onclick="toggleMode()">Modo: Aula</button>
+  <button class="toolbtn ghost" onclick="window.print()">Imprimir</button>
+</nav>
+
+<!-- 1 CAPA -->
+<div class="slide slide-cover" id="capa">
+  <div class="kicker">DIA 1 · FATIA 1 · MALHA</div>
+  <h1>Construindo a malha ferroviária</h1>
+  <p class="sub">Da fonte geográfica ao track do AnyLogic: importar o pátio de Itaguaí, validar switches e deixar o primeiro trem circular.</p>
+  <div class="ref">Referência: AnyLogic Rail Library, do <strong style="color:#fff;">Big Book of Simulation Modeling</strong>, cap. 9 (Borshchev). Figuras da AnyLogic, uso didático.</div>
+  <div class="logos"><img src="../../img/Genoa_logo_branco.png" alt="Genoa"><img src="../../img/anylogic_white.png" alt="AnyLogic"></div>
+  <div class="slide-num">1</div>
+</div>
+
+<!-- 2 DOIS COMPONENTES -->
+<div class="slide" id="componentes">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">O MAPA DO TERRITÓRIO</div>
+  <h2 class="t">Um modelo de rail tem dois componentes</h2>
+  <div class="two t">
+    <div>
+      <p class="lead">A Rail Library separa claramente:</p>
+      <div class="box"><h3>1. Topologia</h3><p>A geometria física: <strong>railway tracks</strong> e <strong>switches</strong> (space markup). É o "onde". <strong>É o foco desta fatia.</strong></p></div>
+      <div class="box"><h3>2. Lógica de operação</h3><p>O fluxograma de blocos que move os trens: Source, MoveTo, Couple… É o "como". Vem na próxima fatia.</p></div>
+      <p>Hoje montamos a topologia do Porto Norte a partir do pátio real de <strong>Itaguaí</strong>, que já convertemos de OSM para DXF em layers.</p>
+    </div>
+    <figure>
+      <img src="../img/anylogic_cap9/fig_9_01.png" alt="Modelo de estação ferroviária (Fig. 9.1)">
+      <div class="figcap">Fig. 9.1 (AnyLogic, Big Book cap. 9): a Rail Library roda junto com 3D e outras bibliotecas.</div>
+    </figure>
+  </div>
+  <div class="slide-num">2</div>
+</div>
+
+<!-- 3 CAMINHOS -->
+<div class="slide" id="caminhos">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">TRÊS CAMINHOS PARA A TOPOLOGIA</div>
+  <h2 class="t">Desenhar, codar ou converter</h2>
+  <div class="three">
+    <div class="box"><h3>① Desenhar à mão</h3><p>Editor gráfico: double-click para criar tracks, arrastar para curvar. Bom para pátios pequenos ou ajustes.</p></div>
+    <div class="box"><h3>② Por código</h3><p>A API <code>RailwayTrack</code> gera tracks e switches no startup. Boa quando a malha vem de dados (Exemplo 9.5).</p></div>
+    <div class="box" style="border:2px solid var(--coral);"><h3 style="color:var(--coral)">③ Converter shapefile/CAD ✦</h3><p>Importar malha existente (GIS shapefile ou CAD/DXF) e <strong>converter para track</strong>. É o nosso caminho com o Itaguaí.</p></div>
+  </div>
+  <div class="rail-box"><span class="tag">POR QUE O 3º</span><h3>A malha real já existe, e ensinar a importá-la é meio do curso</h3><p>Em vez de desenhar um pátio fictício, partimos de dados reais (OSM → DXF). O aluno sai sabendo transformar <em>qualquer</em> pátio real em modelo, que é o que um projeto de consultoria pede.</p></div>
+  <p class="src">Borshchev, Big Book cap. 9, §9.1: "se você encontra o shapefile GIS da ferrovia, pode evitar desenhar e simplesmente convertê-lo em tracks e switches do AnyLogic".</p>
+  <div class="slide-num">3</div>
+</div>
+
+<!-- 4 NOSSO FLUXO -->
+<div class="slide" id="fluxo">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">O PIPELINE DO PORTO NORTE</div>
+  <h2 class="t">De OpenStreetMap ao track, em camadas</h2>
+  <div class="two t">
+    <div>
+      <p class="lead">Já percorremos metade do caminho fora do AnyLogic. O que importamos é o pátio de Itaguaí recortado e <strong>organizado em layers</strong> (acesso, feixe, laço dos viradores, ligações).</p>
+      <div class="step"><div class="h">1</div><p>Export do OSM (overpass-turbo) → GeoJSON do pátio.</p></div>
+      <div class="step"><div class="h">2</div><p>Conversão para <strong>DXF em metros</strong>, recentrado, uma layer por tipo de via.</p></div>
+      <div class="step"><div class="h">3</div><p>Import no AnyLogic (CAD) → <strong>converter desenho para railway track</strong>.</p></div>
+      <div class="step"><div class="h">4</div><p>Validar switches gerados nas conexões e ajustar curvas.</p></div>
+      <p class="footnote">A conversão de shapefile para space markup está em <code>anylogic.help/markup/converting-shapefiles</code>. Importar o DXF em layers deixa você trabalhar uma parte do pátio por vez.</p>
+    </div>
+    <figure>
+      <img src="../projeto/cad_fonte/itaguai_layers_preview.png" alt="Pátio de Itaguaí em layers (DXF)">
+      <div class="figcap">Itaguaí recortado em layers (ACESSO_TRONCO · LACO_VIRADORES · FEIXE · LIGACAO_AMV). Nosso DXF, pronto para importar.</div>
+    </figure>
+  </div>
+  <div class="slide-num">4</div>
+</div>
+
+<!-- 5 SANTOS -->
+<div class="slide" id="santos">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">O PÁTIO DE VOCÊS</div>
+  <h2 class="t">O mesmo procedimento no Porto de Santos</h2>
+  <div class="two t">
+    <div>
+      <p class="lead">Itaguaí é o pátio do projeto, mas o caminho OSM → DXF → track serve a qualquer porto. Como a turma é de Santos, importamos também o porto de casa.</p>
+      <ul>
+        <li><strong>134 vias</strong>, 12 × 10 km: o estuário inteiro, do Saboó/Paquetá à margem esquerda (Guarujá).</li>
+        <li>As mesmas 4 layers: <code>ACESSO_TRONCO</code>, <code>FEIXE</code>, <code>LACO_VIRADORES</code>, <code>LIGACAO_AMV</code>.</li>
+        <li>Dois balões na margem esquerda e um laço no topo, prontos para virar track.</li>
+      </ul>
+      <div class="rail-box"><span class="tag">POR QUE VALE</span><h3>Reconhecer o próprio pátio muda o jogo</h3><p>Quem opera Santos vê na hora o que o modelo representa. Se a turma preferir, Santos pode até substituir Itaguaí como pátio do grupo.</p></div>
+    </div>
+    <figure>
+      <img src="../projeto/cad_fonte/santos_layers_preview.png" alt="Porto de Santos em layers (DXF)">
+      <div class="figcap">Porto de Santos recortado do OSM em 4 layers. Nosso DXF, pronto para importar (<code>santos_patio_layers.dxf</code>).</div>
+    </figure>
+  </div>
+  <div class="slide-num">5</div>
+</div>
+
+<!-- 6 SWITCH -->
+<div class="slide" id="switch">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">A PEÇA QUE O IMPORT GERA SOZINHO</div>
+  <h2 class="t">Anatomia de um switch (e por que validar)</h2>
+  <div class="two t">
+    <figure>
+      <svg viewBox="0 0 420 300" role="img" aria-label="Anatomia de um switch ferroviário">
+        <line x1="40" y1="170" x2="210" y2="170" stroke="#1F3A5F" stroke-width="6"/>
+        <line x1="210" y1="170" x2="392" y2="92" stroke="#1F3A5F" stroke-width="6"/>
+        <line x1="210" y1="170" x2="392" y2="232" stroke="#1F3A5F" stroke-width="6"/>
+        <path d="M172,170 A38,38 0 0 1 240,154" fill="none" stroke="#D4A23C" stroke-width="3"/>
+        <path d="M172,170 A38,38 0 0 0 240,186" fill="none" stroke="#D4A23C" stroke-width="3"/>
+        <path d="M250,150 A44,44 0 0 1 250,190" fill="none" stroke="#9aa7bd" stroke-width="2" stroke-dasharray="3 3"/>
+        <circle cx="210" cy="170" r="9" fill="#C2492E"/>
+        <text x="204" y="214" text-anchor="middle" font-size="12.5" font-weight="700" fill="#C2492E">AMV (switch)</text>
+        <text x="58" y="160" font-size="12.5" font-weight="700" fill="#1F3A5F">trilho A</text>
+        <text x="330" y="78" font-size="12.5" font-weight="700" fill="#1F3A5F">trilho B</text>
+        <text x="330" y="250" font-size="12.5" font-weight="700" fill="#1F3A5F">trilho C</text>
+        <text x="86" y="112" font-size="11.5" font-weight="700" fill="#b57f17">ângulo obtuso</text>
+        <line x1="150" y1="118" x2="196" y2="150" stroke="#D4A23C" stroke-width="1.2"/>
+        <text x="86" y="238" font-size="11.5" font-weight="700" fill="#b57f17">ângulo obtuso</text>
+        <line x1="150" y1="232" x2="196" y2="192" stroke="#D4A23C" stroke-width="1.2"/>
+        <text x="300" y="174" font-size="10.5" fill="#6B6B6B">agudo</text>
+      </svg>
+      <div class="figcap">Adaptado da Fig. 9.2 (AnyLogic): o switch nasce de três pontas de trilho, com dois ângulos obtusos entre elas.</div>
+    </figure>
+    <div>
+      <p class="lead">Switches são criados <strong>automaticamente</strong> quando tracks se conectam, inclusive no import. Mas o seu DXF precisa respeitar duas regras:</p>
+      <ul>
+        <li>Cada switch tem <strong>exatamente três</strong> pontas de track.</li>
+        <li>Entre as três pontas, deve haver <strong>exatamente dois ângulos obtusos</strong> (e um agudo): é por eles que o switch decide a rota passante e a desviante.</li>
+      </ul>
+      <div class="warn"><h3>Implicação no import</h3><p>Se a geometria importada tiver junções com ângulos ruins (muito agudos) ou mais de três pontas no mesmo ponto, o switch não se forma como esperado. Por isso validamos e ajustamos depois de importar: a layer <code>LIGACAO_AMV</code> do Itaguaí é onde isso acontece.</p></div>
+    </div>
+  </div>
+  <div class="slide-num">6</div>
+</div>
+
+<!-- 7 AJUSTE -->
+<div class="slide" id="ajuste">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">POLINDO A GEOMETRIA IMPORTADA</div>
+  <h2 class="t">Curvas, retas e pontos exatos</h2>
+  <div class="three">
+    <figure><img src="../img/anylogic_cap9/fig_9_04.png" alt="Curvar segmento (Fig. 9.4)"><div class="figcap">Fig. 9.4: curvar um segmento com guias.</div></figure>
+    <figure><img src="../img/anylogic_cap9/fig_9_06.png" alt="Curvar segmento linear (Fig. 9.6)"><div class="figcap">Fig. 9.6: suavizar um trecho reto.</div></figure>
+    <figure><img src="../img/diag_position_on_track.png" alt="Position on Track (PT-BR)"><div class="figcap">Position on Track: o ponto exato na via, medido do início do trilho (adaptado da Fig. 9.10).</div></figure>
+  </div>
+  <div class="two t" style="margin-top:10px;">
+    <div class="box"><h3>Curvar / retificar</h3><p>Após importar, segmentos podem precisar de suavização. <strong>Edit Using Guiding Lines</strong> curva um trecho reto; <strong>Make Segment Linear</strong> retifica uma curva. O OSM costuma trazer muitos vértices, então vale simplificar.</p></div>
+    <div class="box"><h3>Position on Track</h3><p>Define o <strong>ponto exato</strong> na via onde algo acontece: a parada no virador, no silo, o ponto de desacoplamento. É o elemento que ancora a lógica de operação à geometria.</p></div>
+  </div>
+  <div class="slide-num">7</div>
+</div>
+
+<!-- 8 ARMADILHAS -->
+<div class="slide" id="armadilhas">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">O QUE O IMPORT NÃO RESOLVE POR VOCÊ</div>
+  <h2 class="t">Armadilhas da malha importada</h2>
+  <div class="two t">
+    <div class="warn"><h3>Cuidado</h3><ul>
+      <li><strong>Cruzamentos sem switch.</strong> A Rail Library detecta colisão <em>em switches</em>, mas <strong>não</strong> detecta dois tracks que se cruzam sem um switch. Colisão nesses pontos é responsabilidade sua.</li>
+      <li><strong>Ângulos ruins</strong> em junções → switch não se forma (ver slide anterior).</li>
+      <li><strong>Excesso de vértices</strong> do OSM → malha pesada e difícil de editar; simplifique.</li>
+      <li><strong>Escala/unidade</strong> errada no DXF → tracks com comprimento irreal. (O nosso já sai em metros, recentrado.)</li>
+    </ul></div>
+    <div class="good"><h3>Boa prática ao importar</h3><ul>
+      <li>Importe <strong>por layer</strong>; comece pelo tronco/acesso, depois feixes, depois laço.</li>
+      <li>Rode cedo com <strong>1 trem</strong> para flagrar junções quebradas.</li>
+      <li>Marque os <strong>Position on Track</strong> dos pontos operacionais (virador, silo) logo após a malha fechar.</li>
+      <li>Commit na nuvem assim que a malha estiver navegável.</li>
+    </ul></div>
+  </div>
+  <p class="src">Borshchev, Big Book cap. 9, §9.1: a biblioteca não detecta cruzamentos de tracks sem switch; evitar colisões nesses pontos é responsabilidade do usuário.</p>
+  <div class="slide-num">8</div>
+</div>
+
+<!-- 9 MÃOS À OBRA -->
+<div class="slide" id="maos">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">HANDS-ON · FATIA 1</div>
+  <h2 class="t">Mãos à obra: a malha de Itaguaí</h2>
+  <table>
+    <tr><th>#</th><th>Passo</th><th>Resultado</th></tr>
+    <tr><td>1</td><td>Importar o <code>itaguai_patio_layers.dxf</code> no editor gráfico (CAD)</td><td>Desenho com as 4 layers visível</td></tr>
+    <tr><td>2</td><td>Converter desenho → <strong>railway track</strong>, layer por layer</td><td>Tracks de verdade (não linhas)</td></tr>
+    <tr><td>3</td><td>Validar os <strong>switches</strong> gerados nas conexões; ajustar ângulos/curvas</td><td>Malha coerente, sem junções quebradas</td></tr>
+    <tr><td>4</td><td>Marcar <strong>Position on Track</strong> nos laços (viradores) e acesso</td><td>Âncoras para a lógica de operação</td></tr>
+    <tr><td>5</td><td><code>TrainSource → TrainMoveTo → TrainDispose</code>: 1 trem circula</td><td>Fatia 1 "roda"</td></tr>
+    <tr><td>6</td><td>Commit no AnyLogic Cloud</td><td>Versão "malha" publicada</td></tr>
+  </table>
+  <div class="rail-box"><span class="tag">ENTREGÁVEL</span><h3>Ao fim desta fatia, 1 trem circula pela malha real de Itaguaí, na nuvem.</h3><p>A próxima fatia entra na lógica de operação (Exemplos 9.1–9.3): chegada, movimento seguro, couple/decouple e virador.</p></div>
+  <div class="slide-num">9</div>
+</div>
+
+<!-- 10 TAKEAWAYS -->
+<div class="slide slide-cover" id="fim">
+  <div class="kicker">PARA LEVAR PARA O TECLADO</div>
+  <h1>Topologia primeiro, e do real</h1>
+  <p class="sub">Converter &gt; desenhar · validar os switches que o import gera · ancorar com Position on Track · cuidado com cruzamentos sem switch · 1 trem circula antes de complicar.</p>
+  <div class="ref">Referência: AnyLogic Big Book, cap. 9 §9.1. Figuras da AnyLogic. Pátio: Itaguaí (OSM → DXF, Genoa).</div>
+  <div class="slide-num">10</div>
+</div>
+
+<script>
+  function toggleMode(){
+    var b=document.body,btn=document.getElementById('modeBtn');
+    if(b.classList.contains('aula')){b.classList.remove('aula');b.classList.add('doc');btn.textContent='Modo: Documento';}
+    else{b.classList.remove('doc');b.classList.add('aula');btn.textContent='Modo: Aula';}
+  }
+  var secs=Array.from(document.querySelectorAll('.slide[id]')),lks=Array.from(document.querySelectorAll('.topnav a.navlink'));
+  function onScroll(){var pos=scrollY+120,cur=secs[0];secs.forEach(function(s){if(s.offsetTop<=pos)cur=s;});
+    lks.forEach(function(l){l.style.background=(l.getAttribute('href')==='#'+cur.id)?'rgba(255,255,255,.18)':'transparent';});}
+  addEventListener('scroll',onScroll);onScroll();
+</script>
+</body>
+</html>

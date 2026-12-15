@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aula · Estruturando o projeto de simulação · Pátios Ferroviários</title>
+<link rel="icon" type="image/png" href="../../img/avatar_genoa.png">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{--navy:#1F3A5F;--navy2:#0d2240;--coral:#C2492E;--gold:#D4A23C;--cream:#F6E6B6;--ink:#2B2B2B;--muted:#6B6B6B;--accent:#00a1e0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter','Segoe UI',Tahoma,sans-serif;color:var(--ink);line-height:1.65;background:#fff;}
+
+  .topnav{position:fixed;top:0;left:0;right:0;height:54px;background:rgba(31,58,95,.97);backdrop-filter:blur(6px);z-index:900;display:flex;align-items:center;gap:6px;padding:0 18px;box-shadow:0 2px 10px rgba(0,0,0,.18);}
+  .topnav .brand{display:flex;align-items:center;gap:10px;margin-right:auto;}
+  .topnav .brand img{height:24px;}
+  .topnav .brand span{color:#fff;font-weight:700;font-size:.85em;letter-spacing:1px;}
+  .topnav a.navlink{color:#cdd9ea;text-decoration:none;font-size:.76em;font-weight:600;padding:7px 9px;border-radius:7px;}
+  .topnav a.navlink:hover{color:#fff;background:rgba(255,255,255,.12);}
+  .topnav .toolbtn{background:var(--gold);color:#1a1a1a;border:none;font-family:inherit;font-weight:700;font-size:.76em;padding:8px 12px;border-radius:7px;cursor:pointer;}
+  .topnav .toolbtn.ghost{background:transparent;color:#cdd9ea;border:1px solid rgba(255,255,255,.28);}
+  @media(max-width:980px){.topnav a.navlink{display:none;}}
+
+  .slide{min-height:100vh;padding:90px 80px 70px;display:flex;flex-direction:column;justify-content:center;border-bottom:4px solid var(--navy);position:relative;page-break-after:always;scroll-margin-top:54px;}
+  .slide-cover{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;text-align:center;}
+  .slide-cover .kicker{color:var(--gold);letter-spacing:4px;font-size:.85em;font-weight:700;margin-bottom:14px;}
+  .slide-cover h1{font-size:2.8em;font-weight:800;line-height:1.12;margin-bottom:14px;}
+  .slide-cover .sub{font-size:1.22em;font-weight:300;color:#90caf9;max-width:780px;margin:0 auto;}
+  .slide-cover .ref{margin-top:24px;font-size:.85em;color:#b0bec5;font-style:italic;}
+  .slide-cover .logos{display:flex;gap:50px;justify-content:center;align-items:center;margin-top:32px;}
+  .slide-cover .logos img{height:42px;}
+
+  .kicker{color:var(--gold);letter-spacing:4px;font-size:.8em;font-weight:700;margin-bottom:10px;}
+  h2.t{font-size:1.95em;color:var(--navy);margin-bottom:18px;border-bottom:3px solid var(--accent);padding-bottom:10px;}
+  h3{color:var(--navy);font-size:1.13em;margin:14px 0 8px;}
+  p,li{font-size:1.03em;color:#333;line-height:1.7;}
+  .lead{font-size:1.15em;color:#444;max-width:920px;margin-bottom:12px;}
+  ul{padding-left:22px;margin:8px 0;}
+  li{margin-bottom:6px;}
+  strong{color:var(--navy);}
+  code{background:#eef2f7;border:1px solid #dce4ef;border-radius:4px;padding:1px 6px;font-size:.92em;color:var(--coral);font-family:Consolas,Monaco,monospace;}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;}
+  .two.t{align-items:flex-start;}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  @media(max-width:860px){.two,.three{grid-template-columns:1fr;}}
+
+  .box{background:#f5f8fc;border:1px solid #dce4ef;border-radius:10px;padding:16px 20px;margin:10px 0;}
+  .box h3{margin-top:0;}
+  .quote{background:#fff;border-left:5px solid var(--gold);padding:12px 20px;margin:14px 0;font-size:1.08em;color:#33405a;font-style:italic;}
+  .quote .who{display:block;margin-top:6px;font-size:.78em;color:var(--muted);font-style:normal;}
+  .rail-box{background:#fbeae5;border:2px solid var(--coral);border-radius:12px;padding:16px 22px;margin:12px 0;}
+  .rail-box h3{color:var(--coral);margin-top:0;}
+  .rail-box .tag{font-size:.7em;font-weight:700;letter-spacing:1px;color:#fff;background:var(--coral);padding:3px 9px;border-radius:20px;}
+  .warn{background:#fff3e0;border:2px solid #ffb74d;border-radius:12px;padding:14px 20px;margin:12px 0;}
+  .warn h3{color:#e65100;margin-top:0;}
+  .good{background:#e8f5e9;border:2px solid #66bb6a;border-radius:12px;padding:14px 20px;margin:12px 0;}
+  .good h3{color:#2e7d32;margin-top:0;}
+
+  figure{margin:0;text-align:center;}
+  figure img{max-width:100%;border:1px solid #e2e7ee;border-radius:8px;background:#fff;}
+  .figcap{font-size:.82em;color:var(--muted);font-style:italic;margin-top:8px;}
+  svg{max-width:100%;height:auto;}
+
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.95em;}
+  th{background:var(--navy);color:#fff;text-align:left;padding:9px 13px;}
+  td{padding:8px 13px;border-bottom:1px solid #ddd;vertical-align:top;}
+  tr:nth-child(even) td{background:#f5f8fc;}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;}
+  .chip{font-size:.82em;font-weight:700;padding:6px 12px;border-radius:30px;background:#eef3fa;color:var(--navy);border:1px solid #d6e0ee;}
+
+  .slide-num{position:absolute;bottom:20px;right:30px;font-size:.78em;color:#aaa;}
+  .slide-cover .slide-num{color:#90caf9;opacity:.5;}
+  .slide-logo-link{position:absolute;top:64px;right:30px;z-index:10;display:block;line-height:0;}
+  .slide-logo{height:28px;}
+  .footnote{font-size:.82em;color:var(--muted);margin-top:10px;}
+
+  body.doc .slide{min-height:auto;padding:46px 70px;justify-content:flex-start;}
+  body.doc .slide-cover{min-height:60vh;justify-content:center;}
+  body.doc .slide-num{position:static;text-align:right;margin-top:18px;}
+
+  @media print{
+    .topnav{display:none!important;}
+    .slide{min-height:auto;padding:30px 36px;border-bottom:1px solid #ccc;}
+    .slide-num{display:none;}.slide-logo-link{top:16px;}
+    .slide-cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    th,.rail-box,.warn,.good{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    body{font-size:11px;}
+  }
+</style>
+</head>
+<body class="aula">
+
+<nav class="topnav">
+  <div class="brand"><img src="../../img/avatar_genoa.png" alt="Genoa"><span>DIA 1 · ESTRUTURANDO O PROJETO</span></div>
+  <a class="navlink" href="#capa">Início</a>
+  <a class="navlink" href="#premissa">Premissa</a>
+  <a class="navlink" href="#escopo">Escopo</a>
+  <a class="navlink" href="#agentes">Agentes</a>
+  <a class="navlink" href="#codigo">Bloco×código</a>
+  <a class="navlink" href="#dados">Dados</a>
+  <a class="navlink" href="#incremental">Build</a>
+  <a class="navlink" href="#mudanca">Mudança</a>
+  <a class="navlink" href="#projeto">3 dias</a>
+  <button class="toolbtn" id="modeBtn" onclick="toggleMode()">Modo: Aula</button>
+  <button class="toolbtn ghost" onclick="window.print()">Imprimir</button>
+</nav>
+
+<!-- 1 CAPA -->
+<div class="slide slide-cover" id="capa">
+  <div class="kicker">DIA 1 · BLOCO DE ABERTURA</div>
+  <h1>Estruturando o projeto de simulação</h1>
+  <p class="sub">Vocês já sabem simular. Num pátio ferroviário, o desafio é outro: manter um modelo grande organizado, evolutivo e sob controle, do briefing à nuvem.</p>
+  <div class="ref">Linguagem comum: <strong style="color:#fff;">Modelagem e Simulação de Eventos Discretos</strong>, 5ª ed., o livro que você recebe. Aqui vamos além do método: como <em>arquitetar</em> o projeto.</div>
+  <div class="logos"><img src="../../img/Genoa_logo_branco.png" alt="Genoa"><img src="../../img/anylogic_white.png" alt="AnyLogic"></div>
+  <div class="slide-num">1</div>
+</div>
+
+<!-- 2 PREMISSA -->
+<div class="slide" id="premissa">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">DE ONDE PARTIMOS</div>
+  <h2 class="t">O método vocês já conhecem. O risco é estrutural.</h2>
+  <div class="two t">
+    <div>
+      <p class="lead">Não vamos revisar o ciclo de um estudo de simulação (concepção, implementação, análise); vocês vivem isso. Fica aqui só como <strong>linguagem comum</strong> e para lembrar que ele é <strong>iterativo</strong> (note que o diagrama é um <em>ciclo</em>, não uma fila).</p>
+      <p>Em projeto avançado, o que faz o estudo descarrilar raramente é desconhecer o método. É o <strong>modelo virar espaguete</strong>: lógica espalhada, dados no meio do código, um <code>Main</code> de 3.000 linhas que ninguém ousa mexer. Quando o escopo muda, e vai mudar, o custo explode.</p>
+      <div class="good"><h3>O objetivo deste bloco</h3><p>Sair daqui com <strong>decisões de arquitetura</strong> tomadas antes do primeiro bloco arrastado: escopo, decomposição em agentes, onde mora o código, como entram os dados e como construir em fatias.</p></div>
+    </div>
+    <figure>
+      <img src="../img/msed_metodologia.png" alt="Ciclo da metodologia de simulação (Fig. 1.6 do livro)">
+      <div class="figcap">O ciclo do estudo de simulação. Fig. 1.6 (Chwif), MSED 5ª ed. Linguagem comum, não novidade.</div>
+    </figure>
+  </div>
+  <div class="slide-num">2</div>
+</div>
+
+<!-- 3 ESCOPO / COMPLEXIDADE -->
+<div class="slide" id="escopo">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">A PRIMEIRA DECISÃO DE ARQUITETURA</div>
+  <h2 class="t">Escopo × nível de detalhe é decisão de projeto</h2>
+  <div class="two t">
+    <figure>
+      <img src="../img/msed_curva_complexidade.png" alt="Curva acurácia versus complexidade (Fig. 3.19 do livro)">
+      <div class="figcap">Acurácia × complexidade. Fig. 3.19 (adap. Robinson, 2013), MSED §3.8.</div>
+    </figure>
+    <div>
+      <p class="lead">Vocês conhecem a curva: passado o ponto <strong>A</strong>, cada incremento de detalhe rende pouca acurácia; em <strong>C</strong>, a acurácia <em>piora</em> (detalhe sem dado que o sustente vira premissa errada). Na prática, a questão é <strong>onde gastar detalhe neste pátio</strong>.</p>
+      <div class="rail-box"><span class="tag">DECISÃO NO PORTO NORTE</span>
+        <h3>Em que nível modelar?</h3>
+        <ul>
+          <li>Trem como <strong>agente único</strong> ou composição com cada <strong>vagão</strong> como agente? (animação × custo computacional)</li>
+          <li>Modelar cada <strong>AMV</strong> e sinal, ou abstrair a garganta como recurso com capacidade?</li>
+          <li>Virador: tempo fixo, distribuição, ou submodelo detalhado?</li>
+        </ul>
+        <p>Cada escolha é um ponto na curva, e define quanto código você vai escrever. Escolha consciente, ligada ao objetivo (capacidade), não por reflexo.</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">3</div>
+</div>
+
+<!-- 4 ARQUITETURA DE AGENTES -->
+<div class="slide" id="agentes">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">DECOMPOSIÇÃO</div>
+  <h2 class="t">Arquitetura de agentes: separar responsabilidades</h2>
+  <div class="two">
+    <div>
+      <p class="lead">Antes dos blocos, decida <strong>quem é agente e quem faz o quê</strong>. Um modelo bem decomposto isola mudanças e fica legível.</p>
+      <ul>
+        <li><strong>Main</strong>: orquestra o pátio, lê dados e dispara experimentos. Não acumula lógica de domínio.</li>
+        <li><strong>Pátio</strong>: a malha, os recursos (linhas, viradores) e as regras de circulação e reserva.</li>
+        <li><strong>Trem</strong>: agente com estado (origem, produto, composição) e comportamento; carrega seus vagões.</li>
+        <li><strong>Locomotiva e Produto</strong>: entidades próprias quando o objetivo exige distingui-las.</li>
+      </ul>
+      <p class="footnote">Regra prática: cada responsabilidade em um lugar só. Se a mesma regra aparece em dois agentes, ela quer virar um método (ou uma classe Helper).</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 420 330" role="img" aria-label="Arquitetura de agentes do modelo">
+        <rect x="120" y="14" width="180" height="52" rx="9" fill="#1F3A5F"/>
+        <text x="210" y="38" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">Main</text>
+        <text x="210" y="55" text-anchor="middle" fill="#9fc0e8" font-size="10">orquestra · dados · experimentos</text>
+        <line x1="210" y1="66" x2="210" y2="92" stroke="#9aa7bd" stroke-width="2"/>
+        <rect x="110" y="92" width="200" height="48" rx="9" fill="#1565c0"/>
+        <text x="210" y="113" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">Pátio (Yard)</text>
+        <text x="210" y="129" text-anchor="middle" fill="#cfe0ff" font-size="9.5">malha · recursos · reserva de linha</text>
+        <line x1="160" y1="140" x2="120" y2="176" stroke="#9aa7bd" stroke-width="2"/>
+        <line x1="260" y1="140" x2="300" y2="176" stroke="#9aa7bd" stroke-width="2"/>
+        <rect x="40" y="176" width="160" height="46" rx="9" fill="#6a4ea3"/>
+        <text x="120" y="196" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Trem</text>
+        <text x="120" y="212" text-anchor="middle" fill="#e7ddf5" font-size="9.5">estado · composição</text>
+        <rect x="232" y="176" width="150" height="46" rx="9" fill="#2e7d32"/>
+        <text x="307" y="196" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Locomotiva</text>
+        <text x="307" y="212" text-anchor="middle" fill="#dcefdd" font-size="9.5">tração · manobra</text>
+        <line x1="120" y1="222" x2="120" y2="252" stroke="#9aa7bd" stroke-width="2"/>
+        <rect x="55" y="252" width="130" height="40" rx="9" fill="#C2492E"/>
+        <text x="120" y="277" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Vagão (×n)</text>
+        <rect x="232" y="252" width="150" height="40" rx="9" fill="#f0f3f8" stroke="#cdd9ea"/>
+        <text x="307" y="270" text-anchor="middle" fill="#1F3A5F" font-size="11" font-weight="700">Helper / Stat</text>
+        <text x="307" y="284" text-anchor="middle" fill="#6B6B6B" font-size="9">utilitários · KPIs</text>
+        <text x="210" y="318" text-anchor="middle" fill="#6B6B6B" font-size="10" font-style="italic">cada caixa = uma responsabilidade isolada</text>
+      </svg>
+    </div>
+  </div>
+  <div class="slide-num">4</div>
+</div>
+
+<!-- 5 BLOCO X CODIGO -->
+<div class="slide" id="codigo">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">ESTRATÉGIA</div>
+  <h2 class="t">Bloco ou código? E onde o código mora</h2>
+  <div class="two t">
+    <div>
+      <h3>Quando descer para o Java</h3>
+      <p>O fluxograma de blocos é ótimo para o <em>fluxo</em>. Mas quando a lógica vira "se a linha X estiver livre e o produto for Y, reserve a rota Z" espalhada em dezenas de condições, o diagrama atrapalha mais que ajuda. Aí, código concentra a regra e fica testável.</p>
+      <div class="warn"><h3>Sintoma de alerta</h3><p>Um bloco <code>SelectOutput</code> aninhado em outro <code>SelectOutput</code> com condições longas: provavelmente é um método Java esperando para nascer.</p></div>
+    </div>
+    <div>
+      <h3>Onde o código vive (não espalhe)</h3>
+      <ul>
+        <li><strong>No agente certo</strong>: regra do trem no <code>Trem</code>, regra de pátio no <code>Pátio</code>.</li>
+        <li><strong>Classe Helper</strong>: utilitários puros, sem estado, reutilizáveis.</li>
+        <li><strong>Classe Stat</strong>: coleta e cálculo de KPIs num lugar só (vem no repositório do curso).</li>
+        <li><strong>Biblioteca Java (.jar)</strong>: o que se repete entre projetos (ex.: agente relógio) vira biblioteca importável.</li>
+      </ul>
+      <div class="good"><h3>Princípio</h3><p>Lógica de domínio em código nomeado e localizável &gt; lógica escondida em propriedades de blocos.</p></div>
+    </div>
+  </div>
+  <p class="footnote">Estes temas voltam no Dia 2 (Collections, classe Stat, biblioteca Java); aqui tratamos só a decisão de <em>arquitetura</em>.</p>
+  <div class="slide-num">5</div>
+</div>
+
+<!-- 6 DADOS -->
+<div class="slide" id="dados">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">ARQUITETURA DE DADOS</div>
+  <h2 class="t">Separe dados de lógica e escolha a estrutura certa</h2>
+  <div class="two t">
+    <div>
+      <p class="lead">Dado de entrada não se hardcoda no meio da lógica. Ele entra por <strong>banco interno ou JSON</strong>, parametrizado, para que trocar um cenário não exija mexer no modelo.</p>
+      <div class="rail-box"><span class="tag">CONECTA COM O CURVEBALL</span><h3>O "arquivo de chegadas" vai chegar sujo</h3><p>Inconsistências, faltantes, formatos misturados. Uma camada de entrada bem isolada deixa você tratar o dado <strong>antes</strong> de ele virar trem, sem caçar referência espalhada pelo modelo.</p></div>
+    </div>
+    <div>
+      <h3>A Collection certa para cada papel</h3>
+      <table>
+        <tr><th>Papel no pátio</th><th>Estrutura</th></tr>
+        <tr><td>Fila de trens aguardando linha</td><td><code>Queue</code> / <code>LinkedList</code></td></tr>
+        <tr><td>Linha por nome/ID → objeto</td><td><code>Map&lt;String,RailwayTrack&gt;</code></td></tr>
+        <tr><td>Conjunto de linhas reservadas</td><td><code>Set</code></td></tr>
+        <tr><td>Agenda de chegadas ordenada</td><td><code>List</code> ordenada / <code>TreeMap</code></td></tr>
+      </table>
+      <p class="footnote">A escolha da estrutura é decisão de arquitetura: afeta clareza <em>e</em> desempenho (tema do Dia 3).</p>
+    </div>
+  </div>
+  <div class="slide-num">6</div>
+</div>
+
+<!-- 7 CONSTRUÇÃO INCREMENTAL -->
+<div class="slide" id="incremental">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">COMO CONSTRUIR</div>
+  <h2 class="t">Fatias verticais que rodam, em vez de big bang</h2>
+  <p class="lead">Em vez de montar tudo e rezar no fim, cada etapa entrega uma <strong>fatia que roda fim-a-fim</strong> e sobe para a nuvem. Você verifica e valida continuamente, e nunca fica com um modelo quebrado por muito tempo.</p>
+  <svg viewBox="0 0 900 150" role="img" aria-label="Construção incremental em fatias">
+    <defs><marker id="a2" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#1F3A5F"/></marker></defs>
+    <g font-size="12" font-weight="700" text-anchor="middle">
+      <rect x="10" y="40" width="190" height="64" rx="10" fill="#1565c0"/><text x="105" y="66" fill="#fff">1 · Malha roda</text><text x="105" y="86" fill="#cfe0ff" font-size="10" font-weight="400">CAD/Itaguaí → track → 1 trem circula</text>
+      <rect x="234" y="40" width="190" height="64" rx="10" fill="#6a4ea3"/><text x="329" y="66" fill="#fff">2 · Operação roda</text><text x="329" y="86" fill="#e7ddf5" font-size="10" font-weight="400">chega · reserva · vira · expede</text>
+      <rect x="458" y="40" width="190" height="64" rx="10" fill="#2e7d32"/><text x="553" y="66" fill="#fff">3 · Dados+KPIs</text><text x="553" y="86" fill="#dcefdd" font-size="10" font-weight="400">JSON/BD · dashboard · Stat</text>
+      <rect x="682" y="40" width="200" height="64" rx="10" fill="#C2492E"/><text x="782" y="66" fill="#fff">4 · Análise</text><text x="782" y="86" fill="#f6ddd4" font-size="10" font-weight="400">Param. Variation · recomendações</text>
+    </g>
+    <path d="M200,72 L232,72" stroke="#1F3A5F" stroke-width="2.5" marker-end="url(#a2)"/>
+    <path d="M424,72 L456,72" stroke="#1F3A5F" stroke-width="2.5" marker-end="url(#a2)"/>
+    <path d="M648,72 L680,72" stroke="#1F3A5F" stroke-width="2.5" marker-end="url(#a2)"/>
+    <g font-size="10" fill="#6B6B6B" text-anchor="middle"><text x="105" y="128">☁ commit</text><text x="329" y="128">☁ commit</text><text x="553" y="128">☁ commit</text><text x="782" y="128">☁ commit</text></g>
+  </svg>
+  <p class="footnote">Cada fatia é uma versão verificável na nuvem (Git + AnyLogic Cloud). Se algo quebra, você sabe exatamente em qual fatia.</p>
+  <div class="slide-num">7</div>
+</div>
+
+<!-- 8 PROJETAR PARA MUDANÇA -->
+<div class="slide" id="mudanca">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">A PARTE QUE SEPARA O PROJETO BOM</div>
+  <h2 class="t">Projete para a mudança, porque ela vem</h2>
+  <p class="lead">O livro lembra que o estudo é iterativo, em <strong>espiral</strong>, especialmente em sistemas novos, sem dados reais. Num projeto real isso vira <strong>mudança de escopo no meio</strong>. Modelo bem estruturado absorve; mal estruturado quebra.</p>
+  <div class="three">
+    <div class="box"><h3>Curveball 1 · dados sujos</h3><p>Camada de entrada isolada → você trata o dado sem tocar na lógica.</p></div>
+    <div class="box"><h3>Curveball 2 · 2º produto / nova linha</h3><p>Produto parametrizado e malha em layers → estende sem reescrever.</p></div>
+    <div class="box"><h3>Curveball 3 · desempenho</h3><p>Lógica concentrada e Collections certas → refatora um ponto, não o modelo todo.</p></div>
+  </div>
+  <div class="good"><h3>Três princípios que pagam a conta na hora da mudança</h3><p><strong>Parametrize</strong> (nada de números mágicos no código) · <strong>generalize</strong> (tipos e listas em vez de casos fixos) · <strong>isole o que muda</strong> (o volátil em um lugar só).</p></div>
+  <p class="footnote">A espiral é do próprio livro (MSED §1.6); Robinson (2004) entra pela ênfase na não-linearidade.</p>
+  <div class="slide-num">8</div>
+</div>
+
+<!-- 9 ARMADILHAS -->
+<div class="slide" id="armadilhas">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">ARMADILHAS DE PROJETO GRANDE</div>
+  <h2 class="t">O que costuma derrubar um modelo avançado</h2>
+  <div class="two">
+    <div class="warn"><h3>Evite</h3><ul>
+      <li><strong>Detalhe prematuro</strong> (ponto C da curva) antes de ter dado que o sustente.</li>
+      <li><strong>Main monolítico</strong>: toda a lógica num agente só.</li>
+      <li><strong>Hardcode</strong> de dados e parâmetros no meio do fluxo.</li>
+      <li><strong>Sem versionamento</strong>: nada de "modelo_final_v7_real.alp".</li>
+      <li><strong>Dívida de desempenho</strong> ignorada até a véspera da apresentação.</li>
+    </ul></div>
+    <div class="good"><h3>Faça</h3><ul>
+      <li>Comece simples; só detalhe o que move o KPI do objetivo.</li>
+      <li>Decomponha em agentes com responsabilidade única.</li>
+      <li>Dados por fora (JSON/BD), parametrizados.</li>
+      <li><strong>Git</strong> desde a primeira fatia; commit na nuvem a cada etapa.</li>
+      <li>Meça desempenho cedo; escolha Collections com intenção.</li>
+    </ul></div>
+  </div>
+  <div class="slide-num">9</div>
+</div>
+
+<!-- 10 NO PROJETO / 3 DIAS -->
+<div class="slide" id="projeto">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">DO PLANO AO TECLADO</div>
+  <h2 class="t">A estrutura aplicada aos seus 3 dias</h2>
+  <table>
+    <tr><th>Fatia</th><th>O que estrutura</th><th>Curveball</th></tr>
+    <tr><td><strong>1 · Malha</strong> (Dia 1)</td><td>Import Itaguaí (CAD/layers) → track; agentes Trem/Pátio; 1 trem circula</td><td>—</td></tr>
+    <tr><td><strong>2 · Operação</strong> (Dia 1–2)</td><td>Blocos + código de circulação, reserva, virador; decisão bloco×código</td><td>dados sujos</td></tr>
+    <tr><td><strong>3 · Dados+KPIs</strong> (Dia 2)</td><td>Entrada JSON/BD, Collections, dashboard, classe Stat, biblioteca Java</td><td>2º produto / nova linha</td></tr>
+    <tr><td><strong>4 · Análise</strong> (Dia 3)</td><td>Parameter Variation, Python/IA, recomendações na nuvem</td><td>desempenho</td></tr>
+  </table>
+  <div class="rail-box"><span class="tag">FECHANDO</span><h3>Planejar aqui é barato; refatorar depois é caro</h3><p>As decisões deste bloco (escopo, agentes, onde mora o código, dados por fora, build em fatias) são o que vai te deixar absorver as mudanças sem perder a apresentação do Dia 3.</p></div>
+  <div class="slide-num">10</div>
+</div>
+
+<!-- 11 TAKEAWAYS -->
+<div class="slide slide-cover" id="fim">
+  <div class="kicker">PARA LEVAR PARA O TECLADO</div>
+  <h1>Arquitete antes de arrastar</h1>
+  <p class="sub">Escopo consciente · agentes com responsabilidade única · código localizável · dados por fora · build em fatias que rodam · projete para a mudança.</p>
+  <div class="ref">Linguagem comum no livro: MSED 5ª ed. §1.6 (ciclo), §3.8 (complexidade). O resto é engenharia de projeto.</div>
+  <div class="slide-num">11</div>
+</div>
+
+<script>
+  function toggleMode(){
+    var b=document.body,btn=document.getElementById('modeBtn');
+    if(b.classList.contains('aula')){b.classList.remove('aula');b.classList.add('doc');btn.textContent='Modo: Documento';}
+    else{b.classList.remove('doc');b.classList.add('aula');btn.textContent='Modo: Aula';}
+  }
+  var secs=Array.from(document.querySelectorAll('.slide[id]')),lks=Array.from(document.querySelectorAll('.topnav a.navlink'));
+  function onScroll(){var pos=scrollY+120,cur=secs[0];secs.forEach(function(s){if(s.offsetTop<=pos)cur=s;});
+    lks.forEach(function(l){l.style.background=(l.getAttribute('href')==='#'+cur.id)?'rgba(255,255,255,.18)':'transparent';});}
+  addEventListener('scroll',onScroll);onScroll();
+</script>
+</body>
+</html>

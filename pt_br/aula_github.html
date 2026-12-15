@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aula · GitHub e controle de versões · Pátios Ferroviários</title>
+<link rel="icon" type="image/png" href="../../img/avatar_genoa.png">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{--navy:#1F3A5F;--navy2:#0d2240;--coral:#C2492E;--gold:#D4A23C;--cream:#F6E6B6;--ink:#2B2B2B;--muted:#6B6B6B;--accent:#00a1e0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter','Segoe UI',Tahoma,sans-serif;color:var(--ink);line-height:1.65;background:#fff;}
+  .topnav{position:fixed;top:0;left:0;right:0;height:54px;background:rgba(31,58,95,.97);backdrop-filter:blur(6px);z-index:900;display:flex;align-items:center;gap:6px;padding:0 18px;box-shadow:0 2px 10px rgba(0,0,0,.18);}
+  .topnav .brand{display:flex;align-items:center;gap:10px;margin-right:auto;}
+  .topnav .brand img{height:24px;}
+  .topnav .brand span{color:#fff;font-weight:700;font-size:.85em;letter-spacing:1px;}
+  .topnav a.navlink{color:#cdd9ea;text-decoration:none;font-size:.76em;font-weight:600;padding:7px 9px;border-radius:7px;}
+  .topnav a.navlink:hover{color:#fff;background:rgba(255,255,255,.12);}
+  .topnav .toolbtn{background:var(--gold);color:#1a1a1a;border:none;font-family:inherit;font-weight:700;font-size:.76em;padding:8px 12px;border-radius:7px;cursor:pointer;}
+  .topnav .toolbtn.ghost{background:transparent;color:#cdd9ea;border:1px solid rgba(255,255,255,.28);}
+  @media(max-width:980px){.topnav a.navlink{display:none;}}
+  .slide{min-height:100vh;padding:90px 80px 70px;display:flex;flex-direction:column;justify-content:center;border-bottom:4px solid var(--navy);position:relative;page-break-after:always;scroll-margin-top:54px;}
+  .slide-cover{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;text-align:center;}
+  .slide-cover .kicker{color:var(--gold);letter-spacing:4px;font-size:.85em;font-weight:700;margin-bottom:14px;}
+  .slide-cover h1{font-size:2.8em;font-weight:800;line-height:1.12;margin-bottom:14px;}
+  .slide-cover .sub{font-size:1.22em;font-weight:300;color:#90caf9;max-width:780px;margin:0 auto;}
+  .slide-cover .ref{margin-top:24px;font-size:.85em;color:#b0bec5;font-style:italic;}
+  .slide-cover .logos{display:flex;gap:50px;justify-content:center;align-items:center;margin-top:32px;}
+  .slide-cover .logos img{height:42px;}
+  .kicker{color:var(--gold);letter-spacing:4px;font-size:.8em;font-weight:700;margin-bottom:10px;}
+  h2.t{font-size:1.9em;color:var(--navy);margin-bottom:18px;border-bottom:3px solid var(--accent);padding-bottom:10px;}
+  h3{color:var(--navy);font-size:1.12em;margin:14px 0 8px;}
+  p,li{font-size:1.02em;color:#333;line-height:1.7;}
+  .lead{font-size:1.14em;color:#444;max-width:920px;margin-bottom:12px;}
+  ul{padding-left:22px;margin:8px 0;}
+  li{margin-bottom:6px;}
+  strong{color:var(--navy);}
+  code{background:#eef2f7;border:1px solid #dce4ef;border-radius:4px;padding:1px 6px;font-size:.9em;color:var(--coral);font-family:Consolas,Monaco,monospace;}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;}
+  .two.t{align-items:flex-start;}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  @media(max-width:860px){.two,.three{grid-template-columns:1fr;}}
+  .box{background:#f5f8fc;border:1px solid #dce4ef;border-radius:10px;padding:16px 20px;margin:10px 0;}
+  .box h3{margin-top:0;}
+  .rail-box{background:#fbeae5;border:2px solid var(--coral);border-radius:12px;padding:16px 22px;margin:12px 0;}
+  .rail-box h3{color:var(--coral);margin-top:0;}
+  .rail-box .tag{font-size:.7em;font-weight:700;letter-spacing:1px;color:#fff;background:var(--coral);padding:3px 9px;border-radius:20px;}
+  .warn{background:#fff3e0;border:2px solid #ffb74d;border-radius:12px;padding:14px 20px;margin:12px 0;}
+  .warn h3{color:#e65100;margin-top:0;}
+  .good{background:#e8f5e9;border:2px solid #66bb6a;border-radius:12px;padding:14px 20px;margin:12px 0;}
+  .good h3{color:#2e7d32;margin-top:0;}
+  .code{font-family:Consolas,Monaco,monospace;font-size:.86em;background:#1a1a2e;color:#cfe0ff;padding:14px 16px;border-radius:8px;line-height:1.7;}
+  .code .c{color:#7a8aa0;}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.95em;}
+  th{background:var(--navy);color:#fff;text-align:left;padding:9px 13px;}
+  td{padding:8px 13px;border-bottom:1px solid #ddd;vertical-align:top;}
+  tr:nth-child(even) td{background:#f5f8fc;}
+  figure{margin:0;text-align:center;}
+  .figcap{font-size:.8em;color:var(--muted);font-style:italic;margin-top:8px;}
+  svg{max-width:100%;height:auto;}
+  .slide-num{position:absolute;bottom:20px;right:30px;font-size:.78em;color:#aaa;}
+  .slide-cover .slide-num{color:#90caf9;opacity:.5;}
+  .slide-logo-link{position:absolute;top:64px;right:30px;z-index:10;display:block;line-height:0;}
+  .slide-logo{height:28px;}
+  .footnote{font-size:.82em;color:var(--muted);margin-top:10px;}
+  .src{font-size:.72em;color:#9aa7bd;}
+  body.doc .slide{min-height:auto;padding:46px 70px;justify-content:flex-start;}
+  body.doc .slide-cover{min-height:60vh;justify-content:center;}
+  body.doc .slide-num{position:static;text-align:right;margin-top:18px;}
+  @media print{.topnav{display:none!important;}.slide{min-height:auto;padding:30px 36px;border-bottom:1px solid #ccc;}.slide-num{display:none;}.slide-logo-link{top:16px;}.slide-cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;}th,.rail-box,.warn,.good{-webkit-print-color-adjust:exact;print-color-adjust:exact;}body{font-size:11px;}}
+</style>
+</head>
+<body class="aula">
+<nav class="topnav">
+  <div class="brand"><img src="../../img/avatar_genoa.png" alt="Genoa"><span>DIA 1 · GITHUB</span></div>
+  <a class="navlink" href="#capa">Início</a>
+  <a class="navlink" href="#porque">Por quê</a>
+  <a class="navlink" href="#arvore">A árvore</a>
+  <a class="navlink" href="#anylogic">No AnyLogic</a>
+  <a class="navlink" href="#github">GitHub</a>
+  <a class="navlink" href="#maos">Mãos à obra</a>
+  <button class="toolbtn" id="modeBtn" onclick="toggleMode()">Modo: Aula</button>
+  <button class="toolbtn ghost" onclick="window.print()">Imprimir</button>
+</nav>
+
+<!-- 1 CAPA -->
+<div class="slide slide-cover" id="capa">
+  <div class="kicker">DIA 1 · SETUP &amp; COLABORAÇÃO</div>
+  <h1>GitHub e controle de versões</h1>
+  <p class="sub">O material do curso vive no GitHub, e o seu modelo também vai. Versionar é o que deixa a cada fatia voltar atrás sem medo e trabalhar em equipe.</p>
+  <div class="ref">Base: módulo de versionamento do treinamento avançado da Genoa + Git no AnyLogic (anylogic.help/advanced/teamwork/git).</div>
+  <div class="logos"><img src="../../img/Genoa_logo_branco.png" alt="Genoa"><img src="../../img/anylogic_white.png" alt="AnyLogic"></div>
+  <div class="slide-num">1</div>
+</div>
+
+<!-- 2 POR QUÊ -->
+<div class="slide" id="porque">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">MOTIVAÇÃO</div>
+  <h2 class="t">Por que versionar o modelo</h2>
+  <div class="two t">
+    <div>
+      <p class="lead">Um sistema de controle de versões guarda o <strong>histórico</strong> do desenvolvimento: versões, modificações e responsáveis. E é o que permite trabalhar em paralelo.</p>
+      <ul>
+        <li><strong>Histórico</strong>: toda mudança fica registrada; dá para voltar a qualquer ponto.</li>
+        <li><strong>Trabalho em paralelo</strong>: várias pessoas no mesmo modelo, com <em>merge</em> das versões.</li>
+        <li><strong>Autoria</strong>: quem mudou o quê, e quando.</li>
+      </ul>
+    </div>
+    <div class="rail-box"><span class="tag">NO CURSO</span><h3>Nada de "modelo_final_v7_real.alp"</h3><p>O material e o seu projeto vivem no GitHub. Cada aluno clona o repositório do curso e sobe suas versões. A cada fatia, um commit; ao fim do bloco, push.</p></div>
+  </div>
+  <div class="slide-num">2</div>
+</div>
+
+<!-- 3 A ÁRVORE -->
+<div class="slide" id="arvore">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">O MODELO MENTAL</div>
+  <h2 class="t">Uma árvore de branches e commits</h2>
+  <div class="two t">
+    <div>
+      <p class="lead">No Git, o código é uma <strong>árvore</strong>: cada <strong>commit</strong> é um ponto salvo; um <strong>branch</strong> é uma linha de trabalho; o <strong>merge</strong> junta de volta.</p>
+      <ul>
+        <li><strong>Commit</strong>: uma fotografia do projeto num instante, com mensagem.</li>
+        <li><strong>Branch</strong>: uma ramificação para uma funcionalidade, sem mexer no principal.</li>
+        <li><strong>Merge</strong>: traz o branch concluído de volta ao principal.</li>
+      </ul>
+    </div>
+    <figure>
+      <svg viewBox="0 0 420 220" role="img" aria-label="Árvore de branches e commits">
+        <line x1="20" y1="150" x2="400" y2="150" stroke="#1F3A5F" stroke-width="3"/>
+        <text x="20" y="175" font-size="11" fill="#6B6B6B">main</text>
+        <circle cx="70" cy="150" r="9" fill="#1F3A5F"/><circle cx="150" cy="150" r="9" fill="#1F3A5F"/>
+        <circle cx="300" cy="150" r="9" fill="#1F3A5F"/><circle cx="380" cy="150" r="9" fill="#2e7d32"/>
+        <path d="M150,150 C200,150 200,70 250,70" fill="none" stroke="#C2492E" stroke-width="3"/>
+        <line x1="250" y1="70" x2="330" y2="70" stroke="#C2492E" stroke-width="3"/>
+        <path d="M330,70 C370,70 350,150 380,150" fill="none" stroke="#C2492E" stroke-width="3"/>
+        <circle cx="250" cy="70" r="9" fill="#C2492E"/><circle cx="330" cy="70" r="9" fill="#C2492E"/>
+        <text x="236" y="52" font-size="11" fill="#C2492E" font-weight="700">branch "virador"</text>
+        <text x="352" y="138" font-size="10" fill="#2e7d32" font-weight="700">merge</text>
+        <text x="30" y="205" font-size="10" fill="#6B6B6B" font-style="italic">tempo →</text>
+      </svg>
+      <div class="figcap">Pontos = commits; a linha de cima = um branch; o verde = o merge de volta ao main.</div>
+    </figure>
+  </div>
+  <div class="slide-num">3</div>
+</div>
+
+<!-- 4 NO ANYLOGIC -->
+<div class="slide" id="anylogic">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">DICAS PRÁTICAS</div>
+  <h2 class="t">Git com AnyLogic, sem dor</h2>
+  <div class="two t">
+    <div class="warn"><h3>Onde dá conflito</h3><ul>
+      <li>Duas pessoas no <strong>mesmo agente</strong> ao mesmo tempo: evite dividir por agente.</li>
+      <li><strong>Action charts</strong> costumam dar problema no merge; prefira código.</li>
+      <li>O <code>.alp</code> é grande; mudanças concorrentes são difíceis de reconciliar.</li>
+    </ul></div>
+    <div class="good"><h3>Rotina que funciona</h3><ul>
+      <li>Um <strong>branch por funcionalidade</strong>, curto (uma fatia).</li>
+      <li><strong>Pull</strong> no principal antes de criar um branch novo.</li>
+      <li><strong>Push</strong> sempre que fizer merge de volta.</li>
+      <li>Commits pequenos, com mensagem clara ("malha Itaguaí convertida").</li>
+    </ul></div>
+  </div>
+  <p class="src">O AnyLogic tem integração Git nativa (anylogic.help/advanced/teamwork/git). Dicas do módulo de versionamento do treinamento avançado da Genoa.</p>
+  <div class="slide-num">4</div>
+</div>
+
+<!-- 5 GITHUB -->
+<div class="slide" id="github">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">DO LOCAL AO REMOTO</div>
+  <h2 class="t">Git é local; GitHub é o remoto</h2>
+  <div class="two t">
+    <div>
+      <p class="lead">O <strong>Git</strong> fica na sua máquina: cada projeto é um repositório local. Para compartilhar, você precisa de um <strong>servidor remoto</strong>, e o mais popular é o <strong>GitHub</strong>.</p>
+      <ul>
+        <li>Acesso pelo site ou pelo <strong>GitHub Desktop</strong> (cliente gráfico).</li>
+        <li>Alternativas ao Desktop: GitKraken, Sublime Merge, VS Code.</li>
+        <li>No AnyLogic Cloud publicamos o modelo rodando; no GitHub, o projeto versionado. São complementares.</li>
+      </ul>
+    </div>
+    <div class="box"><h3>Glossário mínimo</h3>
+      <table>
+        <tr><td><code>repositório</code></td><td>pasta do projeto, local ou remota (nuvem)</td></tr>
+        <tr><td><code>clone</code></td><td>copiar um repositório remoto para a máquina</td></tr>
+        <tr><td><code>commit</code></td><td>salvar um ponto com mensagem</td></tr>
+        <tr><td><code>push / pull</code></td><td>enviar / trazer mudanças do remoto</td></tr>
+        <tr><td><code>merge</code></td><td>juntar um branch de volta</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="slide-num">5</div>
+</div>
+
+<!-- 6 MÃOS À OBRA -->
+<div class="slide" id="maos">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">HANDS-ON · DIA 1 (SETUP)</div>
+  <h2 class="t">Mãos à obra: clonar o repositório do curso</h2>
+  <table>
+    <tr><th>#</th><th>Passo</th><th>Resultado</th></tr>
+    <tr><td>1</td><td>Criar/usar a conta no GitHub; instalar GitHub Desktop (ou usar o Git do AnyLogic)</td><td>Ambiente pronto</td></tr>
+    <tr><td>2</td><td><code>clone</code> do repositório do curso (material, classe Stat, dados)</td><td>Projeto na máquina</td></tr>
+    <tr><td>3</td><td>Criar seu branch de trabalho</td><td>Espaço seu, sem mexer no principal</td></tr>
+    <tr><td>4</td><td>Primeiro <code>commit</code> + <code>push</code> ao fim da fatia da malha</td><td>Versão "malha" versionada</td></tr>
+  </table>
+  <div class="rail-box"><span class="tag">RITUAL DO CURSO</span><h3>A cada fatia, um commit; ao fim do bloco, push para o remoto.</h3><p>No AnyLogic Cloud publica o modelo rodando; no GitHub guarda o histórico. Dois destinos, um ritmo.</p></div>
+  <div class="slide-num">6</div>
+</div>
+
+<!-- 7 TAKEAWAYS -->
+<div class="slide slide-cover" id="fim">
+  <div class="kicker">PARA LEVAR PARA O TECLADO</div>
+  <h1>Versione desde a primeira fatia</h1>
+  <p class="sub">Commit é ponto salvo, branch é linha de trabalho, merge junta de volta · branch curto, pull antes, push depois · evite o mesmo agente a dois · Git é local, GitHub é o remoto.</p>
+  <div class="ref">Base: treinamento avançado Genoa + Git no AnyLogic. Repositório do curso no GitHub.</div>
+  <div class="slide-num">7</div>
+</div>
+
+<script>
+  function toggleMode(){var b=document.body,btn=document.getElementById('modeBtn');
+    if(b.classList.contains('aula')){b.classList.remove('aula');b.classList.add('doc');btn.textContent='Modo: Documento';}
+    else{b.classList.remove('doc');b.classList.add('aula');btn.textContent='Modo: Aula';}}
+  var secs=Array.from(document.querySelectorAll('.slide[id]')),lks=Array.from(document.querySelectorAll('.topnav a.navlink'));
+  function onScroll(){var pos=scrollY+120,cur=secs[0];secs.forEach(function(s){if(s.offsetTop<=pos)cur=s;});
+    lks.forEach(function(l){l.style.background=(l.getAttribute('href')==='#'+cur.id)?'rgba(255,255,255,.18)':'transparent';});}
+  addEventListener('scroll',onScroll);onScroll();
+</script>
+</body>
+</html>

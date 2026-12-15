@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aula · Apresentação final na nuvem · Pátios Ferroviários</title>
+<link rel="icon" type="image/png" href="../../img/avatar_genoa.png">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{--navy:#1F3A5F;--navy2:#0d2240;--coral:#C2492E;--gold:#D4A23C;--cream:#F6E6B6;--ink:#2B2B2B;--muted:#6B6B6B;--accent:#00a1e0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter','Segoe UI',Tahoma,sans-serif;color:var(--ink);line-height:1.65;background:#fff;}
+  .topnav{position:fixed;top:0;left:0;right:0;height:54px;background:rgba(31,58,95,.97);backdrop-filter:blur(6px);z-index:900;display:flex;align-items:center;gap:6px;padding:0 18px;box-shadow:0 2px 10px rgba(0,0,0,.18);}
+  .topnav .brand{display:flex;align-items:center;gap:10px;margin-right:auto;}
+  .topnav .brand img{height:24px;}
+  .topnav .brand span{color:#fff;font-weight:700;font-size:.85em;letter-spacing:1px;}
+  .topnav a.navlink{color:#cdd9ea;text-decoration:none;font-size:.76em;font-weight:600;padding:7px 9px;border-radius:7px;}
+  .topnav a.navlink:hover{color:#fff;background:rgba(255,255,255,.12);}
+  .topnav .toolbtn{background:var(--gold);color:#1a1a1a;border:none;font-family:inherit;font-weight:700;font-size:.76em;padding:8px 12px;border-radius:7px;cursor:pointer;}
+  .topnav .toolbtn.ghost{background:transparent;color:#cdd9ea;border:1px solid rgba(255,255,255,.28);}
+  @media(max-width:980px){.topnav a.navlink{display:none;}}
+  .slide{min-height:100vh;padding:90px 80px 70px;display:flex;flex-direction:column;justify-content:center;border-bottom:4px solid var(--navy);position:relative;page-break-after:always;scroll-margin-top:54px;}
+  .slide-cover{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;text-align:center;}
+  .slide-cover .kicker{color:var(--gold);letter-spacing:4px;font-size:.85em;font-weight:700;margin-bottom:14px;}
+  .slide-cover h1{font-size:2.8em;font-weight:800;line-height:1.12;margin-bottom:14px;}
+  .slide-cover .sub{font-size:1.22em;font-weight:300;color:#90caf9;max-width:780px;margin:0 auto;}
+  .slide-cover .ref{margin-top:24px;font-size:.85em;color:#b0bec5;font-style:italic;}
+  .slide-cover .logos{display:flex;gap:50px;justify-content:center;align-items:center;margin-top:32px;}
+  .slide-cover .logos img{height:42px;}
+  .kicker{color:var(--gold);letter-spacing:4px;font-size:.8em;font-weight:700;margin-bottom:10px;}
+  h2.t{font-size:1.9em;color:var(--navy);margin-bottom:18px;border-bottom:3px solid var(--accent);padding-bottom:10px;}
+  h3{color:var(--navy);font-size:1.12em;margin:14px 0 8px;}
+  p,li{font-size:1.02em;color:#333;line-height:1.7;}
+  .lead{font-size:1.14em;color:#444;max-width:920px;margin-bottom:12px;}
+  ul{padding-left:22px;margin:8px 0;}
+  li{margin-bottom:6px;}
+  strong{color:var(--navy);}
+  code{background:#eef2f7;border:1px solid #dce4ef;border-radius:4px;padding:1px 6px;font-size:.9em;color:var(--coral);font-family:Consolas,Monaco,monospace;}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;}
+  .two.t{align-items:flex-start;}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  @media(max-width:860px){.two,.three{grid-template-columns:1fr;}}
+  .box{background:#f5f8fc;border:1px solid #dce4ef;border-radius:10px;padding:16px 20px;margin:10px 0;}
+  .box h3{margin-top:0;}
+  .num-card{background:#f5f8fc;border:1px solid #dce4ef;border-radius:12px;padding:16px 18px 16px 62px;position:relative;margin:8px 0;}
+  .num-card .n{position:absolute;left:14px;top:16px;width:36px;height:36px;border-radius:50%;background:var(--gold);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;}
+  .num-card h3{margin:0 0 4px;}
+  .num-card p{margin:0;font-size:.96em;}
+  .rail-box{background:#fbeae5;border:2px solid var(--coral);border-radius:12px;padding:16px 22px;margin:12px 0;}
+  .rail-box h3{color:var(--coral);margin-top:0;}
+  .rail-box .tag{font-size:.7em;font-weight:700;letter-spacing:1px;color:#fff;background:var(--coral);padding:3px 9px;border-radius:20px;}
+  .good{background:#e8f5e9;border:2px solid #66bb6a;border-radius:12px;padding:14px 20px;margin:12px 0;}
+  .good h3{color:#2e7d32;margin-top:0;}
+  .quote{background:#fff;border-left:5px solid var(--gold);padding:12px 20px;margin:14px 0;font-size:1.08em;color:#33405a;font-style:italic;}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.95em;}
+  th{background:var(--navy);color:#fff;text-align:left;padding:9px 13px;}
+  td{padding:8px 13px;border-bottom:1px solid #ddd;vertical-align:top;}
+  tr:nth-child(even) td{background:#f5f8fc;}
+  .slide-num{position:absolute;bottom:20px;right:30px;font-size:.78em;color:#aaa;}
+  .slide-cover .slide-num{color:#90caf9;opacity:.5;}
+  .slide-logo-link{position:absolute;top:64px;right:30px;z-index:10;display:block;line-height:0;}
+  .slide-logo{height:28px;}
+  .footnote{font-size:.82em;color:var(--muted);margin-top:10px;}
+  body.doc .slide{min-height:auto;padding:46px 70px;justify-content:flex-start;}
+  body.doc .slide-cover{min-height:60vh;justify-content:center;}
+  body.doc .slide-num{position:static;text-align:right;margin-top:18px;}
+  @media print{.topnav{display:none!important;}.slide{min-height:auto;padding:30px 36px;border-bottom:1px solid #ccc;}.slide-num{display:none;}.slide-logo-link{top:16px;}.slide-cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;}th,.rail-box,.good,.num-card .n{-webkit-print-color-adjust:exact;print-color-adjust:exact;}body{font-size:11px;}}
+</style>
+</head>
+<body class="aula">
+<nav class="topnav">
+  <div class="brand"><img src="../../img/avatar_genoa.png" alt="Genoa"><span>DIA 3 · APRESENTAÇÃO FINAL</span></div>
+  <a class="navlink" href="#capa">Início</a>
+  <a class="navlink" href="#estrutura">Estrutura</a>
+  <a class="navlink" href="#voz">Como falar</a>
+  <a class="navlink" href="#nuvem">Nuvem</a>
+  <a class="navlink" href="#criterios">Avaliação</a>
+  <a class="navlink" href="#fim">Encerramento</a>
+  <button class="toolbtn" id="modeBtn" onclick="toggleMode()">Modo: Aula</button>
+  <button class="toolbtn ghost" onclick="window.print()">Imprimir</button>
+</nav>
+
+<!-- 1 CAPA -->
+<div class="slide slide-cover" id="capa">
+  <div class="kicker">DIA 3 · ENTREGA</div>
+  <h1>Apresentação final: seu pátio na nuvem</h1>
+  <p class="sub">Chegou a hora de apresentar o Terminal de Itaguaí ao "cliente": o modelo rodando na nuvem, os cenários e a recomendação.</p>
+  <div class="ref">Cada participante apresenta. O critério: o modelo responde à pergunta de capacidade e absorveu os três imprevistos.</div>
+  <div class="logos"><img src="../../img/Genoa_logo_branco.png" alt="Genoa"><img src="../../img/anylogic_white.png" alt="AnyLogic"></div>
+  <div class="slide-num">1</div>
+</div>
+
+<!-- 2 ESTRUTURA -->
+<div class="slide" id="estrutura">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">O ROTEIRO DE 10 MINUTOS</div>
+  <h2 class="t">A estrutura da apresentação</h2>
+  <p class="lead">O "cliente" é diretoria, não banca técnica. Ele quer a decisão, com evidência, não o passo a passo do modelo.</p>
+  <div class="num-card"><div class="n">1</div><h3>O problema</h3><p>Em uma frase: o pátio engargala e a diretoria precisa saber quantos trens/dia aguenta e onde investir.</p></div>
+  <div class="num-card"><div class="n">2</div><h3>O modelo, em 1 minuto</h3><p>Mostre o pátio de Itaguaí rodando. Diga o que entra (chegadas reais), o que ele reproduz (circulação, virador, falhas), o que ele mede.</p></div>
+  <div class="num-card"><div class="n">3</div><h3>Os cenários</h3><p>O que você variou (viradores, linhas) e o que aconteceu com a capacidade. A varredura do Parameter Variation.</p></div>
+  <div class="num-card"><div class="n">4</div><h3>A recomendação</h3><p>Onde investir, com o número. "Com X, a capacidade vai de A para B." E o que você <em>não</em> recomenda, e por quê.</p></div>
+  <div class="slide-num">2</div>
+</div>
+
+<!-- 3 COMO FALAR -->
+<div class="slide" id="voz">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">AFIRMAR COM EVIDÊNCIA</div>
+  <h2 class="t">Número com fonte, verbo à altura da prova</h2>
+  <div class="two t">
+    <div>
+      <p class="lead">Uma boa recomendação de simulação não vende certeza que não tem, nem esconde a conclusão em jargão.</p>
+      <ul>
+        <li>Cada afirmação paga com um <strong>número</strong> (e o intervalo, quando houver réplicas).</li>
+        <li>O verbo acompanha a evidência: "as rodadas indicam", não "está provado", a menos que esteja.</li>
+        <li>Título de slide <strong>afirma a tese</strong> ("Um segundo virador tira a fila da garganta"), não rotula ("Resultados").</li>
+      </ul>
+    </div>
+    <div class="quote">"Com um segundo virador, a fila média na garganta cai de 42 para 9 minutos (média de 30 réplicas)."<span style="display:block;margin-top:6px;font-size:.78em;color:var(--muted);font-style:normal;">Uma frase assim decide uma reunião. "Melhoramos significativamente o desempenho" não.</span></div>
+  </div>
+  <div class="slide-num">3</div>
+</div>
+
+<!-- 4 NUVEM -->
+<div class="slide" id="nuvem">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">PUBLICAR PARA APRESENTAR</div>
+  <h2 class="t">O modelo roda na nuvem</h2>
+  <div class="two t">
+    <div>
+      <p class="lead">A apresentação é do modelo <strong>rodando no AnyLogic Cloud</strong>, não de um vídeo. Qualquer um abre o link e roda o cenário.</p>
+      <ul>
+        <li>Publicar a versão final, com os parâmetros de cenário expostos na interface.</li>
+        <li>Conferir que a animação roda suave na nuvem (o que o Dia 3 de manhã garantiu).</li>
+        <li>Deixar o experimento de varredura acessível, para quem quiser ver os cenários.</li>
+      </ul>
+    </div>
+    <div class="good"><h3>O fio condutor dos 3 dias</h3><p>A cada fatia, o modelo subiu para a nuvem. A versão final é a última de uma série versionada: malha, operação, dados, dashboard, otimizado. Dá para mostrar a evolução.</p></div>
+  </div>
+  <div class="slide-num">4</div>
+</div>
+
+<!-- 5 AVALIAÇÃO -->
+<div class="slide" id="criterios">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">COMO AVALIAMOS (PBL)</div>
+  <h2 class="t">Conteúdo, habilidade, atitude</h2>
+  <table>
+    <tr><th>Dimensão</th><th>Evidência na apresentação</th></tr>
+    <tr><td><strong>Conteúdo</strong></td><td>Uso correto da Rail Library e das estruturas de dados; o modelo faz o que diz</td></tr>
+    <tr><td><strong>Habilidade</strong></td><td>Malha importada, código no lugar, modelo publicado e rodando na nuvem</td></tr>
+    <tr><td><strong>Atitude</strong></td><td>Resposta aos três imprevistos (dados sujos, 2º produto, desempenho) e clareza ao defender a recomendação</td></tr>
+  </table>
+  <div class="rail-box"><span class="tag">O CRITÉRIO DE "DEVER CUMPRIDO"</span><h3>Roda na nuvem, responde à pergunta, absorveu os curveballs.</h3><p>Não precisa ser o modelo mais detalhado. Precisa ser o modelo que decide bem a questão do cliente.</p></div>
+  <div class="slide-num">5</div>
+</div>
+
+<!-- 6 ENCERRAMENTO -->
+<div class="slide" id="fim">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">DISCUSSÃO E PRÓXIMOS PASSOS</div>
+  <h2 class="t">O que você leva daqui</h2>
+  <div class="two t">
+    <div>
+      <h3>Discussão</h3>
+      <ul>
+        <li>O que cada um faria diferente, com mais um dia.</li>
+        <li>Onde o modelo foi longe demais, e onde foi raso.</li>
+        <li>Como esse pátio vira o próximo, na sua empresa.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Próximos passos</h3>
+      <ul>
+        <li>O repositório e o modelo na nuvem ficam com você.</li>
+        <li>A biblioteca Java (Stat, relógio) serve ao próximo projeto.</li>
+        <li>Certificação e canais de suporte da Genoa e da AnyLogic Brasil.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-num">6</div>
+</div>
+
+<!-- 7 FECHO -->
+<div class="slide slide-cover" id="fecho">
+  <div class="kicker">FIM DO CURSO</div>
+  <h1>Você constrói o próximo sozinho</h1>
+  <p class="sub">De um pátio real importado a um modelo que decide, publicado na nuvem, defendido com número. É isso que leva para casa.</p>
+  <div class="logos"><img src="../../img/Genoa_logo_branco.png" alt="Genoa"><img src="../../img/anylogic_white.png" alt="AnyLogic"></div>
+  <div style="margin-top:22px;font-size:.84em;color:var(--gold);font-style:italic;letter-spacing:1px;">Simulação &amp; Otimização with Soul</div>
+  <div class="slide-num">7</div>
+</div>
+
+<script>
+  function toggleMode(){var b=document.body,btn=document.getElementById('modeBtn');
+    if(b.classList.contains('aula')){b.classList.remove('aula');b.classList.add('doc');btn.textContent='Modo: Documento';}
+    else{b.classList.remove('doc');b.classList.add('aula');btn.textContent='Modo: Aula';}}
+  var secs=Array.from(document.querySelectorAll('.slide[id]')),lks=Array.from(document.querySelectorAll('.topnav a.navlink'));
+  function onScroll(){var pos=scrollY+120,cur=secs[0];secs.forEach(function(s){if(s.offsetTop<=pos)cur=s;});
+    lks.forEach(function(l){l.style.background=(l.getAttribute('href')==='#'+cur.id)?'rgba(255,255,255,.18)':'transparent';});}
+  addEventListener('scroll',onScroll);onScroll();
+</script>
+</body>
+</html>

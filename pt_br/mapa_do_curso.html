@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapa do curso · Pátios Ferroviários no AnyLogic</title>
+<link rel="icon" type="image/png" href="../../img/avatar_genoa.png">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{--navy:#1F3A5F;--navy2:#0d2240;--coral:#C2492E;--gold:#D4A23C;--ink:#2B2B2B;--muted:#6B6B6B;}
+  body{font-family:'Inter','Segoe UI',Tahoma,sans-serif;color:var(--ink);line-height:1.5;background:#eceff3;}
+  .page{max-width:1040px;margin:18px auto;background:#fff;padding:34px 40px;box-shadow:0 2px 16px rgba(0,0,0,.10);}
+  .top{display:flex;align-items:center;gap:16px;border-bottom:3px solid var(--navy);padding-bottom:14px;}
+  .top img{height:32px;}
+  .top .t h1{font-size:1.45em;color:var(--navy);line-height:1.1;}
+  .top .t p{font-size:.9em;color:var(--muted);margin-top:2px;}
+  .top .toolbtn{margin-left:auto;background:var(--gold);color:#1a1a1a;border:none;font-family:inherit;font-weight:700;font-size:.8em;padding:9px 14px;border-radius:7px;cursor:pointer;}
+  .intro{background:#f5f8fc;border:1px solid #dce4ef;border-left:5px solid var(--navy);border-radius:8px;padding:12px 16px;font-size:.93em;margin:14px 0 18px;}
+  .intro strong{color:var(--navy);}
+  .legenda{display:flex;gap:18px;flex-wrap:wrap;font-size:.82em;color:#444;margin-bottom:16px;}
+  .legenda b{color:var(--navy);}
+  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .col{border:1px solid #dce4ef;border-radius:10px;overflow:hidden;}
+  .col .hd{background:var(--navy);color:#fff;padding:10px 14px;}
+  .col .hd h2{font-size:1.05em;}
+  .col .hd span{font-size:.78em;color:#9fc0e8;}
+  .col.d2 .hd{background:#6a4ea3;}.col.d2 .hd span{color:#e7ddf5;}
+  .col.d3 .hd{background:#2e7d32;}.col.d3 .hd span{color:#dcefdd;}
+  .steps{padding:10px 12px;}
+  .st{display:grid;grid-template-columns:26px 1fr;gap:9px;align-items:start;padding:7px 0;border-bottom:1px dashed #e6ebf2;}
+  .st:last-child{border-bottom:none;}
+  .st .n{width:24px;height:24px;border-radius:50%;background:#1F3A5F;color:#fff;font-weight:700;font-size:.78em;display:flex;align-items:center;justify-content:center;}
+  .col.d2 .st .n{background:#6a4ea3;}.col.d3 .st .n{background:#2e7d32;}
+  .st p{font-size:.88em;margin:0;}
+  .st p b{color:var(--navy);}
+  .st .tags{margin-top:2px;}
+  .tag{font-size:.72em;font-weight:700;padding:1px 7px;border-radius:20px;margin-right:4px;}
+  .tag.cloud{background:#e0f5fb;color:#0277bd;border:1px solid #bfe6f2;}
+  .cb{background:#fbeae5;border:1px solid var(--coral);border-radius:8px;padding:6px 9px;margin:7px 0;font-size:.82em;color:#8a2e1b;}
+  .cb b{color:var(--coral);}
+  .goal{background:#e8f5e9;border:1px solid #66bb6a;border-radius:8px;padding:6px 9px;margin:7px 0;font-size:.82em;color:#1b5e20;}
+  .foot{margin-top:16px;border-top:1px solid #e2e7ee;padding-top:10px;font-size:.8em;color:var(--muted);}
+  .foot .slogan{color:var(--gold);font-style:italic;}
+  @media print{
+    body{background:#fff;}
+    .page{box-shadow:none;margin:0;max-width:none;padding:14px 16px;}
+    .top .toolbtn{display:none;}
+    .col,.cb,.goal,.st .n,.col .hd{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    @page{size:A4 landscape;margin:10mm;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <img src="../../img/logo_genoa_header.png" alt="Genoa">
+    <div class="t">
+      <h1>Mapa do curso · seus 3 dias</h1>
+      <p>Pátios Ferroviários no AnyLogic · você constrói o Terminal Porto Norte, fatia por fatia</p>
+    </div>
+    <button class="toolbtn" onclick="window.print()">Imprimir</button>
+  </div>
+
+  <div class="intro">
+    Cada passo entrega uma peça do <strong>mesmo modelo</strong>, que sobe para a nuvem. No fim do Dia 3 você apresenta o seu Terminal <strong>rodando no AnyLogic Cloud</strong>. Três imprevistos aparecem no caminho, como em projeto real.
+  </div>
+  <div class="legenda">
+    <span><b>☁</b> commit na nuvem a cada etapa</span>
+    <span><b style="color:var(--coral)">⚠</b> imprevisto (curveball)</span>
+    <span><b style="color:#2e7d32">★</b> entrega final</span>
+  </div>
+
+  <div class="cols">
+    <!-- DIA 1 -->
+    <div class="col d1">
+      <div class="hd"><h2>Dia 1 · Fundação</h2><span>da malha à primeira operação</span></div>
+      <div class="steps">
+        <div class="st"><div class="n">1</div><p><b>Setup.</b> Conta no GitHub, clona o repositório do curso. <span class="tags"><span class="tag cloud">☁</span></span></p></div>
+        <div class="st"><div class="n">2</div><p><b>Atividade 1.</b> Construa o seu <b>Train</b> e <b>RailCar</b> (reusados em tudo).</p></div>
+        <div class="st"><div class="n">3</div><p><b>Rail Library.</b> Exercícios num só .alp: entrar/sair, train stop, classificação, cruzamento.</p></div>
+        <div class="st"><div class="n">4</div><p><b>Malha.</b> Importe o pátio (Itaguaí/Santos) e converta para track. <span class="tags"><span class="tag cloud">☁</span></span></p></div>
+        <div class="st"><div class="n">5</div><p><b>Operação.</b> Trem chega, reserva rota, classifica e expede. <span class="tags"><span class="tag cloud">☁</span></span></p></div>
+        <div class="cb"><b>⚠ Curveball 1:</b> o arquivo de chegadas vem sujo.</div>
+      </div>
+    </div>
+    <!-- DIA 2 -->
+    <div class="col d2">
+      <div class="hd"><h2>Dia 2 · Complexidade</h2><span>código, dados e KPIs</span></div>
+      <div class="steps">
+        <div class="st"><div class="n">6</div><p><b>Java &amp; dados.</b> Tipos, sintaxe e as Collections (listas, conjuntos, mapas).</p></div>
+        <div class="st"><div class="n">7</div><p><b>Dados.</b> Limpe o arquivo, ajuste a distribuição (<b>inputFit</b>) e alimente o TrainSource. <span class="tags"><span class="tag cloud">☁</span></span></p></div>
+        <div class="st"><div class="n">8</div><p><b>Conflitos.</b> Falhas, bloqueio de via (<b>block/unblock</b>) e desvio. <span class="tags"><span class="tag cloud">☁</span></span></p></div>
+        <div class="st"><div class="n">9</div><p><b>KPIs.</b> Dashboard por código, classe <b>Stat</b> e Parameter Variation. <span class="tags"><span class="tag cloud">☁</span></span></p></div>
+        <div class="st"><div class="n">10</div><p><b>Ferramental.</b> Biblioteca Java (.jar), 3D e virador por código.</p></div>
+        <div class="cb"><b>⚠ Curveball 2:</b> o cliente pede um segundo produto / nova ferrovia.</div>
+      </div>
+    </div>
+    <!-- DIA 3 -->
+    <div class="col d3">
+      <div class="hd"><h2>Dia 3 · Entrega</h2><span>desempenho, IA e apresentação</span></div>
+      <div class="steps">
+        <div class="st"><div class="n">11</div><p><b>Desempenho.</b> Ache o gargalo, refatore e faça a varredura rodar a tempo. <span class="tags"><span class="tag cloud">☁</span></span></p></div>
+        <div class="cb"><b>⚠ Curveball 3:</b> a varredura precisa terminar antes da apresentação.</div>
+        <div class="st"><div class="n">12</div><p><b>Python &amp; IA.</b> Análise externa dos resultados e a recomendação ao cliente.</p></div>
+        <div class="st"><div class="n">13</div><p><b>Apresentação.</b> Publique a versão final e apresente o Terminal rodando. <span class="tags"><span class="tag cloud">☁</span></span></p></div>
+        <div class="goal"><b>★ Entrega:</b> modelo na nuvem, repositório no Git e a recomendação defendida com número.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    Guarde este mapa aberto durante o curso: a cada passo, um commit; ao fim do dia, push.<br>
+    Genoa · Workshop Pátios Ferroviários no AnyLogic · <span class="slogan">Simulação &amp; Otimização with Soul</span>
+  </div>
+</div>
+</body>
+</html>

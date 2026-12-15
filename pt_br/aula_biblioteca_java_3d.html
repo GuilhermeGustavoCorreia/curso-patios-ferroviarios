@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aula · Biblioteca Java, 3D e virador por código · Pátios Ferroviários</title>
+<link rel="icon" type="image/png" href="../../img/avatar_genoa.png">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{--navy:#1F3A5F;--navy2:#0d2240;--coral:#C2492E;--gold:#D4A23C;--cream:#F6E6B6;--ink:#2B2B2B;--muted:#6B6B6B;--accent:#00a1e0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter','Segoe UI',Tahoma,sans-serif;color:var(--ink);line-height:1.65;background:#fff;}
+  .topnav{position:fixed;top:0;left:0;right:0;height:54px;background:rgba(31,58,95,.97);backdrop-filter:blur(6px);z-index:900;display:flex;align-items:center;gap:6px;padding:0 18px;box-shadow:0 2px 10px rgba(0,0,0,.18);}
+  .topnav .brand{display:flex;align-items:center;gap:10px;margin-right:auto;}
+  .topnav .brand img{height:24px;}
+  .topnav .brand span{color:#fff;font-weight:700;font-size:.85em;letter-spacing:1px;}
+  .topnav a.navlink{color:#cdd9ea;text-decoration:none;font-size:.76em;font-weight:600;padding:7px 9px;border-radius:7px;}
+  .topnav a.navlink:hover{color:#fff;background:rgba(255,255,255,.12);}
+  .topnav .toolbtn{background:var(--gold);color:#1a1a1a;border:none;font-family:inherit;font-weight:700;font-size:.76em;padding:8px 12px;border-radius:7px;cursor:pointer;}
+  .topnav .toolbtn.ghost{background:transparent;color:#cdd9ea;border:1px solid rgba(255,255,255,.28);}
+  @media(max-width:980px){.topnav a.navlink{display:none;}}
+  .slide{min-height:100vh;padding:90px 80px 70px;display:flex;flex-direction:column;justify-content:center;border-bottom:4px solid var(--navy);position:relative;page-break-after:always;scroll-margin-top:54px;}
+  .slide-cover{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;text-align:center;}
+  .slide-cover .kicker{color:var(--gold);letter-spacing:4px;font-size:.85em;font-weight:700;margin-bottom:14px;}
+  .slide-cover h1{font-size:2.8em;font-weight:800;line-height:1.12;margin-bottom:14px;}
+  .slide-cover .sub{font-size:1.22em;font-weight:300;color:#90caf9;max-width:780px;margin:0 auto;}
+  .slide-cover .ref{margin-top:24px;font-size:.85em;color:#b0bec5;font-style:italic;}
+  .slide-cover .logos{display:flex;gap:50px;justify-content:center;align-items:center;margin-top:32px;}
+  .slide-cover .logos img{height:42px;}
+  .kicker{color:var(--gold);letter-spacing:4px;font-size:.8em;font-weight:700;margin-bottom:10px;}
+  h2.t{font-size:1.9em;color:var(--navy);margin-bottom:18px;border-bottom:3px solid var(--accent);padding-bottom:10px;}
+  h3{color:var(--navy);font-size:1.12em;margin:14px 0 8px;}
+  p,li{font-size:1.02em;color:#333;line-height:1.7;}
+  .lead{font-size:1.14em;color:#444;max-width:920px;margin-bottom:12px;}
+  ul{padding-left:22px;margin:8px 0;}
+  li{margin-bottom:6px;}
+  strong{color:var(--navy);}
+  code{background:#eef2f7;border:1px solid #dce4ef;border-radius:4px;padding:1px 6px;font-size:.9em;color:var(--coral);font-family:Consolas,Monaco,monospace;}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;}
+  .two.t{align-items:flex-start;}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  @media(max-width:860px){.two,.three{grid-template-columns:1fr;}}
+  .box{background:#f5f8fc;border:1px solid #dce4ef;border-radius:10px;padding:16px 20px;margin:10px 0;}
+  .box h3{margin-top:0;}
+  .flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0;}
+  .flow .blk{background:var(--navy);color:#fff;font-weight:700;font-size:.82em;padding:9px 13px;border-radius:8px;}
+  .flow .blk.g{background:#2e7d32;}.flow .blk.p{background:#6a4ea3;}
+  .flow .ar{color:var(--muted);font-weight:700;}
+  .rail-box{background:#fbeae5;border:2px solid var(--coral);border-radius:12px;padding:16px 22px;margin:12px 0;}
+  .rail-box h3{color:var(--coral);margin-top:0;}
+  .rail-box .tag{font-size:.7em;font-weight:700;letter-spacing:1px;color:#fff;background:var(--coral);padding:3px 9px;border-radius:20px;}
+  .warn{background:#fff3e0;border:2px solid #ffb74d;border-radius:12px;padding:14px 20px;margin:12px 0;}
+  .warn h3{color:#e65100;margin-top:0;}
+  .good{background:#e8f5e9;border:2px solid #66bb6a;border-radius:12px;padding:14px 20px;margin:12px 0;}
+  .good h3{color:#2e7d32;margin-top:0;}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.95em;}
+  th{background:var(--navy);color:#fff;text-align:left;padding:9px 13px;}
+  td{padding:8px 13px;border-bottom:1px solid #ddd;vertical-align:top;}
+  tr:nth-child(even) td{background:#f5f8fc;}
+  .slide-num{position:absolute;bottom:20px;right:30px;font-size:.78em;color:#aaa;}
+  .slide-cover .slide-num{color:#90caf9;opacity:.5;}
+  .slide-logo-link{position:absolute;top:64px;right:30px;z-index:10;display:block;line-height:0;}
+  .slide-logo{height:28px;}
+  .footnote{font-size:.82em;color:var(--muted);margin-top:10px;}
+  body.doc .slide{min-height:auto;padding:46px 70px;justify-content:flex-start;}
+  body.doc .slide-cover{min-height:60vh;justify-content:center;}
+  body.doc .slide-num{position:static;text-align:right;margin-top:18px;}
+  @media print{.topnav{display:none!important;}.slide{min-height:auto;padding:30px 36px;border-bottom:1px solid #ccc;}.slide-num{display:none;}.slide-logo-link{top:16px;}.slide-cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;}th,.rail-box,.warn,.good,.flow .blk{-webkit-print-color-adjust:exact;print-color-adjust:exact;}body{font-size:11px;}}
+</style>
+</head>
+<body class="aula">
+<nav class="topnav">
+  <div class="brand"><img src="../../img/avatar_genoa.png" alt="Genoa"><span>DIA 2 · BIBLIOTECA JAVA &amp; 3D</span></div>
+  <a class="navlink" href="#capa">Início</a>
+  <a class="navlink" href="#biblioteca">Biblioteca .jar</a>
+  <a class="navlink" href="#relogio">Agente relógio</a>
+  <a class="navlink" href="#tresd">3D &amp; virador</a>
+  <a class="navlink" href="#curveball">2º produto</a>
+  <a class="navlink" href="#maos">Mãos à obra</a>
+  <button class="toolbtn" id="modeBtn" onclick="toggleMode()">Modo: Aula</button>
+  <button class="toolbtn ghost" onclick="window.print()">Imprimir</button>
+</nav>
+
+<!-- 1 CAPA -->
+<div class="slide slide-cover" id="capa">
+  <div class="kicker">DIA 2 · FATIA 3 · ACABAMENTO</div>
+  <h1>Empacotar, visualizar e acomodar a mudança</h1>
+  <p class="sub">O que se repete vira biblioteca Java. O virador ganha vida por código. E o cliente, claro, pede um segundo produto.</p>
+  <div class="ref">Fecha o Dia 2 e prepara o modelo para a análise do Dia 3.</div>
+  <div class="logos"><img src="../../img/Genoa_logo_branco.png" alt="Genoa"><img src="../../img/anylogic_white.png" alt="AnyLogic"></div>
+  <div class="slide-num">1</div>
+</div>
+
+<!-- 2 BIBLIOTECA -->
+<div class="slide" id="biblioteca">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">O QUE SE REPETE, EMPACOTE</div>
+  <h2 class="t">Criar uma biblioteca Java (.jar)</h2>
+  <div class="two t">
+    <div>
+      <p class="lead">Código que você reaproveita de projeto em projeto não deve ser copiado e colado. Empacotado como <strong>biblioteca Java</strong>, vira uma dependência que você importa.</p>
+      <div class="flow"><span class="blk g">usar</span><span class="ar">→</span><span class="blk">empacotar (.jar)</span><span class="ar">→</span><span class="blk p">importar</span></div>
+      <ul>
+        <li><strong>Usar</strong>: a lógica nasce dentro do modelo, resolvendo um problema real.</li>
+        <li><strong>Empacotar</strong>: extrair para classes próprias e gerar o <code>.jar</code>.</li>
+        <li><strong>Importar</strong>: adicionar o <code>.jar</code> às dependências do modelo e usar como qualquer classe.</li>
+      </ul>
+    </div>
+    <div class="good"><h3>Por que isto importa no curso</h3><p>É a diferença entre quem resolve um modelo e quem monta um <strong>ferramental</strong>. A classe Stat do repositório já é um exemplo disso; agora vocês criam a sua.</p></div>
+  </div>
+  <div class="slide-num">2</div>
+</div>
+
+<!-- 3 AGENTE RELÓGIO -->
+<div class="slide" id="relogio">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">O EXEMPLO CONCRETO</div>
+  <h2 class="t">O agente relógio, do modelo ao .jar</h2>
+  <div class="two t">
+    <div>
+      <p class="lead">O "relógio" (um elemento que marca turnos, janelas de manutenção, horário de pico) aparece em quase todo modelo de operação. É o candidato perfeito a virar biblioteca.</p>
+      <div class="step" style="display:grid;grid-template-columns:34px 1fr;gap:12px;margin-bottom:10px;"><div style="width:30px;height:30px;border-radius:50%;background:#1F3A5F;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;">1</div><p style="margin:0;">Usar o relógio direto no modelo de Itaguaí (turnos, janela de manutenção).</p></div>
+      <div class="step" style="display:grid;grid-template-columns:34px 1fr;gap:12px;margin-bottom:10px;"><div style="width:30px;height:30px;border-radius:50%;background:#1F3A5F;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;">2</div><p style="margin:0;">Extrair para classe própria e empacotar como <code>.jar</code>.</p></div>
+      <div class="step" style="display:grid;grid-template-columns:34px 1fr;gap:12px;"><div style="width:30px;height:30px;border-radius:50%;background:#1F3A5F;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;">3</div><p style="margin:0;">Importar de volta e usar como componente, no próximo projeto também.</p></div>
+    </div>
+    <div class="box"><h3>Sugestão (do Enrico)</h3><p>Transformar primeiro a <strong>classe Stat em biblioteca</strong>, e depois o relógio, dá dois exemplos do mesmo caminho: do código no modelo ao ferramental reutilizável.</p></div>
+  </div>
+  <div class="slide-num">3</div>
+</div>
+
+<!-- 4 3D E VIRADOR -->
+<div class="slide" id="tresd">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">ACABAMENTO VISUAL</div>
+  <h2 class="t">3D e o virador por código</h2>
+  <div class="two t">
+    <div>
+      <h3>Elementos 3D</h3>
+      <p>Silos, estações e o virador dão leitura imediata ao modelo, o que ajuda na apresentação. Importar elementos gráficos externos e posicioná-los sobre a malha.</p>
+      <h3>Virador por código</h3>
+      <p>O virador de vagões (rotação para descarga) é um bom caso de animação e lógica por código: receber o vagão no <code>Position on Track</code>, animar a rotação, liberar após o tempo de ciclo.</p>
+    </div>
+    <div class="warn"><h3>Dose certa</h3><p>3D vende a ideia, mas não move o KPI. Invista o suficiente para a apresentação e a validação visual; não deixe o acabamento empurrar o modelo para o ponto C da curva de complexidade.</p></div>
+  </div>
+  <div class="slide-num">4</div>
+</div>
+
+<!-- 5 CURVEBALL 2 -->
+<div class="slide" id="curveball">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">CURVEBALL 2</div>
+  <h2 class="t">O cliente quer um segundo produto</h2>
+  <div class="two t">
+    <div>
+      <p class="lead">No meio do Dia 2, a diretoria avisa: o terminal vai receber também um <strong>segundo produto</strong> (ou uma nova ferrovia alimentando o pátio). Tudo que você montou precisa acomodar isso.</p>
+      <ul>
+        <li>A estrutura de dados: produto deixa de ser fixo e vira <strong>parâmetro</strong> do trem.</li>
+        <li>A malha em layers: um novo fluxo usa linhas específicas; a organização por layer paga aqui.</li>
+        <li>Os KPIs: throughput agora é <strong>por produto</strong>; a Stat já estava pronta para isso.</li>
+      </ul>
+    </div>
+    <div class="good"><h3>Quem projetou para a mudança sorri</h3><p>Se produto foi parametrizado e a lógica concentrada (Dia 1), o segundo produto é extensão, não reescrita. Se foi hardcoded, é retrabalho. É a hora em que a arquitetura cobra ou paga.</p></div>
+  </div>
+  <div class="slide-num">5</div>
+</div>
+
+<!-- 6 MÃOS À OBRA -->
+<div class="slide" id="maos">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">HANDS-ON · DIA 2 (FECHAMENTO)</div>
+  <h2 class="t">Mãos à obra: empacotar e estender</h2>
+  <table>
+    <tr><th>#</th><th>Passo</th><th>Resultado</th></tr>
+    <tr><td>1</td><td>Empacotar a classe Stat (e o relógio) como <code>.jar</code> e importar</td><td>Ferramental reutilizável</td></tr>
+    <tr><td>2</td><td>Virador por código + elementos 3D (silos/estação)</td><td>Modelo legível em 3D</td></tr>
+    <tr><td>3</td><td>Parametrizar o produto; acomodar o 2º produto</td><td>Curveball 2 absorvido</td></tr>
+    <tr><td>4</td><td>Throughput por produto no dashboard</td><td>KPI por produto</td></tr>
+    <tr><td>5</td><td>Commit no AnyLogic Cloud</td><td>Versão "Dia 2 fechada"</td></tr>
+  </table>
+  <div class="rail-box"><span class="tag">ENTREGÁVEL</span><h3>Fim do Dia 2: pátio completo, com ferramental próprio e dois produtos.</h3><p>O Dia 3 cobra desempenho, abre para Python e IA, e termina na apresentação.</p></div>
+  <div class="slide-num">6</div>
+</div>
+
+<!-- 7 TAKEAWAYS -->
+<div class="slide slide-cover" id="fim">
+  <div class="kicker">PARA LEVAR PARA O TECLADO</div>
+  <h1>Empacote o que repete; parametrize o que muda</h1>
+  <p class="sub">Usar, empacotar, importar · a Stat e o relógio viram biblioteca · 3D na dose certa · produto é parâmetro, não constante.</p>
+  <div class="ref">Pátio: Itaguaí. Ferramental: classe Stat do repositório do curso.</div>
+  <div class="slide-num">7</div>
+</div>
+
+<script>
+  function toggleMode(){var b=document.body,btn=document.getElementById('modeBtn');
+    if(b.classList.contains('aula')){b.classList.remove('aula');b.classList.add('doc');btn.textContent='Modo: Documento';}
+    else{b.classList.remove('doc');b.classList.add('aula');btn.textContent='Modo: Aula';}}
+  var secs=Array.from(document.querySelectorAll('.slide[id]')),lks=Array.from(document.querySelectorAll('.topnav a.navlink'));
+  function onScroll(){var pos=scrollY+120,cur=secs[0];secs.forEach(function(s){if(s.offsetTop<=pos)cur=s;});
+    lks.forEach(function(l){l.style.background=(l.getAttribute('href')==='#'+cur.id)?'rgba(255,255,255,.18)':'transparent';});}
+  addEventListener('scroll',onScroll);onScroll();
+</script>
+</body>
+</html>

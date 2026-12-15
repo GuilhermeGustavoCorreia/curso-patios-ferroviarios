@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aula · Dados: Collections, banco e JSON · Pátios Ferroviários</title>
+<link rel="icon" type="image/png" href="../../img/avatar_genoa.png">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{--navy:#1F3A5F;--navy2:#0d2240;--coral:#C2492E;--gold:#D4A23C;--cream:#F6E6B6;--ink:#2B2B2B;--muted:#6B6B6B;--accent:#00a1e0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter','Segoe UI',Tahoma,sans-serif;color:var(--ink);line-height:1.65;background:#fff;}
+  .topnav{position:fixed;top:0;left:0;right:0;height:54px;background:rgba(31,58,95,.97);backdrop-filter:blur(6px);z-index:900;display:flex;align-items:center;gap:6px;padding:0 18px;box-shadow:0 2px 10px rgba(0,0,0,.18);}
+  .topnav .brand{display:flex;align-items:center;gap:10px;margin-right:auto;}
+  .topnav .brand img{height:24px;}
+  .topnav .brand span{color:#fff;font-weight:700;font-size:.85em;letter-spacing:1px;}
+  .topnav a.navlink{color:#cdd9ea;text-decoration:none;font-size:.76em;font-weight:600;padding:7px 9px;border-radius:7px;}
+  .topnav a.navlink:hover{color:#fff;background:rgba(255,255,255,.12);}
+  .topnav .toolbtn{background:var(--gold);color:#1a1a1a;border:none;font-family:inherit;font-weight:700;font-size:.76em;padding:8px 12px;border-radius:7px;cursor:pointer;}
+  .topnav .toolbtn.ghost{background:transparent;color:#cdd9ea;border:1px solid rgba(255,255,255,.28);}
+  @media(max-width:980px){.topnav a.navlink{display:none;}}
+  .slide{min-height:100vh;padding:90px 80px 70px;display:flex;flex-direction:column;justify-content:center;border-bottom:4px solid var(--navy);position:relative;page-break-after:always;scroll-margin-top:54px;}
+  .slide-cover{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;text-align:center;}
+  .slide-cover .kicker{color:var(--gold);letter-spacing:4px;font-size:.85em;font-weight:700;margin-bottom:14px;}
+  .slide-cover h1{font-size:2.8em;font-weight:800;line-height:1.12;margin-bottom:14px;}
+  .slide-cover .sub{font-size:1.22em;font-weight:300;color:#90caf9;max-width:780px;margin:0 auto;}
+  .slide-cover .ref{margin-top:24px;font-size:.85em;color:#b0bec5;font-style:italic;}
+  .slide-cover .logos{display:flex;gap:50px;justify-content:center;align-items:center;margin-top:32px;}
+  .slide-cover .logos img{height:42px;}
+  .kicker{color:var(--gold);letter-spacing:4px;font-size:.8em;font-weight:700;margin-bottom:10px;}
+  h2.t{font-size:1.9em;color:var(--navy);margin-bottom:18px;border-bottom:3px solid var(--accent);padding-bottom:10px;}
+  h3{color:var(--navy);font-size:1.12em;margin:14px 0 8px;}
+  p,li{font-size:1.02em;color:#333;line-height:1.7;}
+  .lead{font-size:1.14em;color:#444;max-width:920px;margin-bottom:12px;}
+  ul{padding-left:22px;margin:8px 0;}
+  li{margin-bottom:6px;}
+  strong{color:var(--navy);}
+  code{background:#eef2f7;border:1px solid #dce4ef;border-radius:4px;padding:1px 6px;font-size:.9em;color:var(--coral);font-family:Consolas,Monaco,monospace;}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;}
+  .two.t{align-items:flex-start;}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  @media(max-width:860px){.two,.three{grid-template-columns:1fr;}}
+  .box{background:#f5f8fc;border:1px solid #dce4ef;border-radius:10px;padding:16px 20px;margin:10px 0;}
+  .box h3{margin-top:0;}
+  .rail-box{background:#fbeae5;border:2px solid var(--coral);border-radius:12px;padding:16px 22px;margin:12px 0;}
+  .rail-box h3{color:var(--coral);margin-top:0;}
+  .rail-box .tag{font-size:.7em;font-weight:700;letter-spacing:1px;color:#fff;background:var(--coral);padding:3px 9px;border-radius:20px;}
+  .warn{background:#fff3e0;border:2px solid #ffb74d;border-radius:12px;padding:14px 20px;margin:12px 0;}
+  .warn h3{color:#e65100;margin-top:0;}
+  .good{background:#e8f5e9;border:2px solid #66bb6a;border-radius:12px;padding:14px 20px;margin:12px 0;}
+  .good h3{color:#2e7d32;margin-top:0;}
+  .code{font-family:Consolas,Monaco,monospace;font-size:.84em;background:#1a1a2e;color:#cfe0ff;padding:14px 16px;border-radius:8px;line-height:1.6;overflow:auto;}
+  .code .c{color:#7a8aa0;}.code .k{color:#d4a23c;}.code .s{color:#90caf9;}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.95em;}
+  th{background:var(--navy);color:#fff;text-align:left;padding:9px 13px;}
+  td{padding:8px 13px;border-bottom:1px solid #ddd;vertical-align:top;}
+  tr:nth-child(even) td{background:#f5f8fc;}
+  .slide-num{position:absolute;bottom:20px;right:30px;font-size:.78em;color:#aaa;}
+  .slide-cover .slide-num{color:#90caf9;opacity:.5;}
+  .slide-logo-link{position:absolute;top:64px;right:30px;z-index:10;display:block;line-height:0;}
+  .slide-logo{height:28px;}
+  .footnote{font-size:.82em;color:var(--muted);margin-top:10px;}
+  body.doc .slide{min-height:auto;padding:46px 70px;justify-content:flex-start;}
+  body.doc .slide-cover{min-height:60vh;justify-content:center;}
+  body.doc .slide-num{position:static;text-align:right;margin-top:18px;}
+  figure{margin:0;text-align:center;}
+  figure img{max-width:100%;border:1px solid #e2e7ee;border-radius:8px;background:#fff;}
+  .figcap{font-size:.8em;color:var(--muted);font-style:italic;margin-top:8px;}
+  .src{font-size:.72em;color:#9aa7bd;margin-top:10px;}
+  @media print{.topnav{display:none!important;}.slide{min-height:auto;padding:30px 36px;border-bottom:1px solid #ccc;}.slide-num{display:none;}.slide-logo-link{top:16px;}.slide-cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;}th,.rail-box,.warn,.good{-webkit-print-color-adjust:exact;print-color-adjust:exact;}body{font-size:11px;}}
+</style>
+</head>
+<body class="aula">
+<nav class="topnav">
+  <div class="brand"><img src="../../img/avatar_genoa.png" alt="Genoa"><span>DIA 2 · DADOS</span></div>
+  <a class="navlink" href="#capa">Início</a>
+  <a class="navlink" href="#collections">Collections</a>
+  <a class="navlink" href="#fontes">Fontes</a>
+  <a class="navlink" href="#sujos">Dados sujos</a>
+  <a class="navlink" href="#camada">Camada de entrada</a>
+  <a class="navlink" href="#inputfit">inputFit</a>
+  <a class="navlink" href="#maos">Mãos à obra</a>
+  <button class="toolbtn" id="modeBtn" onclick="toggleMode()">Modo: Aula</button>
+  <button class="toolbtn ghost" onclick="window.print()">Imprimir</button>
+</nav>
+
+<!-- 1 CAPA -->
+<div class="slide slide-cover" id="capa">
+  <div class="kicker">DIA 2 · FATIA 3 · DADOS</div>
+  <h1>Dados: de onde vêm os trens</h1>
+  <p class="sub">A operação já roda; agora ela é alimentada por dados reais. Collections certas, entrada por banco ou JSON, e um arquivo de chegadas que chega sujo.</p>
+  <div class="ref">Modelo de apoio: <em>Create Trains from Database</em> (exemplo AnyLogic 8.9).</div>
+  <div class="logos"><img src="../../img/Genoa_logo_branco.png" alt="Genoa"><img src="../../img/anylogic_white.png" alt="AnyLogic"></div>
+  <div class="slide-num">1</div>
+</div>
+
+<!-- 2 COLLECTIONS -->
+<div class="slide" id="collections">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">A ESTRUTURA CERTA PARA CADA PAPEL</div>
+  <h2 class="t">Collections do Java no pátio</h2>
+  <p class="lead">A escolha da estrutura é decisão de arquitetura: afeta a clareza do código e o desempenho (que cobramos no Dia 3). Para cada papel no pátio, uma estrutura natural.</p>
+  <table>
+    <tr><th>Papel</th><th>Estrutura</th><th>Por quê</th></tr>
+    <tr><td>Fila de trens aguardando linha</td><td><code>Queue</code> / <code>LinkedList</code></td><td>Entra/sai pelas pontas, ordem preservada</td></tr>
+    <tr><td>Linha por nome/ID → objeto</td><td><code>Map&lt;String,RailwayTrack&gt;</code></td><td>Busca O(1) por chave</td></tr>
+    <tr><td>Conjunto de linhas reservadas</td><td><code>Set&lt;RailwayTrack&gt;</code></td><td>Pertence ou não, sem duplicar</td></tr>
+    <tr><td>Agenda de chegadas ordenada no tempo</td><td><code>TreeMap&lt;Double,Trem&gt;</code></td><td>Mantém ordenado pela chave (instante)</td></tr>
+    <tr><td>Contagem por produto</td><td><code>Map&lt;Produto,Integer&gt;</code></td><td>Agregação simples</td></tr>
+  </table>
+  <p class="footnote">Regra prática: se você está varrendo uma <code>List</code> toda hora para achar algo por chave, provavelmente queria um <code>Map</code>.</p>
+  <div class="slide-num">2</div>
+</div>
+
+<!-- 3 FONTES -->
+<div class="slide" id="fontes">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">TRÊS PORTAS DE ENTRADA</div>
+  <h2 class="t">Banco interno, banco externo, JSON</h2>
+  <div class="three">
+    <div class="box"><h3>Banco interno do AnyLogic</h3><p>Tabelas dentro do modelo. Ótimo para parâmetros de cenário e dados que acompanham o .alp. Consulta por query no próprio editor.</p></div>
+    <div class="box"><h3>Create Trains from Database</h3><p>Gerar as composições a partir de uma tabela de chegadas: horário, produto, nº de vagões. O exemplo instalado mostra o padrão.</p></div>
+    <div class="box"><h3>JSON externo</h3><p>Quando o dado vem de um sistema do cliente, um arquivo por fora deixa trocar cenário sem reabrir o modelo. Parse em Java, com uma biblioteca importada.</p></div>
+  </div>
+  <div class="good"><h3>Princípio (do Dia 1)</h3><p>O dado entra por uma <strong>camada isolada</strong> e vira objeto do modelo. A lógica de operação nunca lê o arquivo diretamente; ela recebe <code>Trem</code> já pronto.</p></div>
+  <div class="slide-num">3</div>
+</div>
+
+<!-- 4 DADOS SUJOS (CURVEBALL) -->
+<div class="slide" id="sujos">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">CURVEBALL 1</div>
+  <h2 class="t">O arquivo de chegadas vem sujo</h2>
+  <div class="two t">
+    <div>
+      <p class="lead">O "cliente" entrega o histórico de chegadas. Como todo dado de produção, ele vem com defeito. Tratar isso é parte do trabalho, não um contratempo.</p>
+      <ul>
+        <li><strong>Faltantes</strong>: linhas sem produto ou sem horário.</li>
+        <li><strong>Duplicados</strong>: a mesma chegada duas vezes.</li>
+        <li><strong>Formatos misturados</strong>: data em dois padrões, nº com vírgula e ponto.</li>
+        <li><strong>Fora de ordem</strong>: horários não crescentes.</li>
+        <li><strong>Outliers</strong>: um trem de 300 vagões que é erro de digitação.</li>
+      </ul>
+    </div>
+    <div class="warn"><h3>Por que tratar antes de gerar o trem</h3><p>Um dado ruim que vira <code>Trem</code> contamina toda a simulação (o velho GIGO). Barre o defeito <strong>na porta de entrada</strong>, onde é barato, não lá dentro, onde é caro rastrear.</p></div>
+  </div>
+  <div class="slide-num">4</div>
+</div>
+
+<!-- 5 CAMADA DE ENTRADA -->
+<div class="slide" id="camada">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">O PADRÃO</div>
+  <h2 class="t">Ler, validar, mapear</h2>
+  <div class="two t">
+    <div>
+      <p class="lead">Uma camada de entrada tem três passos, cada um num método nomeado. Fácil de testar, fácil de trocar quando o formato do cliente mudar.</p>
+      <div class="step"><div class="h">1</div><p><strong>Ler</strong>: parse do JSON/CSV para uma lista de registros crus.</p></div>
+      <div class="step"><div class="h">2</div><p><strong>Validar</strong>: descartar/corrigir faltantes, duplicados, outliers; log do que caiu.</p></div>
+      <div class="step"><div class="h">3</div><p><strong>Mapear</strong>: registro limpo → <code>Trem</code> (produto, nº de vagões, instante), ordenado por horário.</p></div>
+    </div>
+    <div>
+      <div class="code"><span class="c">// camada de entrada, no agente certo</span><br><span class="k">List</span>&lt;Reg&gt; crus = lerJson(arquivo);<br><span class="k">List</span>&lt;Reg&gt; limpos = validar(crus); <span class="c">// loga descartes</span><br><span class="k">TreeMap</span>&lt;Double,Trem&gt; agenda =<br>&nbsp;&nbsp;mapearParaTrens(limpos);<br><br><span class="c">// a operação só vê 'agenda'</span></div>
+      <p class="footnote">O relatório de validação ("caíram 12 de 1.040 chegadas, 3 duplicadas") é entregável: mostra rigor ao cliente.</p>
+    </div>
+  </div>
+  <div class="slide-num">5</div>
+</div>
+
+<!-- 6 INPUTFIT -->
+<div class="slide" id="inputfit">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">DEPOIS DE LIMPAR, AJUSTE</div>
+  <h2 class="t">inputFit: a distribuição que alimenta o modelo</h2>
+  <div class="two t">
+    <div>
+      <p class="lead">O dado limpo não entra como <strong>média</strong>, entra como <strong>distribuição</strong>: o <code>TrainSource</code> gera chegadas a partir de uma distribuição ajustada aos dados reais. É o que a ferramenta <strong>inputFit</strong> da Genoa faz.</p>
+      <ul>
+        <li>Calcular os <strong>intervalos entre chegadas</strong> (diferença entre horários sucessivos).</li>
+        <li>Montar o <strong>histograma</strong> (nº de classes pela fórmula de Sturges).</li>
+        <li>Ajustar as candidatas: <code>expon</code>, <code>norm</code>, <code>gamma</code>, <code>weibull</code>.</li>
+        <li>Testar aderência por <strong>Kolmogorov–Smirnov</strong> (p-valor); vence o maior p.</li>
+        <li>Alimentar o <code>TrainSource</code> com a distribuição vencedora.</li>
+      </ul>
+      <div class="warn"><h3>Por que não a média</h3><p>Dois sistemas com a mesma média e variabilidades diferentes se comportam diferente. A distribuição carrega a cauda, que é onde a fila nasce.</p></div>
+    </div>
+    <div>
+      <figure>
+        <img src="../img/inputfit_trens.png" alt="inputFit: ajuste de distribuição às chegadas de trens">
+        <div class="figcap">inputFit sobre chegadas de trens: a Exponencial (p=0,91) acompanha o histograma; a Normal (azul) não serve.</div>
+      </figure>
+      <div class="rail-box"><span class="tag">VOCÊ LEVA O SCRIPT</span><h3>Pronto em Python, roda nos seus dados</h3><p>O script lê seu CSV, ajusta as candidatas, testa por KS e imprime a expressão do AnyLogic (ex.: <code>exponential(0.607)</code>). Com dado real e n grande, o KS rejeita quase tudo: olhe o gráfico e o veredito, não só o p.</p></div>
+    </div>
+  </div>
+  <p class="src">Script do curso: <code>projeto/inputfit/inputfit_alunos.py</code> (baseado na ferramenta Genoa inputfit). Teoria: MSED 5ª ed., cap. 2 (testes de aderência, p-valor).</p>
+  <div class="slide-num">6</div>
+</div>
+
+<!-- 7 MÃOS À OBRA -->
+<div class="slide" id="maos">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">HANDS-ON · DIA 2 (DADOS)</div>
+  <h2 class="t">Mãos à obra: do arquivo sujo ao trem</h2>
+  <table>
+    <tr><th>#</th><th>Passo</th><th>Resultado</th></tr>
+    <tr><td>1</td><td>Importar a biblioteca de JSON e ler o arquivo de chegadas</td><td>Registros crus na memória</td></tr>
+    <tr><td>2</td><td>Validar: remover faltantes/duplicados, normalizar formatos</td><td>Lista limpa + relatório</td></tr>
+    <tr><td>3</td><td>Mapear para <code>Trem</code> (horário, produto, vagões)</td><td>Agenda de chegadas pronta</td></tr>
+    <tr><td>4</td><td>Ajustar a distribuição dos intervalos (<strong>inputFit</strong>) e usá-la no <code>TrainSource</code></td><td>Chegadas estocásticas realistas</td></tr>
+    <tr><td>5</td><td>Rodar e comparar com a geração sintética anterior</td><td>Efeito do dado real no KPI</td></tr>
+    <tr><td>6</td><td>Commit no AnyLogic Cloud</td><td>Versão "com dados" publicada</td></tr>
+  </table>
+  <div class="rail-box"><span class="tag">ENTREGÁVEL</span><h3>O pátio agora roda com o histórico real de chegadas, tratado na entrada.</h3><p>Em seguida: transformar esses números em dashboard e na classe Stat.</p></div>
+  <div class="slide-num">7</div>
+</div>
+
+<!-- 8 TAKEAWAYS -->
+<div class="slide slide-cover" id="fim">
+  <div class="kicker">PARA LEVAR PARA O TECLADO</div>
+  <h1>Barre o defeito na porta</h1>
+  <p class="sub">A Collection certa para cada papel · dado entra por uma camada isolada · ler, validar, mapear · o relatório de validação é entregável.</p>
+  <div class="ref">Modelo: Create Trains from Database (AnyLogic 8.9). Pátio: Itaguaí.</div>
+  <div class="slide-num">8</div>
+</div>
+
+<script>
+  function toggleMode(){var b=document.body,btn=document.getElementById('modeBtn');
+    if(b.classList.contains('aula')){b.classList.remove('aula');b.classList.add('doc');btn.textContent='Modo: Documento';}
+    else{b.classList.remove('doc');b.classList.add('aula');btn.textContent='Modo: Aula';}}
+  var secs=Array.from(document.querySelectorAll('.slide[id]')),lks=Array.from(document.querySelectorAll('.topnav a.navlink'));
+  function onScroll(){var pos=scrollY+120,cur=secs[0];secs.forEach(function(s){if(s.offsetTop<=pos)cur=s;});
+    lks.forEach(function(l){l.style.background=(l.getAttribute('href')==='#'+cur.id)?'rgba(255,255,255,.18)':'transparent';});}
+  addEventListener('scroll',onScroll);onScroll();
+</script>
+</body>
+</html>

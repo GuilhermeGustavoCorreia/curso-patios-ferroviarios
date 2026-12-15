@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aula · Java para AnyLogic · Pátios Ferroviários</title>
+<link rel="icon" type="image/png" href="../../img/avatar_genoa.png">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{--navy:#1F3A5F;--navy2:#0d2240;--coral:#C2492E;--gold:#D4A23C;--cream:#F6E6B6;--ink:#2B2B2B;--muted:#6B6B6B;--accent:#00a1e0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter','Segoe UI',Tahoma,sans-serif;color:var(--ink);line-height:1.65;background:#fff;}
+  .topnav{position:fixed;top:0;left:0;right:0;height:54px;background:rgba(31,58,95,.97);backdrop-filter:blur(6px);z-index:900;display:flex;align-items:center;gap:6px;padding:0 18px;box-shadow:0 2px 10px rgba(0,0,0,.18);}
+  .topnav .brand{display:flex;align-items:center;gap:10px;margin-right:auto;}
+  .topnav .brand img{height:24px;}
+  .topnav .brand span{color:#fff;font-weight:700;font-size:.85em;letter-spacing:1px;}
+  .topnav a.navlink{color:#cdd9ea;text-decoration:none;font-size:.76em;font-weight:600;padding:7px 9px;border-radius:7px;}
+  .topnav a.navlink:hover{color:#fff;background:rgba(255,255,255,.12);}
+  .topnav .toolbtn{background:var(--gold);color:#1a1a1a;border:none;font-family:inherit;font-weight:700;font-size:.76em;padding:8px 12px;border-radius:7px;cursor:pointer;}
+  .topnav .toolbtn.ghost{background:transparent;color:#cdd9ea;border:1px solid rgba(255,255,255,.28);}
+  @media(max-width:980px){.topnav a.navlink{display:none;}}
+  .slide{min-height:100vh;padding:90px 80px 70px;display:flex;flex-direction:column;justify-content:center;border-bottom:4px solid var(--navy);position:relative;page-break-after:always;scroll-margin-top:54px;}
+  .slide-cover{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;text-align:center;}
+  .slide-cover .kicker{color:var(--gold);letter-spacing:4px;font-size:.85em;font-weight:700;margin-bottom:14px;}
+  .slide-cover h1{font-size:2.8em;font-weight:800;line-height:1.12;margin-bottom:14px;}
+  .slide-cover .sub{font-size:1.22em;font-weight:300;color:#90caf9;max-width:780px;margin:0 auto;}
+  .slide-cover .ref{margin-top:24px;font-size:.85em;color:#b0bec5;font-style:italic;}
+  .slide-cover .logos{display:flex;gap:50px;justify-content:center;align-items:center;margin-top:32px;}
+  .slide-cover .logos img{height:42px;}
+  .kicker{color:var(--gold);letter-spacing:4px;font-size:.8em;font-weight:700;margin-bottom:10px;}
+  h2.t{font-size:1.9em;color:var(--navy);margin-bottom:18px;border-bottom:3px solid var(--accent);padding-bottom:10px;}
+  h3{color:var(--navy);font-size:1.12em;margin:14px 0 8px;}
+  p,li{font-size:1.02em;color:#333;line-height:1.7;}
+  .lead{font-size:1.14em;color:#444;max-width:920px;margin-bottom:12px;}
+  ul{padding-left:22px;margin:8px 0;}
+  li{margin-bottom:6px;}
+  strong{color:var(--navy);}
+  code{background:#eef2f7;border:1px solid #dce4ef;border-radius:4px;padding:1px 6px;font-size:.9em;color:var(--coral);font-family:Consolas,Monaco,monospace;}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;}
+  .two.t{align-items:flex-start;}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  @media(max-width:860px){.two,.three{grid-template-columns:1fr;}}
+  .box{background:#f5f8fc;border:1px solid #dce4ef;border-radius:10px;padding:16px 20px;margin:10px 0;}
+  .box h3{margin-top:0;}
+  .rail-box{background:#fbeae5;border:2px solid var(--coral);border-radius:12px;padding:16px 22px;margin:12px 0;}
+  .rail-box h3{color:var(--coral);margin-top:0;}
+  .rail-box .tag{font-size:.7em;font-weight:700;letter-spacing:1px;color:#fff;background:var(--coral);padding:3px 9px;border-radius:20px;}
+  .warn{background:#fff3e0;border:2px solid #ffb74d;border-radius:12px;padding:14px 20px;margin:12px 0;}
+  .warn h3{color:#e65100;margin-top:0;}
+  .good{background:#e8f5e9;border:2px solid #66bb6a;border-radius:12px;padding:14px 20px;margin:12px 0;}
+  .good h3{color:#2e7d32;margin-top:0;}
+  .code{font-family:Consolas,Monaco,monospace;font-size:.86em;background:#1a1a2e;color:#cfe0ff;padding:14px 16px;border-radius:8px;line-height:1.7;overflow:auto;}
+  .code .c{color:#7a8aa0;}.code .k{color:#d4a23c;}.code .s{color:#90caf9;}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.95em;}
+  th{background:var(--navy);color:#fff;text-align:left;padding:9px 13px;}
+  td{padding:8px 13px;border-bottom:1px solid #ddd;vertical-align:top;}
+  tr:nth-child(even) td{background:#f5f8fc;}
+  .slide-num{position:absolute;bottom:20px;right:30px;font-size:.78em;color:#aaa;}
+  .slide-cover .slide-num{color:#90caf9;opacity:.5;}
+  .slide-logo-link{position:absolute;top:64px;right:30px;z-index:10;display:block;line-height:0;}
+  .slide-logo{height:28px;}
+  .footnote{font-size:.82em;color:var(--muted);margin-top:10px;}
+  .src{font-size:.72em;color:#9aa7bd;}
+  body.doc .slide{min-height:auto;padding:46px 70px;justify-content:flex-start;}
+  body.doc .slide-cover{min-height:60vh;justify-content:center;}
+  body.doc .slide-num{position:static;text-align:right;margin-top:18px;}
+  @media print{.topnav{display:none!important;}.slide{min-height:auto;padding:30px 36px;border-bottom:1px solid #ccc;}.slide-num{display:none;}.slide-logo-link{top:16px;}.slide-cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;}th,.rail-box,.warn,.good{-webkit-print-color-adjust:exact;print-color-adjust:exact;}body{font-size:11px;}}
+</style>
+</head>
+<body class="aula">
+<nav class="topnav">
+  <div class="brand"><img src="../../img/avatar_genoa.png" alt="Genoa"><span>DIA 2 · JAVA</span></div>
+  <a class="navlink" href="#capa">Início</a>
+  <a class="navlink" href="#quanto">Quanto Java</a>
+  <a class="navlink" href="#sintaxe">Sintaxe</a>
+  <a class="navlink" href="#tipos">Tipos</a>
+  <a class="navlink" href="#metodos">Métodos</a>
+  <a class="navlink" href="#maos">Mãos à obra</a>
+  <button class="toolbtn" id="modeBtn" onclick="toggleMode()">Modo: Aula</button>
+  <button class="toolbtn ghost" onclick="window.print()">Imprimir</button>
+</nav>
+
+<!-- 1 CAPA -->
+<div class="slide slide-cover" id="capa">
+  <div class="kicker">DIA 2 · FUNDAMENTOS DE CÓDIGO</div>
+  <h1>Java: a língua embaixo dos blocos</h1>
+  <p class="sub">Todo campo, condição e ação do AnyLogic é Java. Você não precisa virar programador Java; precisa ler e escrever o suficiente para o modelo fazer o que você quer.</p>
+  <div class="ref">Base: módulo "Java &amp; AnyLogic" do treinamento avançado da Genoa. O AnyLogic roda sobre a JVM.</div>
+  <div class="logos"><img src="../../img/Genoa_logo_branco.png" alt="Genoa"><img src="../../img/anylogic_white.png" alt="AnyLogic"></div>
+  <div class="slide-num">1</div>
+</div>
+
+<!-- 2 QUANTO JAVA -->
+<div class="slide" id="quanto">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">A POSTURA CERTA</div>
+  <h2 class="t">Quanto Java você precisa saber</h2>
+  <div class="two t">
+    <div>
+      <p class="lead">O recado do material é direto: você <strong>não</strong> precisa dominar programação orientada a objetos inteira. Precisa entender <strong>tipos de dados</strong> e a <strong>sintaxe</strong> de expressões e comandos.</p>
+      <p>Java aparece em todo lugar do AnyLogic: na condição de um <code>SelectOutput</code>, no valor de um parâmetro, numa ação de bloco, numa função do agente. Ler e escrever esses trechos é a habilidade que destrava o resto do curso.</p>
+    </div>
+    <div class="box"><h3>Onde você já escreve Java no AnyLogic</h3><ul>
+      <li>Condições e campos de blocos (<code>agent.produto == GRÃO</code>).</li>
+      <li>Ações "On enter", "On exit", "On startup".</li>
+      <li>Funções e variáveis do agente.</li>
+      <li>Parâmetros e expressões.</li>
+    </ul></div>
+  </div>
+  <p class="src">"You do not have to learn full OO programming. You need to understand Java data types, expression and statement syntax." (material Genoa)</p>
+  <div class="slide-num">2</div>
+</div>
+
+<!-- 3 SINTAXE -->
+<div class="slide" id="sintaxe">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">O QUE PEGA TODO MUNDO</div>
+  <h2 class="t">Seis regras de sintaxe</h2>
+  <div class="two t">
+    <div>
+      <ul>
+        <li><strong>Case-sensitive</strong>: <code>MyVar</code> é diferente de <code>myVar</code>.</li>
+        <li><strong>Sem espaços</strong> em nomes: <code>"My Var"</code> é inválido.</li>
+        <li>Todo comando termina com <strong><code>;</code></strong>: <code>myVar = 150;</code></li>
+        <li>Toda função tem <strong>parênteses</strong>: <code>time()</code>, <code>add(a)</code>.</li>
+        <li>O <strong>ponto</strong> entra no objeto: <code>agent.event.restart()</code>.</li>
+        <li>Índices de array vão de <strong>0 a N-1</strong>.</li>
+      </ul>
+    </div>
+    <div class="warn"><h3>Os erros clássicos</h3><p>Esquecer o <code>;</code>, trocar maiúscula/minúscula num nome, e acessar <code>lista.get(tamanho)</code> em vez de <code>get(tamanho-1)</code>. Três quartos dos erros de compilação do curso moram aqui.</p></div>
+  </div>
+  <div class="slide-num">3</div>
+</div>
+
+<!-- 4 TIPOS -->
+<div class="slide" id="tipos">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">O ALICERCE</div>
+  <h2 class="t">Tipos de dados</h2>
+  <table>
+    <tr><th>Categoria</th><th>Tipo</th><th>Para quê</th></tr>
+    <tr><td rowspan="3"><strong>Primitivos</strong></td><td><code>double</code></td><td>números reais: <code>1.43</code>, <code>-14.0</code> (tempos, velocidades)</td></tr>
+    <tr><td><code>int</code></td><td>inteiros: <code>12</code>, <code>-5000</code> (nº de vagões)</td></tr>
+    <tr><td><code>boolean</code></td><td>só <code>true</code>/<code>false</code> (nunca 1/0): linha livre?</td></tr>
+    <tr><td rowspan="3"><strong>Classes</strong></td><td><code>String</code></td><td>texto: <code>"Itaguaí"</code>, nome da linha</td></tr>
+    <tr><td><code>ArrayList</code>, <code>LinkedList</code></td><td>coleções de objetos (próxima aula)</td></tr>
+    <tr><td><code>RailwayTrack</code>, <code>Train</code>…</td><td>objetos do próprio AnyLogic</td></tr>
+  </table>
+  <p class="footnote">Primitivos guardam um valor; classes guardam objetos (e têm métodos, acessados com o ponto). Há muitas outras: ver as <em>AnyLogic and Java Class References</em>.</p>
+  <div class="slide-num">4</div>
+</div>
+
+<!-- 5 MÉTODOS -->
+<div class="slide" id="metodos">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">ORGANIZAR O CÓDIGO</div>
+  <h2 class="t">Funções, métodos e classes</h2>
+  <div class="two t">
+    <div>
+      <p class="lead">Quando a mesma lógica se repete, ela vira uma <strong>função</strong> (método). O AnyLogic deixa criar vários métodos num agente, e classes próprias (Helper) para o que não pertence a um agente só.</p>
+      <ul>
+        <li><strong>Método no agente</strong>: a regra do pátio mora no agente <code>Pátio</code>.</li>
+        <li><strong>Classe Helper</strong>: utilitários sem estado, reutilizáveis.</li>
+        <li>Depois, o que repete entre projetos vira <strong>biblioteca .jar</strong> (aula de biblioteca Java).</li>
+      </ul>
+    </div>
+    <div>
+      <div class="code"><span class="c">// método no agente Pátio: trens na fila</span><br><span class="k">int</span> trensNaFila() {<br>&nbsp;&nbsp;<span class="k">return</span> filaRecepcao.size();<br>}<br><br><span class="c">// uso numa condição de bloco</span><br>trensNaFila() &gt; 3</div>
+      <p class="footnote">Nome claro, tipo de retorno certo, uma responsabilidade. É a ponte para a classe Stat e para a biblioteca Java.</p>
+    </div>
+  </div>
+  <div class="slide-num">5</div>
+</div>
+
+<!-- 6 MÃOS À OBRA -->
+<div class="slide" id="maos">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">HANDS-ON · DIA 2 (CÓDIGO)</div>
+  <h2 class="t">Mãos à obra: escrever o primeiro Java</h2>
+  <table>
+    <tr><th>#</th><th>Passo</th><th>Resultado</th></tr>
+    <tr><td>1</td><td>Declarar variáveis com o tipo certo (<code>int</code>, <code>double</code>, <code>boolean</code>)</td><td>Dados tipados</td></tr>
+    <tr><td>2</td><td>Escrever um método no agente <code>Pátio</code> (ex.: <code>trensNaFila()</code>)</td><td>Lógica localizável</td></tr>
+    <tr><td>3</td><td>Usar o método numa condição de bloco (dot notation)</td><td>Decisão por código</td></tr>
+    <tr><td>4</td><td>Ler um erro de compilação e corrigir (<code>;</code>, maiúscula, índice)</td><td>Autonomia para depurar</td></tr>
+  </table>
+  <div class="rail-box"><span class="tag">ENTREGÁVEL</span><h3>Você lê e escreve o Java que o modelo precisa, sem medo do editor.</h3><p>Com isso no bolso, as estruturas de dados (próxima aula) deixam de ser bicho de sete cabeças.</p></div>
+  <div class="slide-num">6</div>
+</div>
+
+<!-- 7 TAKEAWAYS -->
+<div class="slide slide-cover" id="fim">
+  <div class="kicker">PARA LEVAR PARA O TECLADO</div>
+  <h1>Tipos e sintaxe, o resto vem</h1>
+  <p class="sub">Não precisa de OO completo · case-sensitive, <code>;</code>, <code>()</code>, ponto, índice 0..N-1 · primitivos guardam valor, classes guardam objetos · lógica que repete vira método.</p>
+  <div class="ref">Base: Java &amp; AnyLogic (treinamento avançado Genoa). Referência: Java (linguagem) e AnyLogic Class Reference.</div>
+  <div class="slide-num">7</div>
+</div>
+
+<script>
+  function toggleMode(){var b=document.body,btn=document.getElementById('modeBtn');
+    if(b.classList.contains('aula')){b.classList.remove('aula');b.classList.add('doc');btn.textContent='Modo: Documento';}
+    else{b.classList.remove('doc');b.classList.add('aula');btn.textContent='Modo: Aula';}}
+  var secs=Array.from(document.querySelectorAll('.slide[id]')),lks=Array.from(document.querySelectorAll('.topnav a.navlink'));
+  function onScroll(){var pos=scrollY+120,cur=secs[0];secs.forEach(function(s){if(s.offsetTop<=pos)cur=s;});
+    lks.forEach(function(l){l.style.background=(l.getAttribute('href')==='#'+cur.id)?'rgba(255,255,255,.18)':'transparent';});}
+  addEventListener('scroll',onScroll);onScroll();
+</script>
+</body>
+</html>

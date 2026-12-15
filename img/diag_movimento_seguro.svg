@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 225" width="660" height="225">
+<rect width="660" height="225" fill="white"/>
+<line x1="30" y1="120" x2="215" y2="120" stroke="#1F3A5F" stroke-width="5"/>
+<text x="115" y="140" text-anchor="middle" font-family="Inter,Arial" font-size="15" font-weight="700" fill="#1F3A5F">A</text>
+<line x1="215" y1="120" x2="470" y2="120" stroke="#1F3A5F" stroke-width="5"/>
+<text x="340" y="110" text-anchor="middle" font-family="Inter,Arial" font-size="15" font-weight="700" fill="#1F3A5F">B</text>
+<path d="M215,120 C255,120 255,163 305,163 L385,163 C435,163 435,120 470,120" fill="none" stroke="#1F3A5F" stroke-width="5"/>
+<text x="345" y="182" text-anchor="middle" font-family="Inter,Arial" font-size="15" font-weight="700" fill="#1F3A5F">D</text>
+<ellipse cx="470" cy="120" rx="20" ry="15" fill="none" stroke="#C2492E" stroke-width="2.5"/>
+<line x1="490" y1="120" x2="625" y2="120" stroke="#1F3A5F" stroke-width="5"/>
+<text x="614" y="140" text-anchor="middle" font-family="Inter,Arial" font-size="15" font-weight="700" fill="#1F3A5F">C</text>
+<text x="100" y="58" text-anchor="middle" font-family="Inter,Arial" font-size="12.5" font-weight="700" fill="#1F3A5F">Trens partem daqui</text>
+<text x="100" y="74" text-anchor="middle" font-family="Inter,Arial" font-size="12.5" font-weight="700" fill="#1F3A5F">a cada 5 min</text>
+<text x="470" y="60" text-anchor="middle" font-family="Inter,Arial" font-size="12.5" font-weight="700" fill="#C2492E">B e D se juntam aqui</text>
+<text x="470" y="76" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#C2492E">AMV CBD (switchCBD)</text>
+<text x="345" y="208" text-anchor="middle" font-family="Inter,Arial" font-size="12.5" fill="#1F3A5F">1 a cada 3 trens entra no trilho D e espera de 3 a 10 min</text>
+</svg>

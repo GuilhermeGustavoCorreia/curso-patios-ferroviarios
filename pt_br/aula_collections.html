@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aula · Estruturas de dados do AnyLogic (Collections) · Pátios Ferroviários</title>
+<link rel="icon" type="image/png" href="../../img/avatar_genoa.png">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{--navy:#1F3A5F;--navy2:#0d2240;--coral:#C2492E;--gold:#D4A23C;--cream:#F6E6B6;--ink:#2B2B2B;--muted:#6B6B6B;--accent:#00a1e0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter','Segoe UI',Tahoma,sans-serif;color:var(--ink);line-height:1.65;background:#fff;}
+  .topnav{position:fixed;top:0;left:0;right:0;height:54px;background:rgba(31,58,95,.97);backdrop-filter:blur(6px);z-index:900;display:flex;align-items:center;gap:6px;padding:0 18px;box-shadow:0 2px 10px rgba(0,0,0,.18);}
+  .topnav .brand{display:flex;align-items:center;gap:10px;margin-right:auto;}
+  .topnav .brand img{height:24px;}
+  .topnav .brand span{color:#fff;font-weight:700;font-size:.85em;letter-spacing:1px;}
+  .topnav a.navlink{color:#cdd9ea;text-decoration:none;font-size:.76em;font-weight:600;padding:7px 9px;border-radius:7px;}
+  .topnav a.navlink:hover{color:#fff;background:rgba(255,255,255,.12);}
+  .topnav .toolbtn{background:var(--gold);color:#1a1a1a;border:none;font-family:inherit;font-weight:700;font-size:.76em;padding:8px 12px;border-radius:7px;cursor:pointer;}
+  .topnav .toolbtn.ghost{background:transparent;color:#cdd9ea;border:1px solid rgba(255,255,255,.28);}
+  @media(max-width:980px){.topnav a.navlink{display:none;}}
+  .slide{min-height:100vh;padding:90px 80px 70px;display:flex;flex-direction:column;justify-content:center;border-bottom:4px solid var(--navy);position:relative;page-break-after:always;scroll-margin-top:54px;}
+  .slide-cover{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;text-align:center;}
+  .slide-cover .kicker{color:var(--gold);letter-spacing:4px;font-size:.85em;font-weight:700;margin-bottom:14px;}
+  .slide-cover h1{font-size:2.8em;font-weight:800;line-height:1.12;margin-bottom:14px;}
+  .slide-cover .sub{font-size:1.22em;font-weight:300;color:#90caf9;max-width:780px;margin:0 auto;}
+  .slide-cover .ref{margin-top:24px;font-size:.85em;color:#b0bec5;font-style:italic;}
+  .slide-cover .logos{display:flex;gap:50px;justify-content:center;align-items:center;margin-top:32px;}
+  .slide-cover .logos img{height:42px;}
+  .kicker{color:var(--gold);letter-spacing:4px;font-size:.8em;font-weight:700;margin-bottom:10px;}
+  h2.t{font-size:1.9em;color:var(--navy);margin-bottom:18px;border-bottom:3px solid var(--accent);padding-bottom:10px;}
+  h3{color:var(--navy);font-size:1.12em;margin:14px 0 8px;}
+  p,li{font-size:1.02em;color:#333;line-height:1.7;}
+  .lead{font-size:1.14em;color:#444;max-width:920px;margin-bottom:12px;}
+  ul{padding-left:22px;margin:8px 0;}
+  li{margin-bottom:6px;}
+  strong{color:var(--navy);}
+  code{background:#eef2f7;border:1px solid #dce4ef;border-radius:4px;padding:1px 6px;font-size:.9em;color:var(--coral);font-family:Consolas,Monaco,monospace;}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;}
+  .two.t{align-items:flex-start;}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  @media(max-width:860px){.two,.three{grid-template-columns:1fr;}}
+  .box{background:#f5f8fc;border:1px solid #dce4ef;border-radius:10px;padding:16px 20px;margin:10px 0;}
+  .box h3{margin-top:0;}
+  .rail-box{background:#fbeae5;border:2px solid var(--coral);border-radius:12px;padding:16px 22px;margin:12px 0;}
+  .rail-box h3{color:var(--coral);margin-top:0;}
+  .rail-box .tag{font-size:.7em;font-weight:700;letter-spacing:1px;color:#fff;background:var(--coral);padding:3px 9px;border-radius:20px;}
+  .good{background:#e8f5e9;border:2px solid #66bb6a;border-radius:12px;padding:14px 20px;margin:12px 0;}
+  .good h3{color:#2e7d32;margin-top:0;}
+  .code{font-family:Consolas,Monaco,monospace;font-size:.85em;background:#1a1a2e;color:#cfe0ff;padding:14px 16px;border-radius:8px;line-height:1.7;overflow:auto;}
+  .code .c{color:#7a8aa0;}.code .k{color:#d4a23c;}.code .s{color:#90caf9;}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.95em;}
+  th{background:var(--navy);color:#fff;text-align:left;padding:9px 13px;}
+  td{padding:8px 13px;border-bottom:1px solid #ddd;vertical-align:top;}
+  tr:nth-child(even) td{background:#f5f8fc;}
+  .slide-num{position:absolute;bottom:20px;right:30px;font-size:.78em;color:#aaa;}
+  .slide-cover .slide-num{color:#90caf9;opacity:.5;}
+  .slide-logo-link{position:absolute;top:64px;right:30px;z-index:10;display:block;line-height:0;}
+  .slide-logo{height:28px;}
+  .footnote{font-size:.82em;color:var(--muted);margin-top:10px;}
+  .src{font-size:.72em;color:#9aa7bd;}
+  body.doc .slide{min-height:auto;padding:46px 70px;justify-content:flex-start;}
+  body.doc .slide-cover{min-height:60vh;justify-content:center;}
+  body.doc .slide-num{position:static;text-align:right;margin-top:18px;}
+  @media print{.topnav{display:none!important;}.slide{min-height:auto;padding:30px 36px;border-bottom:1px solid #ccc;}.slide-num{display:none;}.slide-logo-link{top:16px;}.slide-cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;}th,.rail-box,.good{-webkit-print-color-adjust:exact;print-color-adjust:exact;}body{font-size:11px;}}
+</style>
+</head>
+<body class="aula">
+<nav class="topnav">
+  <div class="brand"><img src="../../img/avatar_genoa.png" alt="Genoa"><span>DIA 2 · ESTRUTURAS DE DADOS</span></div>
+  <a class="navlink" href="#capa">Início</a>
+  <a class="navlink" href="#taxonomia">As 3 famílias</a>
+  <a class="navlink" href="#listas">Listas</a>
+  <a class="navlink" href="#conjuntos">Conjuntos</a>
+  <a class="navlink" href="#mapas">Mapas</a>
+  <a class="navlink" href="#anylogic">No AnyLogic</a>
+  <a class="navlink" href="#maos">Mãos à obra</a>
+  <button class="toolbtn" id="modeBtn" onclick="toggleMode()">Modo: Aula</button>
+  <button class="toolbtn ghost" onclick="window.print()">Imprimir</button>
+</nav>
+
+<!-- 1 CAPA -->
+<div class="slide slide-cover" id="capa">
+  <div class="kicker">DIA 2 · FUNDAMENTOS DE CÓDIGO</div>
+  <h1>Estruturas de dados do AnyLogic</h1>
+  <p class="sub">Listas, conjuntos e mapas: as Collections do Java que o AnyLogic oferece. A estrutura certa deixa o código claro e rápido; a errada esconde bug e lentidão.</p>
+  <div class="ref">Base: módulo "Estruturas de dados" (treinamento avançado Genoa) + anylogic.help/advanced/code/collections.</div>
+  <div class="logos"><img src="../../img/Genoa_logo_branco.png" alt="Genoa"><img src="../../img/anylogic_white.png" alt="AnyLogic"></div>
+  <div class="slide-num">1</div>
+</div>
+
+<!-- 2 TAXONOMIA -->
+<div class="slide" id="taxonomia">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">TRÊS FAMÍLIAS</div>
+  <h2 class="t">Listas, conjuntos e mapas</h2>
+  <div class="three">
+    <div class="box"><h3>Listas</h3><p>Sequência ordenada; <strong>permite repetidos</strong> e acesso por índice. <code>ArrayList</code>, <code>LinkedList</code>.</p></div>
+    <div class="box"><h3>Conjuntos (Sets)</h3><p><strong>Sem repetidos</strong>, sem acesso por índice. <code>LinkedHashSet</code>, <code>TreeSet</code>.</p></div>
+    <div class="box"><h3>Mapas</h3><p>Pares <strong>&lt;chave, valor&gt;</strong>; busca pela chave. <code>TreeMap</code>, <code>LinkedHashMap</code>.</p></div>
+  </div>
+  <div class="good"><h3>A pergunta que escolhe a estrutura</h3><p>Preciso guardar <em>repetidos</em> e acessar por posição? Lista. Só me importa se <em>pertence</em>, sem repetir? Conjunto. Busco um valor <em>por uma chave</em>? Mapa.</p></div>
+  <p class="src">As classes entre parênteses são as mais usadas (e as que o AnyLogic oferece na Collection), mas não as únicas. (material Genoa)</p>
+  <div class="slide-num">2</div>
+</div>
+
+<!-- 3 LISTAS -->
+<div class="slide" id="listas">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">LISTAS</div>
+  <h2 class="t">ArrayList e LinkedList</h2>
+  <div class="two t">
+    <div>
+      <p class="lead">Listas permitem elementos <strong>repetidos</strong> e nulos, e acesso por índice. As duas classes diferem na implementação:</p>
+      <ul>
+        <li><strong>ArrayList</strong>: parecida com array; cresce 50% quando enche. Rápida para <strong>acessar por índice</strong>.</li>
+        <li><strong>LinkedList</strong>: lista ligada. Mais eficiente para <strong>adicionar e remover</strong>.</li>
+      </ul>
+      <p class="footnote">No pátio: uma <code>LinkedList</code> para a fila de trens (entra/sai toda hora); uma <code>ArrayList</code> quando você acessa muito por posição.</p>
+    </div>
+    <div>
+      <div class="code"><span class="k">ArrayList</span>&lt;Integer&gt; pesos = <span class="k">new</span> ArrayList&lt;&gt;();<br>pesos.add(3000);<br>pesos.add(7000);<br><span class="c">// acesso por índice (0..N-1)</span><br>pesos.get(0); <span class="c">// 3000</span><br>pesos.get(1); <span class="c">// 7000</span><br>pesos.remove(0);<br>pesos.size(); <span class="c">// 1</span></div>
+    </div>
+  </div>
+  <div class="slide-num">3</div>
+</div>
+
+<!-- 4 CONJUNTOS -->
+<div class="slide" id="conjuntos">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">CONJUNTOS</div>
+  <h2 class="t">LinkedHashSet e TreeSet</h2>
+  <div class="two t">
+    <div>
+      <p class="lead">Conjuntos <strong>não permitem repetidos</strong>, o que dispensa checar <code>contains()</code> antes de inserir. Em troca, <strong>não têm acesso por índice</strong>.</p>
+      <ul>
+        <li><strong>LinkedHashSet</strong>: mantém a ordem de <strong>inserção</strong>.</li>
+        <li><strong>TreeSet</strong>: mantém a ordem <strong>natural</strong> (crescente/alfabética).</li>
+      </ul>
+    </div>
+    <div class="rail-box"><span class="tag">NO PÁTIO</span><h3>Linhas reservadas</h3><p>Um <code>Set&lt;RailwayTrack&gt;</code> com as linhas reservadas agora: cada linha aparece uma vez só, e perguntar "esta linha está reservada?" é imediato.</p></div>
+  </div>
+  <div class="slide-num">4</div>
+</div>
+
+<!-- 5 MAPAS -->
+<div class="slide" id="mapas">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">MAPAS</div>
+  <h2 class="t">TreeMap e LinkedHashMap</h2>
+  <div class="two t">
+    <div>
+      <p class="lead">Mapas guardam pares <strong>&lt;chave, valor&gt;</strong>. Insere com <code>put(chave, valor)</code>; não aceita chave duplicada (o valor é sobreposto). Busca, remove e testa pela chave.</p>
+      <ul>
+        <li><strong>TreeMap</strong>: ordena as chaves de forma natural.</li>
+        <li><strong>LinkedHashMap</strong>: mantém a ordem de inserção.</li>
+      </ul>
+      <p class="footnote">Linha por ID, tempo de ciclo por virador, throughput por produto: tudo é mapa.</p>
+    </div>
+    <div>
+      <div class="code"><span class="c">// tempo de ciclo por virador</span><br><span class="k">LinkedHashMap</span>&lt;String,Double&gt; ciclo = <span class="k">new</span> LinkedHashMap&lt;&gt;();<br>ciclo.put(<span class="s">"VV-01"</span>, 6.5);<br>ciclo.put(<span class="s">"VV-02"</span>, 7.2);<br><span class="c">// busca pela chave</span><br>ciclo.get(<span class="s">"VV-01"</span>); <span class="c">// 6.5</span><br>ciclo.containsKey(<span class="s">"VV-03"</span>); <span class="c">// false</span><br>ciclo.remove(<span class="s">"VV-02"</span>);</div>
+    </div>
+  </div>
+  <div class="slide-num">5</div>
+</div>
+
+<!-- 6 NO ANYLOGIC -->
+<div class="slide" id="anylogic">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">NA FERRAMENTA</div>
+  <h2 class="t">Collection no AnyLogic</h2>
+  <div class="two t">
+    <div>
+      <p class="lead">O AnyLogic tem o elemento <strong>Collection</strong>: você arrasta para o agente e escolhe a classe (ArrayList, LinkedHashMap, etc.) e os tipos de elemento.</p>
+      <ul>
+        <li>Arrastar a <strong>Collection</strong>, nomear, escolher a classe e os tipos.</li>
+        <li>Uma <strong>população de agentes é uma coleção</strong>: dá para iterar sobre ela.</li>
+        <li>Percorrer com <code>for</code>: <code>for (Train t : trens) { ... }</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="code"><span class="c">// iterar uma coleção / população</span><br><span class="k">for</span> (Train t : trens) {<br>&nbsp;&nbsp;<span class="k">if</span> (t.produto == GRÃO)<br>&nbsp;&nbsp;&nbsp;&nbsp;totalGrao += t.vagoes;<br>}</div>
+      <p class="src">anylogic.help/advanced/code/collections e /anylogic/data/collection-variables.</p>
+    </div>
+  </div>
+  <div class="slide-num">6</div>
+</div>
+
+<!-- 7 MÃOS À OBRA -->
+<div class="slide" id="maos">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">HANDS-ON · DIA 2 (DADOS)</div>
+  <h2 class="t">Mãos à obra: a estrutura certa no pátio</h2>
+  <table>
+    <tr><th>#</th><th>Passo</th><th>Estrutura</th></tr>
+    <tr><td>1</td><td>Fila de trens aguardando linha</td><td><code>LinkedList&lt;Train&gt;</code></td></tr>
+    <tr><td>2</td><td>Linha por ID → objeto</td><td><code>LinkedHashMap&lt;String,RailwayTrack&gt;</code></td></tr>
+    <tr><td>3</td><td>Linhas reservadas agora</td><td><code>LinkedHashSet&lt;RailwayTrack&gt;</code></td></tr>
+    <tr><td>4</td><td>Tempo de ciclo por virador (arrastar Collection)</td><td><code>LinkedHashMap&lt;String,Double&gt;</code></td></tr>
+    <tr><td>5</td><td>Iterar a população de trens e somar por produto</td><td><code>for (Train t : trens)</code></td></tr>
+  </table>
+  <div class="rail-box"><span class="tag">ENTREGÁVEL</span><h3>Cada dado do pátio na estrutura que o torna claro e rápido.</h3><p>Essas escolhas voltam no Dia 3: a estrutura errada no caminho quente é a primeira causa de lentidão.</p></div>
+  <div class="slide-num">7</div>
+</div>
+
+<!-- 8 TAKEAWAYS -->
+<div class="slide slide-cover" id="fim">
+  <div class="kicker">PARA LEVAR PARA O TECLADO</div>
+  <h1>A estrutura segue o papel</h1>
+  <p class="sub">Repetidos e índice? Lista · pertence sem repetir? Conjunto · valor por chave? Mapa · população é coleção, itere com for · a escolha afeta clareza e desempenho.</p>
+  <div class="ref">Base: Estruturas de dados (treinamento avançado Genoa) + anylogic.help/advanced/code/collections.</div>
+  <div class="slide-num">8</div>
+</div>
+
+<script>
+  function toggleMode(){var b=document.body,btn=document.getElementById('modeBtn');
+    if(b.classList.contains('aula')){b.classList.remove('aula');b.classList.add('doc');btn.textContent='Modo: Documento';}
+    else{b.classList.remove('doc');b.classList.add('aula');btn.textContent='Modo: Aula';}}
+  var secs=Array.from(document.querySelectorAll('.slide[id]')),lks=Array.from(document.querySelectorAll('.topnav a.navlink'));
+  function onScroll(){var pos=scrollY+120,cur=secs[0];secs.forEach(function(s){if(s.offsetTop<=pos)cur=s;});
+    lks.forEach(function(l){l.style.background=(l.getAttribute('href')==='#'+cur.id)?'rgba(255,255,255,.18)':'transparent';});}
+  addEventListener('scroll',onScroll);onScroll();
+</script>
+</body>
+</html>

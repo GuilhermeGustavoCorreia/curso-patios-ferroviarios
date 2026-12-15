@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aula · Integração Python e IA · Pátios Ferroviários</title>
+<link rel="icon" type="image/png" href="../../img/avatar_genoa.png">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{--navy:#1F3A5F;--navy2:#0d2240;--coral:#C2492E;--gold:#D4A23C;--cream:#F6E6B6;--ink:#2B2B2B;--muted:#6B6B6B;--accent:#00a1e0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter','Segoe UI',Tahoma,sans-serif;color:var(--ink);line-height:1.65;background:#fff;}
+  .topnav{position:fixed;top:0;left:0;right:0;height:54px;background:rgba(31,58,95,.97);backdrop-filter:blur(6px);z-index:900;display:flex;align-items:center;gap:6px;padding:0 18px;box-shadow:0 2px 10px rgba(0,0,0,.18);}
+  .topnav .brand{display:flex;align-items:center;gap:10px;margin-right:auto;}
+  .topnav .brand img{height:24px;}
+  .topnav .brand span{color:#fff;font-weight:700;font-size:.85em;letter-spacing:1px;}
+  .topnav a.navlink{color:#cdd9ea;text-decoration:none;font-size:.76em;font-weight:600;padding:7px 9px;border-radius:7px;}
+  .topnav a.navlink:hover{color:#fff;background:rgba(255,255,255,.12);}
+  .topnav .toolbtn{background:var(--gold);color:#1a1a1a;border:none;font-family:inherit;font-weight:700;font-size:.76em;padding:8px 12px;border-radius:7px;cursor:pointer;}
+  .topnav .toolbtn.ghost{background:transparent;color:#cdd9ea;border:1px solid rgba(255,255,255,.28);}
+  @media(max-width:980px){.topnav a.navlink{display:none;}}
+  .slide{min-height:100vh;padding:90px 80px 70px;display:flex;flex-direction:column;justify-content:center;border-bottom:4px solid var(--navy);position:relative;page-break-after:always;scroll-margin-top:54px;}
+  .slide-cover{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;text-align:center;}
+  .slide-cover .kicker{color:var(--gold);letter-spacing:4px;font-size:.85em;font-weight:700;margin-bottom:14px;}
+  .slide-cover h1{font-size:2.8em;font-weight:800;line-height:1.12;margin-bottom:14px;}
+  .slide-cover .sub{font-size:1.22em;font-weight:300;color:#90caf9;max-width:780px;margin:0 auto;}
+  .slide-cover .ref{margin-top:24px;font-size:.85em;color:#b0bec5;font-style:italic;}
+  .slide-cover .logos{display:flex;gap:50px;justify-content:center;align-items:center;margin-top:32px;}
+  .slide-cover .logos img{height:42px;}
+  .kicker{color:var(--gold);letter-spacing:4px;font-size:.8em;font-weight:700;margin-bottom:10px;}
+  h2.t{font-size:1.9em;color:var(--navy);margin-bottom:18px;border-bottom:3px solid var(--accent);padding-bottom:10px;}
+  h3{color:var(--navy);font-size:1.12em;margin:14px 0 8px;}
+  p,li{font-size:1.02em;color:#333;line-height:1.7;}
+  .lead{font-size:1.14em;color:#444;max-width:920px;margin-bottom:12px;}
+  ul{padding-left:22px;margin:8px 0;}
+  li{margin-bottom:6px;}
+  strong{color:var(--navy);}
+  code{background:#eef2f7;border:1px solid #dce4ef;border-radius:4px;padding:1px 6px;font-size:.9em;color:var(--coral);font-family:Consolas,Monaco,monospace;}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;}
+  .two.t{align-items:flex-start;}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  @media(max-width:860px){.two,.three{grid-template-columns:1fr;}}
+  .box{background:#f5f8fc;border:1px solid #dce4ef;border-radius:10px;padding:16px 20px;margin:10px 0;}
+  .box h3{margin-top:0;}
+  .rail-box{background:#fbeae5;border:2px solid var(--coral);border-radius:12px;padding:16px 22px;margin:12px 0;}
+  .rail-box h3{color:var(--coral);margin-top:0;}
+  .rail-box .tag{font-size:.7em;font-weight:700;letter-spacing:1px;color:#fff;background:var(--coral);padding:3px 9px;border-radius:20px;}
+  .warn{background:#fff3e0;border:2px solid #ffb74d;border-radius:12px;padding:14px 20px;margin:12px 0;}
+  .warn h3{color:#e65100;margin-top:0;}
+  .good{background:#e8f5e9;border:2px solid #66bb6a;border-radius:12px;padding:14px 20px;margin:12px 0;}
+  .good h3{color:#2e7d32;margin-top:0;}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .slide-num{position:absolute;bottom:20px;right:30px;font-size:.78em;color:#aaa;}
+  .slide-cover .slide-num{color:#90caf9;opacity:.5;}
+  .slide-logo-link{position:absolute;top:64px;right:30px;z-index:10;display:block;line-height:0;}
+  .slide-logo{height:28px;}
+  .footnote{font-size:.82em;color:var(--muted);margin-top:10px;}
+  body.doc .slide{min-height:auto;padding:46px 70px;justify-content:flex-start;}
+  body.doc .slide-cover{min-height:60vh;justify-content:center;}
+  body.doc .slide-num{position:static;text-align:right;margin-top:18px;}
+  @media print{.topnav{display:none!important;}.slide{min-height:auto;padding:30px 36px;border-bottom:1px solid #ccc;}.slide-num{display:none;}.slide-logo-link{top:16px;}.slide-cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;}.rail-box,.warn,.good{-webkit-print-color-adjust:exact;print-color-adjust:exact;}body{font-size:11px;}}
+</style>
+</head>
+<body class="aula">
+<nav class="topnav">
+  <div class="brand"><img src="../../img/avatar_genoa.png" alt="Genoa"><span>DIA 3 · PYTHON &amp; IA</span></div>
+  <a class="navlink" href="#capa">Início</a>
+  <a class="navlink" href="#porque">Por que Python</a>
+  <a class="navlink" href="#como">Como integrar</a>
+  <a class="navlink" href="#ia">IA no pátio</a>
+  <a class="navlink" href="#honesto">Onde ajuda</a>
+  <a class="navlink" href="#maos">Mãos à obra</a>
+  <button class="toolbtn" id="modeBtn" onclick="toggleMode()">Modo: Aula</button>
+  <button class="toolbtn ghost" onclick="window.print()">Imprimir</button>
+</nav>
+
+<!-- 1 CAPA -->
+<div class="slide slide-cover" id="capa">
+  <div class="kicker">DIA 3 · FATIA 4 · INTEGRAÇÃO</div>
+  <h1>Python e IA no projeto de pátios</h1>
+  <p class="sub">O AnyLogic é o white box que reproduz a operação. Python traz análise e otimização; a IA entra onde de fato ajuda, sem hype.</p>
+  <div class="ref">Integração em runtime (Pypeline) e por fora (API/Alpyne). IA com track record honesto.</div>
+  <div class="logos"><img src="../../img/Genoa_logo_branco.png" alt="Genoa"><img src="../../img/anylogic_white.png" alt="AnyLogic"></div>
+  <div class="slide-num">1</div>
+</div>
+
+<!-- 2 POR QUE PYTHON -->
+<div class="slide" id="porque">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">PARA QUE SAIR DO ANYLOGIC</div>
+  <h2 class="t">O que o Python faz melhor</h2>
+  <div class="two t">
+    <div>
+      <p class="lead">O AnyLogic simula; o Python tem o ecossistema de análise. Juntos, cada um faz o que faz bem.</p>
+      <ul>
+        <li><strong>Análise de resultados</strong>: pandas e gráficos sobre a saída da varredura.</li>
+        <li><strong>Estatística</strong>: scipy para ajustes, intervalos, testes.</li>
+        <li><strong>Otimização</strong>: Optuna e afins para buscar boas configurações do pátio.</li>
+        <li><strong>Relatório</strong>: gerar as figuras da apresentação a partir dos dados.</li>
+      </ul>
+    </div>
+    <div class="box"><h3>A divisão de trabalho</h3><p>O modelo é a fonte da verdade sobre a operação. O Python consome a saída do modelo, ou pilota o modelo, mas não reimplementa a operação. Mantenha a fronteira limpa.</p></div>
+  </div>
+  <div class="slide-num">2</div>
+</div>
+
+<!-- 3 COMO INTEGRAR -->
+<div class="slide" id="como">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">DOIS MODOS</div>
+  <h2 class="t">Em runtime ou por fora</h2>
+  <div class="compare">
+    <div class="box"><h3>Em runtime (Pypeline)</h3><p>O modelo chama Python <strong>durante</strong> a simulação, para uma decisão que o Java não faz bem (ex.: uma previsão). O Python responde, o modelo continua.</p><p class="footnote">Use quando a decisão precisa de uma função que vive no Python.</p></div>
+    <div class="box"><h3>Por fora (API / Alpyne)</h3><p>O Python <strong>pilota</strong> o modelo: dispara rodadas, varia parâmetros, coleta resultados. O modelo roda; o Python orquestra e analisa.</p><p class="footnote">Use para otimização e varreduras controladas de fora.</p></div>
+  </div>
+  <div class="good"><h3>Para a apresentação</h3><p>O caminho mais seguro e direto: rodar a varredura no AnyLogic, <strong>exportar os resultados</strong> e analisar em Python. Integração em runtime é potente, mas adiciona partes móveis; use se o projeto pedir.</p></div>
+  <div class="slide-num">3</div>
+</div>
+
+<!-- 4 IA NO PÁTIO -->
+<div class="slide" id="ia">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">ONDE A IA ENTRA</div>
+  <h2 class="t">IA no projeto de pátios ferroviários</h2>
+  <div class="three">
+    <div class="box"><h3>Otimização de políticas</h3><p>Buscar regras de despacho/prioridade que maximizam o throughput. Otimização por busca (Optuna) resolve a maioria dos casos; RL é opção quando o espaço é grande.</p></div>
+    <div class="box"><h3>Previsão</h3><p>Prever chegadas ou tempo de reparo a partir do histórico, alimentando o cenário. Modelos simples costumam bastar.</p></div>
+    <div class="box"><h3>Assistente de construção</h3><p>LLM ajudando a escrever código, documentar o modelo e gerar o relatório. Útil no fazer, não substitui a validação.</p></div>
+  </div>
+  <p class="footnote">Assistentes de IA (como o próprio Claude) entram como copiloto na codificação e na documentação. São aceleradores do trabalho, não o modelo.</p>
+  <div class="slide-num">4</div>
+</div>
+
+<!-- 5 ONDE AJUDA, ONDE NÃO -->
+<div class="slide" id="honesto">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">SEM HYPE</div>
+  <h2 class="t">Onde a IA ajuda, e onde ela não substitui</h2>
+  <div class="compare">
+    <div class="good"><h3>Ajuda de verdade</h3><ul>
+      <li>Buscar configurações boas num espaço grande (otimização).</li>
+      <li>Acelerar código, documentação e relatório (LLM).</li>
+      <li>Previsões simples que melhoram o cenário de entrada.</li>
+    </ul></div>
+    <div class="warn"><h3>Não substitui</h3><ul>
+      <li>A simulação como <strong>white box</strong>: é ela que explica o porquê.</li>
+      <li>Deep RL não escalou em muitos casos industriais; trate como opção, não bala de prata.</li>
+      <li>A validação com o cliente e o conhecimento do domínio.</li>
+    </ul></div>
+  </div>
+  <p class="footnote">A honestidade sobre o que funciona é parte do método Genoa. Simulação e IA se complementam; uma não dispensa a outra.</p>
+  <div class="slide-num">5</div>
+</div>
+
+<!-- 6 MÃOS À OBRA -->
+<div class="slide" id="maos">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">HANDS-ON · DIA 3 (TARDE)</div>
+  <h2 class="t">Mãos à obra: do modelo ao gráfico em Python</h2>
+  <table style="width:100%;border-collapse:collapse;font-size:.95em;">
+    <tr style="background:#1F3A5F;color:#fff;"><th style="padding:9px 13px;text-align:left;">#</th><th style="padding:9px 13px;text-align:left;">Passo</th><th style="padding:9px 13px;text-align:left;">Resultado</th></tr>
+    <tr><td style="padding:8px 13px;border-bottom:1px solid #ddd;">1</td><td style="padding:8px 13px;border-bottom:1px solid #ddd;">Exportar os resultados da varredura (CSV/JSON)</td><td style="padding:8px 13px;border-bottom:1px solid #ddd;">Dados fora do modelo</td></tr>
+    <tr style="background:#f5f8fc;"><td style="padding:8px 13px;border-bottom:1px solid #ddd;">2</td><td style="padding:8px 13px;border-bottom:1px solid #ddd;">Análise em Python (pandas): capacidade por cenário</td><td style="padding:8px 13px;border-bottom:1px solid #ddd;">Tabela e gráficos</td></tr>
+    <tr><td style="padding:8px 13px;border-bottom:1px solid #ddd;">3</td><td style="padding:8px 13px;border-bottom:1px solid #ddd;">(Opcional) laço de otimização sobre o modelo (API/Optuna)</td><td style="padding:8px 13px;border-bottom:1px solid #ddd;">Melhor configuração encontrada</td></tr>
+    <tr style="background:#f5f8fc;"><td style="padding:8px 13px;border-bottom:1px solid #ddd;">4</td><td style="padding:8px 13px;border-bottom:1px solid #ddd;">Gerar as figuras da apresentação</td><td style="padding:8px 13px;border-bottom:1px solid #ddd;">Material pronto</td></tr>
+    <tr><td style="padding:8px 13px;border-bottom:1px solid #ddd;">5</td><td style="padding:8px 13px;border-bottom:1px solid #ddd;">Commit no AnyLogic Cloud</td><td style="padding:8px 13px;border-bottom:1px solid #ddd;">Versão "com análise" publicada</td></tr>
+  </table>
+  <div class="rail-box"><span class="tag">ENTREGÁVEL</span><h3>Os resultados viram gráficos e uma recomendação quantificada.</h3><p>Falta uma coisa: apresentar, na nuvem, para o "cliente".</p></div>
+  <div class="slide-num">6</div>
+</div>
+
+<!-- 7 TAKEAWAYS -->
+<div class="slide slide-cover" id="fim">
+  <div class="kicker">PARA LEVAR PARA O TECLADO</div>
+  <h1>Cada ferramenta no seu lugar</h1>
+  <p class="sub">AnyLogic simula, Python analisa · runtime ou por fora, conforme o caso · IA acelera e otimiza · a simulação segue sendo o white box que explica.</p>
+  <div class="ref">Pátio: Itaguaí. Integração: Pypeline / API. Postura: honesta sobre a IA.</div>
+  <div class="slide-num">7</div>
+</div>
+
+<script>
+  function toggleMode(){var b=document.body,btn=document.getElementById('modeBtn');
+    if(b.classList.contains('aula')){b.classList.remove('aula');b.classList.add('doc');btn.textContent='Modo: Documento';}
+    else{b.classList.remove('doc');b.classList.add('aula');btn.textContent='Modo: Aula';}}
+  var secs=Array.from(document.querySelectorAll('.slide[id]')),lks=Array.from(document.querySelectorAll('.topnav a.navlink'));
+  function onScroll(){var pos=scrollY+120,cur=secs[0];secs.forEach(function(s){if(s.offsetTop<=pos)cur=s;});
+    lks.forEach(function(l){l.style.background=(l.getAttribute('href')==='#'+cur.id)?'rgba(255,255,255,.18)':'transparent';});}
+  addEventListener('scroll',onScroll);onScroll();
+</script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aula · Codificação avançada e desempenho · Pátios Ferroviários</title>
+<link rel="icon" type="image/png" href="../../img/avatar_genoa.png">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{--navy:#1F3A5F;--navy2:#0d2240;--coral:#C2492E;--gold:#D4A23C;--cream:#F6E6B6;--ink:#2B2B2B;--muted:#6B6B6B;--accent:#00a1e0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter','Segoe UI',Tahoma,sans-serif;color:var(--ink);line-height:1.65;background:#fff;}
+  .topnav{position:fixed;top:0;left:0;right:0;height:54px;background:rgba(31,58,95,.97);backdrop-filter:blur(6px);z-index:900;display:flex;align-items:center;gap:6px;padding:0 18px;box-shadow:0 2px 10px rgba(0,0,0,.18);}
+  .topnav .brand{display:flex;align-items:center;gap:10px;margin-right:auto;}
+  .topnav .brand img{height:24px;}
+  .topnav .brand span{color:#fff;font-weight:700;font-size:.85em;letter-spacing:1px;}
+  .topnav a.navlink{color:#cdd9ea;text-decoration:none;font-size:.76em;font-weight:600;padding:7px 9px;border-radius:7px;}
+  .topnav a.navlink:hover{color:#fff;background:rgba(255,255,255,.12);}
+  .topnav .toolbtn{background:var(--gold);color:#1a1a1a;border:none;font-family:inherit;font-weight:700;font-size:.76em;padding:8px 12px;border-radius:7px;cursor:pointer;}
+  .topnav .toolbtn.ghost{background:transparent;color:#cdd9ea;border:1px solid rgba(255,255,255,.28);}
+  @media(max-width:980px){.topnav a.navlink{display:none;}}
+  .slide{min-height:100vh;padding:90px 80px 70px;display:flex;flex-direction:column;justify-content:center;border-bottom:4px solid var(--navy);position:relative;page-break-after:always;scroll-margin-top:54px;}
+  .slide-cover{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;text-align:center;}
+  .slide-cover .kicker{color:var(--gold);letter-spacing:4px;font-size:.85em;font-weight:700;margin-bottom:14px;}
+  .slide-cover h1{font-size:2.8em;font-weight:800;line-height:1.12;margin-bottom:14px;}
+  .slide-cover .sub{font-size:1.22em;font-weight:300;color:#90caf9;max-width:780px;margin:0 auto;}
+  .slide-cover .ref{margin-top:24px;font-size:.85em;color:#b0bec5;font-style:italic;}
+  .slide-cover .logos{display:flex;gap:50px;justify-content:center;align-items:center;margin-top:32px;}
+  .slide-cover .logos img{height:42px;}
+  .kicker{color:var(--gold);letter-spacing:4px;font-size:.8em;font-weight:700;margin-bottom:10px;}
+  h2.t{font-size:1.9em;color:var(--navy);margin-bottom:18px;border-bottom:3px solid var(--accent);padding-bottom:10px;}
+  h3{color:var(--navy);font-size:1.12em;margin:14px 0 8px;}
+  p,li{font-size:1.02em;color:#333;line-height:1.7;}
+  .lead{font-size:1.14em;color:#444;max-width:920px;margin-bottom:12px;}
+  ul{padding-left:22px;margin:8px 0;}
+  li{margin-bottom:6px;}
+  strong{color:var(--navy);}
+  code{background:#eef2f7;border:1px solid #dce4ef;border-radius:4px;padding:1px 6px;font-size:.9em;color:var(--coral);font-family:Consolas,Monaco,monospace;}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;}
+  .two.t{align-items:flex-start;}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  @media(max-width:860px){.two,.three{grid-template-columns:1fr;}}
+  .box{background:#f5f8fc;border:1px solid #dce4ef;border-radius:10px;padding:16px 20px;margin:10px 0;}
+  .box h3{margin-top:0;}
+  .rail-box{background:#fbeae5;border:2px solid var(--coral);border-radius:12px;padding:16px 22px;margin:12px 0;}
+  .rail-box h3{color:var(--coral);margin-top:0;}
+  .rail-box .tag{font-size:.7em;font-weight:700;letter-spacing:1px;color:#fff;background:var(--coral);padding:3px 9px;border-radius:20px;}
+  .warn{background:#fff3e0;border:2px solid #ffb74d;border-radius:12px;padding:14px 20px;margin:12px 0;}
+  .warn h3{color:#e65100;margin-top:0;}
+  .good{background:#e8f5e9;border:2px solid #66bb6a;border-radius:12px;padding:14px 20px;margin:12px 0;}
+  .good h3{color:#2e7d32;margin-top:0;}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.95em;}
+  th{background:var(--navy);color:#fff;text-align:left;padding:9px 13px;}
+  td{padding:8px 13px;border-bottom:1px solid #ddd;vertical-align:top;}
+  tr:nth-child(even) td{background:#f5f8fc;}
+  .slide-num{position:absolute;bottom:20px;right:30px;font-size:.78em;color:#aaa;}
+  .slide-cover .slide-num{color:#90caf9;opacity:.5;}
+  .slide-logo-link{position:absolute;top:64px;right:30px;z-index:10;display:block;line-height:0;}
+  .slide-logo{height:28px;}
+  .footnote{font-size:.82em;color:var(--muted);margin-top:10px;}
+  body.doc .slide{min-height:auto;padding:46px 70px;justify-content:flex-start;}
+  body.doc .slide-cover{min-height:60vh;justify-content:center;}
+  body.doc .slide-num{position:static;text-align:right;margin-top:18px;}
+  @media print{.topnav{display:none!important;}.slide{min-height:auto;padding:30px 36px;border-bottom:1px solid #ccc;}.slide-num{display:none;}.slide-logo-link{top:16px;}.slide-cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;}th,.rail-box,.warn,.good{-webkit-print-color-adjust:exact;print-color-adjust:exact;}body{font-size:11px;}}
+</style>
+</head>
+<body class="aula">
+<nav class="topnav">
+  <div class="brand"><img src="../../img/avatar_genoa.png" alt="Genoa"><span>DIA 3 · DESEMPENHO</span></div>
+  <a class="navlink" href="#capa">Início</a>
+  <a class="navlink" href="#porque">Por que trava</a>
+  <a class="navlink" href="#medir">Medir primeiro</a>
+  <a class="navlink" href="#refatorar">Refatorar</a>
+  <a class="navlink" href="#curveball">Meta de prazo</a>
+  <a class="navlink" href="#maos">Mãos à obra</a>
+  <button class="toolbtn" id="modeBtn" onclick="toggleMode()">Modo: Aula</button>
+  <button class="toolbtn ghost" onclick="window.print()">Imprimir</button>
+</nav>
+
+<!-- 1 CAPA -->
+<div class="slide slide-cover" id="capa">
+  <div class="kicker">DIA 3 · FATIA 4 · DESEMPENHO</div>
+  <h1>Codificação avançada: o modelo ficou lento</h1>
+  <p class="sub">A varredura de cenários não termina a tempo da apresentação. Hoje o trabalho é achar o gargalo e refatorar, sem quebrar o que funciona.</p>
+  <div class="ref">O desempenho é o terceiro imprevisto do curso: real, e inevitável num modelo que cresceu três dias.</div>
+  <div class="logos"><img src="../../img/Genoa_logo_branco.png" alt="Genoa"><img src="../../img/anylogic_white.png" alt="AnyLogic"></div>
+  <div class="slide-num">1</div>
+</div>
+
+<!-- 2 POR QUE TRAVA -->
+<div class="slide" id="porque">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">DE ONDE VEM A LENTIDÃO</div>
+  <h2 class="t">Por que um modelo de simulação fica lento</h2>
+  <div class="two t">
+    <div>
+      <p class="lead">Simulação é repetição: milhões de eventos. Qualquer ineficiência no <strong>caminho quente</strong> (o código que roda a cada evento) multiplica.</p>
+      <ul>
+        <li><strong>Collection errada</strong>: varrer uma <code>List</code> para achar por chave, a cada evento.</li>
+        <li><strong>Trabalho por evento</strong>: recalcular o que não mudou; criar objetos à toa.</li>
+        <li><strong>Logging e traces</strong> ligados em lote.</li>
+        <li><strong>Animação 3D</strong> rodando durante o Parameter Variation.</li>
+        <li><strong>Escopo/detalhe</strong> além do necessário (volta a curva de complexidade).</li>
+      </ul>
+    </div>
+    <div class="box"><h3>O multiplicador</h3><p>Uma função O(n) chamada a cada chegada, com n trens no pátio, vira O(n²) ao longo do dia simulado. Em uma rodada você não nota; em 500 réplicas, a apresentação não acontece.</p></div>
+  </div>
+  <div class="slide-num">2</div>
+</div>
+
+<!-- 3 MEDIR -->
+<div class="slide" id="medir">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">A REGRA DE OURO</div>
+  <h2 class="t">Medir antes de otimizar</h2>
+  <div class="two t">
+    <div>
+      <p class="lead">Otimizar por palpite costuma piorar a clareza e não mover o relógio. Primeiro descubra <strong>onde</strong> o tempo vai.</p>
+      <ul>
+        <li>Cronometre blocos do caminho quente (tempo antes/depois de um trecho).</li>
+        <li>Use o profiler da JVM se precisar de precisão.</li>
+        <li>Rode em <strong>virtual time</strong> sem animação para medir só o cálculo.</li>
+        <li>Compare: uma mudança por vez, medindo o efeito.</li>
+      </ul>
+    </div>
+    <div class="warn"><h3>Armadilha</h3><p>80% do tempo costuma estar em 20% do código. Reescrever o resto é esforço jogado fora, e risco de introduzir bug às vésperas da entrega.</p></div>
+  </div>
+  <div class="slide-num">3</div>
+</div>
+
+<!-- 4 REFATORAR -->
+<div class="slide" id="refatorar">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">ONDE A ARQUITETURA PAGA</div>
+  <h2 class="t">Refatorar com intenção</h2>
+  <table>
+    <tr><th>Sintoma</th><th>Ação</th></tr>
+    <tr><td>Busca por chave varrendo <code>List</code></td><td>Trocar por <code>Map</code> (O(n) → O(1))</td></tr>
+    <tr><td>Recalcular o que não mudou</td><td>Cachear; recalcular só no evento que altera</td></tr>
+    <tr><td>Criar objetos a cada evento</td><td>Reaproveitar; evitar alocação no caminho quente</td></tr>
+    <tr><td>Animação durante a varredura</td><td>Desligar 3D e traces no Parameter Variation</td></tr>
+    <tr><td>Detalhe sem efeito no KPI</td><td>Abstrair (voltar ao ponto A da curva)</td></tr>
+  </table>
+  <div class="good"><h3>O dividendo do Dia 1</h3><p>Se a lógica está concentrada em métodos nomeados e os dados por fora, você refatora <strong>um ponto</strong> e mede. Modelo espaguete não dá esse luxo: mexer em um lugar quebra três.</p></div>
+  <div class="slide-num">4</div>
+</div>
+
+<!-- 5 CURVEBALL 3 -->
+<div class="slide" id="curveball">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">CURVEBALL 3</div>
+  <h2 class="t">A varredura precisa terminar antes da apresentação</h2>
+  <div class="two t">
+    <div>
+      <p class="lead">A meta é concreta e com prazo: rodar o <strong>Parameter Variation</strong> (cenários × réplicas) a tempo de apresentar à tarde. Se cada rodada leva minutos demais, a conta não fecha.</p>
+      <ul>
+        <li>Estime o orçamento: cenários × réplicas × tempo por rodada.</li>
+        <li>Corte o caminho quente até caber no tempo disponível.</li>
+        <li>Reduza réplicas com critério (intervalo de confiança aceitável), não no chute.</li>
+        <li>Rode em paralelo quando possível.</li>
+      </ul>
+    </div>
+    <div class="rail-box"><span class="tag">A LIÇÃO</span><h3>Desempenho é requisito, não enfeite</h3><p>Num projeto real, "o modelo não roda a tempo" mata a entrega tanto quanto um bug. Tratar performance como parte do projeto, e não como depois, é o que separa o profissional.</p></div>
+  </div>
+  <div class="slide-num">5</div>
+</div>
+
+<!-- 6 MÃOS À OBRA -->
+<div class="slide" id="maos">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">HANDS-ON · DIA 3 (MANHÃ)</div>
+  <h2 class="t">Mãos à obra: fazer caber no prazo</h2>
+  <table>
+    <tr><th>#</th><th>Passo</th><th>Resultado</th></tr>
+    <tr><td>1</td><td>Cronometrar o caminho quente; achar o maior gargalo</td><td>Sabe onde doer</td></tr>
+    <tr><td>2</td><td>Trocar a estrutura de dados do ponto crítico</td><td>Rodada mais rápida</td></tr>
+    <tr><td>3</td><td>Desligar animação/traces na varredura</td><td>Menos trabalho por evento</td></tr>
+    <tr><td>4</td><td>Rodar o Parameter Variation dentro do tempo</td><td>Cenários prontos p/ a tarde</td></tr>
+    <tr><td>5</td><td>Commit no AnyLogic Cloud</td><td>Versão "otimizada" publicada</td></tr>
+  </table>
+  <div class="rail-box"><span class="tag">ENTREGÁVEL</span><h3>A varredura de cenários roda no tempo da apresentação.</h3><p>Com os resultados em mãos, abrimos para Python e IA, e depois para a entrega.</p></div>
+  <div class="slide-num">6</div>
+</div>
+
+<!-- 7 TAKEAWAYS -->
+<div class="slide slide-cover" id="fim">
+  <div class="kicker">PARA LEVAR PARA O TECLADO</div>
+  <h1>Meça, corte o caminho quente, repita</h1>
+  <p class="sub">A lentidão mora no código que roda a cada evento · meça antes de otimizar · 20% do código, 80% do tempo · desempenho é requisito com prazo.</p>
+  <div class="ref">Pátio: Itaguaí. Meta: Parameter Variation a tempo da apresentação.</div>
+  <div class="slide-num">7</div>
+</div>
+
+<script>
+  function toggleMode(){var b=document.body,btn=document.getElementById('modeBtn');
+    if(b.classList.contains('aula')){b.classList.remove('aula');b.classList.add('doc');btn.textContent='Modo: Documento';}
+    else{b.classList.remove('doc');b.classList.add('aula');btn.textContent='Modo: Aula';}}
+  var secs=Array.from(document.querySelectorAll('.slide[id]')),lks=Array.from(document.querySelectorAll('.topnav a.navlink'));
+  function onScroll(){var pos=scrollY+120,cur=secs[0];secs.forEach(function(s){if(s.offsetTop<=pos)cur=s;});
+    lks.forEach(function(l){l.style.background=(l.getAttribute('href')==='#'+cur.id)?'rgba(255,255,255,.18)':'transparent';});}
+  addEventListener('scroll',onScroll);onScroll();
+</script>
+</body>
+</html>

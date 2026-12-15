@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aula · Lógica de operação · Pátios Ferroviários</title>
+<link rel="icon" type="image/png" href="../../img/avatar_genoa.png">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{--navy:#1F3A5F;--navy2:#0d2240;--coral:#C2492E;--gold:#D4A23C;--cream:#F6E6B6;--ink:#2B2B2B;--muted:#6B6B6B;--accent:#00a1e0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter','Segoe UI',Tahoma,sans-serif;color:var(--ink);line-height:1.65;background:#fff;}
+  .topnav{position:fixed;top:0;left:0;right:0;height:54px;background:rgba(31,58,95,.97);backdrop-filter:blur(6px);z-index:900;display:flex;align-items:center;gap:6px;padding:0 18px;box-shadow:0 2px 10px rgba(0,0,0,.18);}
+  .topnav .brand{display:flex;align-items:center;gap:10px;margin-right:auto;}
+  .topnav .brand img{height:24px;}
+  .topnav .brand span{color:#fff;font-weight:700;font-size:.85em;letter-spacing:1px;}
+  .topnav a.navlink{color:#cdd9ea;text-decoration:none;font-size:.76em;font-weight:600;padding:7px 9px;border-radius:7px;}
+  .topnav a.navlink:hover{color:#fff;background:rgba(255,255,255,.12);}
+  .topnav .toolbtn{background:var(--gold);color:#1a1a1a;border:none;font-family:inherit;font-weight:700;font-size:.76em;padding:8px 12px;border-radius:7px;cursor:pointer;}
+  .topnav .toolbtn.ghost{background:transparent;color:#cdd9ea;border:1px solid rgba(255,255,255,.28);}
+  @media(max-width:980px){.topnav a.navlink{display:none;}}
+  .slide{min-height:100vh;padding:90px 80px 70px;display:flex;flex-direction:column;justify-content:center;border-bottom:4px solid var(--navy);position:relative;page-break-after:always;scroll-margin-top:54px;}
+  .slide-cover{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;text-align:center;}
+  .slide-cover .kicker{color:var(--gold);letter-spacing:4px;font-size:.85em;font-weight:700;margin-bottom:14px;}
+  .slide-cover h1{font-size:2.8em;font-weight:800;line-height:1.12;margin-bottom:14px;}
+  .slide-cover .sub{font-size:1.22em;font-weight:300;color:#90caf9;max-width:780px;margin:0 auto;}
+  .slide-cover .ref{margin-top:24px;font-size:.85em;color:#b0bec5;font-style:italic;}
+  .slide-cover .logos{display:flex;gap:50px;justify-content:center;align-items:center;margin-top:32px;}
+  .slide-cover .logos img{height:42px;}
+  .kicker{color:var(--gold);letter-spacing:4px;font-size:.8em;font-weight:700;margin-bottom:10px;}
+  h2.t{font-size:1.9em;color:var(--navy);margin-bottom:18px;border-bottom:3px solid var(--accent);padding-bottom:10px;}
+  h3{color:var(--navy);font-size:1.12em;margin:14px 0 8px;}
+  p,li{font-size:1.02em;color:#333;line-height:1.7;}
+  .lead{font-size:1.14em;color:#444;max-width:920px;margin-bottom:12px;}
+  ul{padding-left:22px;margin:8px 0;}
+  li{margin-bottom:6px;}
+  strong{color:var(--navy);}
+  code{background:#eef2f7;border:1px solid #dce4ef;border-radius:4px;padding:1px 6px;font-size:.9em;color:var(--coral);font-family:Consolas,Monaco,monospace;}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;}
+  .two.t{align-items:flex-start;}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  @media(max-width:860px){.two,.three{grid-template-columns:1fr;}}
+  .box{background:#f5f8fc;border:1px solid #dce4ef;border-radius:10px;padding:16px 20px;margin:10px 0;}
+  .box h3{margin-top:0;}
+  .flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0;}
+  .flow .blk{background:var(--navy);color:#fff;font-weight:700;font-size:.82em;padding:9px 13px;border-radius:8px;font-family:Consolas,Monaco,monospace;}
+  .flow .blk.g{background:#2e7d32;}.flow .blk.p{background:#6a4ea3;}.flow .blk.c{background:var(--coral);}
+  .flow .ar{color:var(--muted);font-weight:700;}
+  .rail-box{background:#fbeae5;border:2px solid var(--coral);border-radius:12px;padding:16px 22px;margin:12px 0;}
+  .rail-box h3{color:var(--coral);margin-top:0;}
+  .rail-box .tag{font-size:.7em;font-weight:700;letter-spacing:1px;color:#fff;background:var(--coral);padding:3px 9px;border-radius:20px;}
+  .warn{background:#fff3e0;border:2px solid #ffb74d;border-radius:12px;padding:14px 20px;margin:12px 0;}
+  .warn h3{color:#e65100;margin-top:0;}
+  .good{background:#e8f5e9;border:2px solid #66bb6a;border-radius:12px;padding:14px 20px;margin:12px 0;}
+  .good h3{color:#2e7d32;margin-top:0;}
+  .step{display:grid;grid-template-columns:34px 1fr;gap:12px;margin-bottom:10px;align-items:start;}
+  .step .h{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9em;}
+  .step p{margin:0;font-size:.98em;}
+  figure{margin:0;text-align:center;}
+  figure img{max-width:100%;border:1px solid #e2e7ee;border-radius:8px;background:#fff;}
+  .figcap{font-size:.8em;color:var(--muted);font-style:italic;margin-top:8px;}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.95em;}
+  th{background:var(--navy);color:#fff;text-align:left;padding:9px 13px;}
+  td{padding:8px 13px;border-bottom:1px solid #ddd;vertical-align:top;}
+  tr:nth-child(even) td{background:#f5f8fc;}
+  .slide-num{position:absolute;bottom:20px;right:30px;font-size:.78em;color:#aaa;}
+  .slide-cover .slide-num{color:#90caf9;opacity:.5;}
+  .slide-logo-link{position:absolute;top:64px;right:30px;z-index:10;display:block;line-height:0;}
+  .slide-logo{height:28px;}
+  .footnote{font-size:.82em;color:var(--muted);margin-top:10px;}
+  .src{font-size:.72em;color:#9aa7bd;}
+  body.doc .slide{min-height:auto;padding:46px 70px;justify-content:flex-start;}
+  body.doc .slide-cover{min-height:60vh;justify-content:center;}
+  body.doc .slide-num{position:static;text-align:right;margin-top:18px;}
+  @media print{.topnav{display:none!important;}.slide{min-height:auto;padding:30px 36px;border-bottom:1px solid #ccc;}.slide-num{display:none;}.slide-logo-link{top:16px;}.slide-cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;}th,.rail-box,.warn,.good,.flow .blk{-webkit-print-color-adjust:exact;print-color-adjust:exact;}body{font-size:11px;}}
+</style>
+</head>
+<body class="aula">
+<nav class="topnav">
+  <div class="brand"><img src="../../img/avatar_genoa.png" alt="Genoa"><span>DIA 1 · LÓGICA DE OPERAÇÃO</span></div>
+  <a class="navlink" href="#capa">Início</a>
+  <a class="navlink" href="#trainrailcar">Train &amp; RailCar</a>
+  <a class="navlink" href="#trainstop">Train stop</a>
+  <a class="navlink" href="#seguro">Movimento seguro</a>
+  <a class="navlink" href="#reserva">Reserva</a>
+  <a class="navlink" href="#classificacao">Classificação</a>
+  <a class="navlink" href="#stat">Estatística</a>
+  <a class="navlink" href="#maos">Mãos à obra</a>
+  <button class="toolbtn" id="modeBtn" onclick="toggleMode()">Modo: Aula</button>
+  <button class="toolbtn ghost" onclick="window.print()">Imprimir</button>
+</nav>
+
+<!-- 1 CAPA -->
+<div class="slide slide-cover" id="capa">
+  <div class="kicker">DIA 1 · FATIA 2 · OPERAÇÃO</div>
+  <h1>Lógica de operação: do primeiro trem à classificação</h1>
+  <p class="sub">Com a malha de Itaguaí no lugar, agora os trens se movem: chegam, evitam colisão na garganta, desacoplam e são classificados.</p>
+  <div class="ref">Referência: AnyLogic Rail Library, Big Book cap. 9, Exemplos 9.1 a 9.3. Figuras da AnyLogic, uso didático.</div>
+  <div class="logos"><img src="../../img/Genoa_logo_branco.png" alt="Genoa"><img src="../../img/anylogic_white.png" alt="AnyLogic"></div>
+  <div class="slide-num">1</div>
+</div>
+
+<!-- 2 TRAIN & RAILCAR -->
+<div class="slide" id="trainrailcar">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">ATIVIDADE 1 · A BASE QUE VOCÊ REUSA</div>
+  <h2 class="t">Construa seu Train e seu RailCar</h2>
+  <div class="two t">
+    <div>
+      <p class="lead">Antes de mover qualquer trem, a primeira atividade é sua: construir os agentes <strong>Train</strong> e <strong>RailCar</strong>. Você faz uma vez e reusa em todos os exercícios do dia e no projeto Porto Norte.</p>
+      <ul>
+        <li><strong>Rail Car Type</strong> (RailCar): o vagão. Dimensões, offset e a animação 2D/3D.</li>
+        <li><strong>Train Type</strong> (Train): a composição, formada por vagões do seu Rail Car Type (mais a locomotiva).</li>
+        <li><strong>Animação</strong>: o modelo 3D do vagão e da locomotiva, para leitura visual (há vídeo how-to).</li>
+      </ul>
+      <div class="good"><h3>Por que começar por aqui</h3><p>Quem constrói o Train entende o que está reusando. Quando o próximo exercício "já tem o trem pronto", é o <em>seu</em> trem, não uma caixa-preta.</p></div>
+    </div>
+    <figure>
+      <img src="../img/anylogic_cap9/fig_9_14.png" alt="Modelos 3D de vagões (Fig. 9.14)">
+      <div class="figcap">Fig. 9.14 (AnyLogic): modelos 3D prontos de locomotivas e vagões, na paleta 3D Objects.</div>
+    </figure>
+  </div>
+  <div class="slide-num">2</div>
+</div>
+
+<!-- 3 TRAIN STOP -->
+<div class="slide" id="trainstop">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">EXEMPLO 9.1 · O MENOR FLUXO QUE RODA</div>
+  <h2 class="t">Chegar, mover, sumir: o esqueleto da operação</h2>
+  <div class="two t">
+    <div>
+      <p class="lead">A primeira versão da operação é deliberadamente mínima: um trem aparece, percorre a via e some. Três blocos.</p>
+      <div class="flow"><span class="blk g">TrainSource</span><span class="ar">→</span><span class="blk">TrainMoveTo</span><span class="ar">→</span><span class="blk c">TrainDispose</span></div>
+      <ul>
+        <li><strong>TrainSource</strong>: cria a composição no início de um track, segundo o tipo de trem e de vagão que você definiu.</li>
+        <li><strong>TrainMoveTo</strong>: leva a composição até um ponto de destino (um <code>Position on Track</code>, uma via, ou por API).</li>
+        <li><strong>TrainDispose</strong>: remove a composição ao fim do ciclo.</li>
+      </ul>
+      <p class="footnote">Comece por aqui na malha de Itaguaí: um trem chegando pelo acesso e percorrendo o feixe. Se isso roda, a topologia está sã.</p>
+    </div>
+    <figure>
+      <img src="../img/anylogic_cap9/fig_9_12.png" alt="Fluxograma mínimo de trem (Fig. 9.12)">
+      <div class="figcap">Fig. 9.12 (AnyLogic): o fluxo mais simples. Train aparece e percorre a via.</div>
+    </figure>
+  </div>
+  <div class="slide-num">3</div>
+</div>
+
+<!-- 4 MOVIMENTO SEGURO -->
+<div class="slide" id="seguro">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">EXEMPLO 9.2 · O PRIMEIRO CONFLITO REAL</div>
+  <h2 class="t">Movimento seguro: dois trens, uma linha</h2>
+  <div class="two t">
+    <figure>
+      <img src="../img/diag_movimento_seguro.png" alt="Problema do movimento seguro (PT-BR)">
+      <div class="figcap">O problema: A se ramifica em B e D, que se juntam no AMV CBD. Sem controle, dois trens se encontram (adaptado da Fig. 9.16).</div>
+    </figure>
+    <div>
+      <p class="lead">Quando duas rotas convergem para a mesma via, a colisão é questão de tempo. A Rail Library detecta o choque no switch e sinaliza erro (Fig. 9.18), mas detectar não é prevenir.</p>
+      <div class="box"><h3>Prevenir com reserva</h3><p>Antes de entrar no trecho disputado, o trem checa se a via está livre; se não, espera. Na prática, um <code>SelectOutput</code> sobre o estado da via, ou uma reserva explícita, segura o trem até a liberação (Fig. 9.19).</p></div>
+      <div class="box"><h3>Desacelerar antes de parar</h3><p>Um <code>Position on Track</code> antes do ponto crítico permite reduzir a velocidade com antecedência, em vez de uma parada brusca (Fig. 9.20).</p></div>
+    </div>
+  </div>
+  <p class="src">Borshchev, Big Book cap. 9, Exemplo 9.2. No Porto Norte, o trecho disputado é a garganta entre o acesso e os feixes de Itaguaí.</p>
+  <div class="slide-num">4</div>
+</div>
+
+<!-- 5 RESERVA -->
+<div class="slide" id="reserva">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">DECISÃO DE ARQUITETURA</div>
+  <h2 class="t">Reservar a linha: ResourcePool ou reserva nativa?</h2>
+  <div class="two t">
+    <div class="box"><h3>ResourcePool (jeito "clássico")</h3><p>A via vira um recurso de capacidade 1; o trem <em>seize</em> antes de entrar e <em>release</em> ao sair. Simples e explícito, familiar para quem vem do Process Modeling.</p><p class="footnote">Bom quando a lógica de disputa é pontual e você quer controle manual.</p></div>
+    <div class="box"><h3>Reserva nativa da Rail Library</h3><p>Reserva do próprio track/rota pela biblioteca, que já conhece a topologia e os switches. Menos código, mais aderente à malha real.</p><p class="footnote">Bom quando a disputa envolve rotas com vários tracks e switches.</p></div>
+  </div>
+  <div class="good"><h3>Como decidir</h3><p>Em Itaguaí, a garganta com os três laços pede reserva de <strong>rota</strong>, não de uma via só. Comece pela reserva nativa; caia no ResourcePool apenas onde precisar de uma regra de prioridade que a biblioteca não expõe.</p></div>
+  <p class="footnote">Os dois modelos de exemplo instalados ajudam: <em>Railway Track Reservation</em> (nativa) e os exemplos de prevenção de colisão por recurso.</p>
+  <div class="slide-num">5</div>
+</div>
+
+<!-- 6 CLASSIFICAÇÃO -->
+<div class="slide" id="classificacao">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">EXEMPLO 9.3 · MANOBRA</div>
+  <h2 class="t">Classificação: desacoplar, manobrar, recompor</h2>
+  <div class="two t">
+    <div>
+      <p class="lead">Aqui entra o que faz um pátio ser um pátio: a locomotiva desacopla grupos de vagões, deixa cada um na via certa e recompõe a composição de saída.</p>
+      <div class="flow"><span class="blk p">TrainDecouple</span><span class="ar">→</span><span class="blk">TrainMoveTo</span><span class="ar">→</span><span class="blk p">TrainCouple</span></div>
+      <ul>
+        <li><strong>TrainDecouple</strong>: separa N vagões do resto; a locomotiva segue com uma parte.</li>
+        <li><strong>TrainMoveTo</strong>: a loco leva o grupo à via de destino e volta para o próximo.</li>
+        <li><strong>TrainCouple</strong>: junta vagões na via de expedição.</li>
+      </ul>
+      <p class="footnote">No Porto Norte: a loco desacopla, leva os vagões ao laço do virador, e recompõe o trem vazio para expedição.</p>
+    </div>
+    <figure>
+      <img src="../img/anylogic_cap9/fig_9_24.png" alt="Fluxograma final de classificação (Fig. 9.24)">
+      <div class="figcap">Fig. 9.24 (AnyLogic): o fluxograma completo da classificação, com couple/decouple e manobra da locomotiva.</div>
+    </figure>
+  </div>
+  <div class="slide-num">6</div>
+</div>
+
+<!-- 7 ESTATÍSTICA -->
+<div class="slide" id="stat">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">PRIMEIRO KPI</div>
+  <h2 class="t">Medir a permanência: o primeiro número do projeto</h2>
+  <div class="two t">
+    <figure>
+      <img src="../img/anylogic_cap9/fig_9_25.png" alt="Coleta de tempo de permanência (Fig. 9.25)">
+      <div class="figcap">Fig. 9.25 (AnyLogic): coleta do tempo de permanência dos vagões.</div>
+    </figure>
+    <div>
+      <p class="lead">Assim que a operação roda, dá para medir. O <strong>tempo de permanência</strong> (length of stay) de um vagão no pátio é o primeiro KPI que conversa com o objetivo do cliente: capacidade.</p>
+      <div class="rail-box"><span class="tag">LIGA COM O DIA 2</span><h3>Isto vira a classe Stat</h3><p>Hoje colhemos a estatística com os elementos prontos da biblioteca. No Dia 2, essa coleta migra para a <strong>classe Stat</strong> do repositório, concentrando os KPIs num lugar só e preparando o Parameter Variation.</p></div>
+      <p class="footnote">Modelo determinístico roda igual a cada execução; quando entrarem distribuições e falhas, o número passa a variar, e aí a estatística ganha sentido.</p>
+    </div>
+  </div>
+  <div class="slide-num">7</div>
+</div>
+
+<!-- 8 MÃOS À OBRA -->
+<div class="slide" id="maos">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">HANDS-ON · FATIA 2</div>
+  <h2 class="t">Mãos à obra: operação em Itaguaí</h2>
+  <table>
+    <tr><th>#</th><th>Passo</th><th>Resultado</th></tr>
+    <tr><td>1</td><td>Definir tipo de trem e de vagão; <code>TrainSource</code> no acesso</td><td>Chegada de trens carregados</td></tr>
+    <tr><td>2</td><td><code>TrainMoveTo</code> até o feixe; <code>TrainDispose</code> no fim</td><td>Circulação básica roda</td></tr>
+    <tr><td>3</td><td>Reserva de rota na garganta (nativa)</td><td>Dois trens sem colidir</td></tr>
+    <tr><td>4</td><td>Loco desacopla, leva ao laço, recompõe (couple/decouple)</td><td>Ciclo de classificação completo</td></tr>
+    <tr><td>5</td><td>Coletar tempo de permanência</td><td>Primeiro KPI do projeto</td></tr>
+    <tr><td>6</td><td>Commit no AnyLogic Cloud</td><td>Versão "operação" publicada</td></tr>
+  </table>
+  <div class="rail-box"><span class="tag">ENTREGÁVEL</span><h3>Ao fim da fatia, o pátio de Itaguaí recebe, classifica e expede, com um KPI no ar.</h3><p>No Dia 2 isso encontra a realidade: quebras, dados sujos e um segundo produto.</p></div>
+  <div class="slide-num">8</div>
+</div>
+
+<!-- 9 TAKEAWAYS -->
+<div class="slide slide-cover" id="fim">
+  <div class="kicker">PARA LEVAR PARA O TECLADO</div>
+  <h1>Comece mínimo, depois complique</h1>
+  <p class="sub">1 trem antes de 100 · detectar não é prevenir · reserve rota, não só via · classifique com couple/decouple · meça a permanência cedo.</p>
+  <div class="ref">Referência: AnyLogic Big Book, cap. 9, Ex. 9.1–9.3. Figuras da AnyLogic. Pátio: Itaguaí (Genoa).</div>
+  <div class="slide-num">9</div>
+</div>
+
+<script>
+  function toggleMode(){var b=document.body,btn=document.getElementById('modeBtn');
+    if(b.classList.contains('aula')){b.classList.remove('aula');b.classList.add('doc');btn.textContent='Modo: Documento';}
+    else{b.classList.remove('doc');b.classList.add('aula');btn.textContent='Modo: Aula';}}
+  var secs=Array.from(document.querySelectorAll('.slide[id]')),lks=Array.from(document.querySelectorAll('.topnav a.navlink'));
+  function onScroll(){var pos=scrollY+120,cur=secs[0];secs.forEach(function(s){if(s.offsetTop<=pos)cur=s;});
+    lks.forEach(function(l){l.style.background=(l.getAttribute('href')==='#'+cur.id)?'rgba(255,255,255,.18)':'transparent';});}
+  addEventListener('scroll',onScroll);onScroll();
+</script>
+</body>
+</html>

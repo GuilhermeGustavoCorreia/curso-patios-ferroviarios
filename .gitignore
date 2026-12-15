@@ -1,0 +1,30 @@
+# Dados reais de cliente — NUNCA versionar (confidencial)
+data/
+dados_reais/
+*.rumo.csv
+Analise de dados/
+
+# Material protegido entregue por fora do repositório
+bib/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# AnyLogic — artefatos de execução/exportação
+*.log
+export/
+*.backup/
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp

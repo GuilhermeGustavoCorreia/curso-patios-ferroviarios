@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estrutura do Curso · Pátios Ferroviários no AnyLogic</title>
+  <link rel="icon" type="image/png" href="../../img/avatar_genoa.png">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root{
+      --navy:#1F3A5F; --navy2:#0d2240; --coral:#C2492E; --gold:#D4A23C;
+      --cream:#F6E6B6; --ink:#2B2B2B; --muted:#6B6B6B; --accent:#00a1e0;
+    }
+    html{ scroll-behavior:smooth; }
+    body { font-family:'Inter','Segoe UI',Tahoma,Geneva,Verdana,sans-serif; background:#fff; color:var(--ink); line-height:1.6; }
+
+    /* ============ TOP NAV ============ */
+    .topnav{ position:fixed; top:0; left:0; right:0; height:54px; background:rgba(31,58,95,0.97); backdrop-filter:blur(6px); z-index:900; display:flex; align-items:center; gap:6px; padding:0 18px; box-shadow:0 2px 10px rgba(0,0,0,.18); }
+    .topnav .brand{ display:flex; align-items:center; gap:10px; margin-right:auto; }
+    .topnav .brand img{ height:24px; }
+    .topnav .brand span{ color:#fff; font-weight:700; font-size:.9em; letter-spacing:1px; }
+    .topnav a.navlink{ color:#cdd9ea; text-decoration:none; font-size:.8em; font-weight:600; letter-spacing:.5px; padding:7px 11px; border-radius:7px; transition:.15s; }
+    .topnav a.navlink:hover{ color:#fff; background:rgba(255,255,255,.12); }
+    .topnav .toolbtn{ background:var(--gold); color:#1a1a1a; border:none; font-family:inherit; font-weight:700; font-size:.78em; letter-spacing:.5px; padding:8px 13px; border-radius:7px; cursor:pointer; transition:.15s; }
+    .topnav .toolbtn:hover{ filter:brightness(1.08); }
+    .topnav .toolbtn.ghost{ background:transparent; color:#cdd9ea; border:1px solid rgba(255,255,255,.28); }
+    .topnav .toolbtn.ghost:hover{ color:#fff; border-color:#fff; }
+    @media (max-width:880px){ .topnav a.navlink{ display:none; } }
+
+    /* ============ SLIDE BASE ============ */
+    .slide { min-height:100vh; padding:90px 80px 70px; display:flex; flex-direction:column; justify-content:center; border-bottom:4px solid var(--navy); position:relative; page-break-after:always; scroll-margin-top:54px; }
+    .slide-cover { background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%); color:#fff; text-align:center; }
+    .slide-cover .kicker{ color:var(--gold); letter-spacing:4px; font-size:.95em; font-weight:700; margin-bottom:14px; }
+    .slide-cover h1{ font-size:3.1em; margin-bottom:14px; font-weight:800; line-height:1.12; }
+    .slide-cover h2{ font-size:1.35em; font-weight:300; color:#90caf9; margin-bottom:34px; max-width:880px; margin-left:auto; margin-right:auto; }
+    .slide-cover .logos{ display:flex; justify-content:center; align-items:center; gap:64px; margin-bottom:30px; }
+    .slide-cover .logos img{ height:52px; object-fit:contain; }
+    .slide-cover .partner-label{ color:#90caf9; font-size:.72em; letter-spacing:3px; margin-top:6px; }
+    .slide-cover .meta{ font-size:.95em; color:#b0bec5; line-height:2; margin-top:16px; }
+    .slide-cover .slogan{ margin-top:30px; font-size:.82em; color:var(--gold); font-style:italic; letter-spacing:1px; }
+
+    /* Section break */
+    .slide-section{ background:var(--navy); color:#fff; text-align:left; justify-content:flex-start; padding-top:130px; padding-bottom:110px; }
+    .slide-section .block-num{ color:var(--gold); font-size:.95em; font-weight:700; letter-spacing:4px; margin-bottom:18px; }
+    .slide-section h1{ font-size:3.6em; color:#fff; font-weight:800; line-height:1.1; margin-bottom:24px; max-width:920px; }
+    .slide-section p{ font-size:1.3em; color:#90caf9; font-weight:300; max-width:840px; }
+    .slide-section .day-meta{ margin-top:26px; display:flex; gap:14px; flex-wrap:wrap; }
+    .slide-section .day-meta .pill{ background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.22); color:#e8eef7; padding:8px 16px; border-radius:30px; font-size:.85em; font-weight:600; }
+
+    /* Conteúdo */
+    .kicker{ color:var(--gold); letter-spacing:4px; font-size:.82em; font-weight:700; margin-bottom:10px; }
+    h2.slide-title{ font-size:2em; color:var(--navy); margin-bottom:24px; border-bottom:3px solid var(--accent); padding-bottom:10px; }
+    h3{ font-size:1.18em; color:var(--navy); margin:18px 0 10px; }
+    p,li{ font-size:1.04em; color:#333; line-height:1.7; margin-bottom:8px; }
+    ul{ padding-left:22px; margin:8px 0; }
+    li{ margin-bottom:6px; }
+    strong{ color:var(--navy); }
+    .lead{ font-size:1.18em; color:#444; max-width:920px; margin-bottom:14px; }
+
+    /* Tabelas */
+    table{ width:100%; border-collapse:collapse; margin:14px 0; font-size:.93em; }
+    th{ background:var(--navy); color:#fff; padding:11px 14px; text-align:left; font-weight:600; }
+    td{ padding:9px 14px; border-bottom:1px solid #ddd; vertical-align:top; }
+    tr:nth-child(even) td{ background:#f5f8fc; }
+
+    /* KPIs */
+    .kpi-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:18px; margin:22px 0; }
+    .kpi{ background:#f5f8fc; border-radius:12px; padding:22px; border:1px solid #dce4ef; border-left:5px solid var(--navy); }
+    .kpi.gold{ border-left-color:var(--gold); }
+    .kpi.coral{ border-left-color:var(--coral); }
+    .kpi.green{ border-left-color:#2e7d32; }
+    .kpi .value{ font-size:2.3em; font-weight:800; color:var(--navy); line-height:1.05; }
+    .kpi .label{ font-size:.88em; color:#555; margin-top:6px; }
+
+    /* Numbered cards */
+    .num-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:20px; margin:22px 0; }
+    .num-card{ background:#f5f8fc; border:1px solid #dce4ef; border-radius:12px; padding:20px 22px 20px 76px; position:relative; }
+    .num-card .n{ position:absolute; left:18px; top:20px; width:42px; height:42px; border-radius:50%; background:var(--gold); color:#fff; font-size:1.2em; font-weight:700; display:flex; align-items:center; justify-content:center; }
+    .num-card h3{ color:var(--navy); margin:0 0 6px; font-size:1.1em; }
+    .num-card p{ font-size:.95em; color:#444; margin:0; }
+
+    .two-col{ display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+    .three-col{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+
+    .box{ background:#f5f8fc; border:1px solid #dce4ef; border-radius:10px; padding:18px 22px; margin:10px 0; }
+    .box h3{ margin-top:0; color:var(--navy); }
+    .rec-box{ background:#e8f5e9; border:2px solid #66bb6a; border-radius:12px; padding:20px 26px; margin:18px 0; }
+    .rec-box h3{ color:#2e7d32; margin-top:0; }
+    .warn-box{ background:#fff3e0; border:2px solid #ffb74d; border-radius:12px; padding:20px 26px; margin:18px 0; }
+    .warn-box h3{ color:#e65100; margin-top:0; }
+    .coral-box{ background:#fbeae5; border:2px solid var(--coral); border-radius:12px; padding:20px 26px; margin:18px 0; }
+    .coral-box h3{ color:var(--coral); margin-top:0; }
+
+    /* Tag chips */
+    .tags{ display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }
+    .tag{ font-size:.78em; font-weight:700; letter-spacing:.5px; padding:5px 11px; border-radius:30px; background:#eef3fa; color:var(--navy); border:1px solid #d6e0ee; }
+    .tag.java{ background:#fff3e0; color:#b35600; border-color:#ffd9a8; }
+    .tag.db{ background:#e8f5e9; color:#2e7d32; border-color:#bfe3c3; }
+    .tag.py{ background:#e7f0fb; color:#1565c0; border-color:#c3d8f2; }
+    .tag.ia{ background:#f3e8fd; color:#7b2cbf; border-color:#e0c8f7; }
+    .tag.rail{ background:#fbeae5; color:var(--coral); border-color:#f1c6ba; }
+    .tag.cloud{ background:#e0f5fb; color:#0277bd; border-color:#bfe6f2; }
+
+    /* Agenda rows (grade do dia) */
+    .agenda-list{ display:flex; flex-direction:column; gap:9px; margin:14px 0; }
+    .agenda-row{ display:grid; grid-template-columns:96px 1fr; align-items:flex-start; gap:18px; background:#f5f8fc; border-left:4px solid var(--navy); padding:12px 18px; border-radius:0 8px 8px 0; }
+    .agenda-row.coffee{ border-left-color:var(--gold); background:#fffaf0; }
+    .agenda-row.lunch{ border-left-color:var(--coral); background:#fbeae5; }
+    .agenda-row.milestone{ border-left-color:#2e7d32; background:#edf7ee; }
+    .agenda-row .time{ color:var(--navy); font-weight:700; font-size:.92em; }
+    .agenda-row .what strong{ display:block; color:var(--navy); font-size:1.02em; margin-bottom:2px; }
+    .agenda-row .what span{ color:#555; font-size:.9em; }
+
+    /* Timeline curveballs */
+    .timeline{ display:grid; grid-template-columns:repeat(3,1fr); gap:0; margin:24px 0; position:relative; }
+    .tl-day{ padding:0 14px; border-left:2px dashed #cdd9ea; }
+    .tl-day:first-child{ border-left:none; }
+    .tl-day h4{ color:var(--navy); font-size:1.05em; margin-bottom:10px; }
+    .tl-event{ font-size:.9em; color:#444; margin-bottom:7px; padding-left:16px; position:relative; }
+    .tl-event::before{ content:"•"; position:absolute; left:0; color:var(--accent); font-weight:700; }
+    .tl-event.bomb{ color:var(--coral); font-weight:600; }
+    .tl-event.bomb::before{ content:"⚠"; color:var(--coral); }
+
+    /* Numeração / logo */
+    .slide-num{ position:absolute; bottom:20px; right:30px; font-size:.78em; color:#aaa; }
+    .slide-cover .slide-num, .slide-section .slide-num{ color:#90caf9; opacity:.55; }
+    .slide-logo-link{ position:absolute; top:64px; right:30px; z-index:10; display:block; line-height:0; }
+    .slide-logo{ height:30px; object-fit:contain; }
+    .slide-section .slide-logo, .slide-cover .slide-logo{ filter:brightness(0) invert(1); opacity:.85; }
+
+    .footnote{ font-size:.82em; color:var(--muted); font-style:italic; margin-top:10px; }
+    a.ref{ color:var(--accent); text-decoration:none; border-bottom:1px dotted var(--accent); }
+
+    /* ============ MODO DOCUMENTO ============ */
+    body.doc .topnav .toolbtn#modeBtn{ background:var(--navy); color:#fff; }
+    body.doc .slide{ min-height:auto; padding:48px 70px; justify-content:flex-start; }
+    body.doc .slide-cover{ min-height:60vh; justify-content:center; }
+    body.doc .slide-section{ min-height:auto; padding:54px 70px; }
+    body.doc .slide-num{ position:static; text-align:right; margin-top:20px; }
+
+    /* ============ PRINT ============ */
+    @media print{
+      .topnav{ display:none !important; }
+      .slide{ min-height:auto; padding:34px 40px; border-bottom:1px solid #ccc; }
+      .slide-num{ display:none; }
+      .slide-logo-link{ top:18px; }
+      body{ font-size:11px; }
+      .slide-cover, .slide-section{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    }
+  </style>
+</head>
+<body class="aula">
+
+<!-- ================= TOP NAV ================= -->
+<nav class="topnav">
+  <div class="brand">
+    <img src="../../img/avatar_genoa.png" alt="Genoa">
+    <span>PÁTIOS FERROVIÁRIOS · AnyLogic</span>
+  </div>
+  <a class="navlink" href="#capa">Início</a>
+  <a class="navlink" href="#visao">Visão</a>
+  <a class="navlink" href="#projeto">Projeto</a>
+  <a class="navlink" href="#dia1">Dia 1</a>
+  <a class="navlink" href="#dia2">Dia 2</a>
+  <a class="navlink" href="#dia3">Dia 3</a>
+  <a class="navlink" href="#materiais">Materiais</a>
+  <a class="navlink" href="#aulas">Aulas</a>
+  <button class="toolbtn" id="modeBtn" onclick="toggleMode()">Modo: Aula</button>
+  <button class="toolbtn ghost" onclick="window.print()">Imprimir</button>
+</nav>
+
+<!-- ================= 1 · CAPA ================= -->
+<div class="slide slide-cover" id="capa">
+  <div class="logos">
+    <img src="../../img/Genoa_logo_branco.png" alt="Genoa">
+    <img src="../../img/anylogic_white.png" alt="AnyLogic">
+  </div>
+  <div class="partner-label">PARTNER · ANYLOGIC BRASIL</div>
+  <div style="height:24px;"></div>
+  <div class="kicker">TREINAMENTO AVANÇADO · 3 DIAS · PRESENCIAL</div>
+  <h1>Pátios Ferroviários no AnyLogic</h1>
+  <h2>Da malha ao código: construindo um terminal graneleiro completo, Rail Library, Java, dados, Python e IA</h2>
+  <div class="meta">
+    Facilitador: <strong style="color:#fff;">Afonso C. Medina</strong> · Genoa<br>
+    Turma fechada · até 6 participantes · 100% presencial na Genoa<br>
+    24h de aula (3 × 8h) · metodologia PBL
+  </div>
+  <div class="slogan">Simulação &amp; Otimização with Soul</div>
+  <div class="slide-num">1</div>
+</div>
+
+<!-- ================= 2 · A JORNADA ================= -->
+<div class="slide" id="visao">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">VISÃO GERAL</div>
+  <h2 class="slide-title">A jornada do curso</h2>
+  <p class="lead">Não é um curso de tópicos soltos. É <strong>um projeto único</strong> que nasce no Dia 1 e é apresentado por você no Dia 3, na nuvem do AnyLogic. Cada bloco entrega uma peça do mesmo terminal graneleiro.</p>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="value">1</div><div class="label">projeto-espinha (PBL): um terminal graneleiro de exportação, do shapefile à nuvem</div></div>
+    <div class="kpi gold"><div class="value">3</div><div class="label">curveballs, mudanças inesperadas injetadas como em projeto real</div></div>
+    <div class="kpi coral"><div class="value">6</div><div class="label">blocos de 4h: cada um fecha uma etapa entregável do modelo</div></div>
+    <div class="kpi green"><div class="value">∞</div><div class="label">commits na nuvem: ao fim de cada bloco, o modelo sobe para o AnyLogic Cloud</div></div>
+  </div>
+  <div class="rec-box">
+    <h3>Promessa do curso</h3>
+    <p>Ao final, você sai com um modelo de pátio ferroviário <strong>publicado e funcional</strong>, e com o repertório de Java, banco de dados, Python e IA para construir o próximo sozinho, sem depender de blocos prontos quando a realidade do projeto exigir código.</p>
+  </div>
+  <div class="slide-num">2</div>
+</div>
+
+<!-- ================= 3 · PÚBLICO & PRÉ-REQUISITOS ================= -->
+<div class="slide" id="publico">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">PARA QUEM É</div>
+  <h2 class="slide-title">Público &amp; pré-requisitos</h2>
+  <div class="two-col">
+    <div>
+      <h3>Perfil da turma</h3>
+      <p>Modeladores que já passaram do básico e atuam em operações ferroviárias de carga, times de empresas como <strong>VLI, Rumo, Vale e MRS</strong>. Pessoas que conhecem a interface do AnyLogic, mas querem dominar o que está <em>embaixo</em> dos blocos: o Java, os dados e a integração.</p>
+      <div class="box">
+        <h3>Pré-requisito formal</h3>
+        <p>Certificação ou domínio equivalente de <strong>AnyLogic nível básico</strong> (criação de agentes, blocos de Process Modeling, experimentos simples).</p>
+      </div>
+    </div>
+    <div>
+      <h3>O que você já deve saber</h3>
+      <ul>
+        <li>Criar e conectar <strong>agent types</strong> e rodar uma simulação.</li>
+        <li>Usar blocos básicos de processo e parâmetros.</li>
+        <li>Noções de lógica de programação (variáveis, condicionais, loops).</li>
+      </ul>
+      <h3>O que <u>não</u> exigimos</h3>
+      <ul>
+        <li>Experiência prévia com a <strong>Rail Library</strong>.</li>
+        <li>Java avançado, SQL ou Python, tudo isso é construído no curso.</li>
+      </ul>
+      <div class="warn-box">
+        <h3>Traga</h3>
+        <p>Notebook com <strong>AnyLogic Professional</strong> instalado, conta no <strong>AnyLogic Cloud</strong> e conta no <strong>GitHub</strong>.</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">3</div>
+</div>
+
+<!-- ================= 4 · O PROJETO ================= -->
+<div class="slide" id="projeto">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">O DESAFIO · ENTREGUE NO DIA 1</div>
+  <h2 class="slide-title">O projeto-espinha: Terminal Graneleiro Porto Norte</h2>
+  <p class="lead">Um briefing fictício, mas realista, entregue na primeira hora. Toda decisão técnica do curso serve a este cliente.</p>
+  <div class="coral-box">
+    <h3>Briefing (cliente fictício)</h3>
+    <p>O <strong>Terminal Graneleiro Porto Norte</strong> recebe trens de grãos vindos do interior, descarrega, estoca em silos e carrega navios. A operação cresceu e o pátio vive engargalado: trens esperam para entrar, locomotivas disputam linhas, o virador de vagões é gargalo. A diretoria quer um <strong>gêmeo digital</strong> para responder: quantos trens/dia o pátio aguenta? Onde investir, em linhas, viradores ou silos?</p>
+  </div>
+  <div class="three-col" style="margin-top:8px;">
+    <div class="box"><h3>Entrada</h3><p>Recebimento de trens carregados, fila de pátio, desacoplamento de locomotiva.</p></div>
+    <div class="box"><h3>Processo</h3><p>Circulação interna, reserva de linhas, virador de vagões, estocagem em silos.</p></div>
+    <div class="box"><h3>Saída</h3><p>Carregamento de navios, expedição de trens vazios, KPIs de throughput.</p></div>
+  </div>
+  <p class="footnote">Malha construída do zero a partir de shapefile/DXF (BIT/DNIT ou BTS). Dados de chegada fornecidos em JSON/CSV, propositalmente "sujos" no Dia 2.</p>
+  <div class="slide-num">4</div>
+</div>
+
+<!-- ================= 5 · METODOLOGIA PBL + CURVEBALLS ================= -->
+<div class="slide" id="metodologia">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">METODOLOGIA</div>
+  <h2 class="slide-title">PBL + os 3 curveballs</h2>
+  <p class="lead">Projetos reais não chegam prontos no escopo. Para treinar isso, o cliente muda de ideia, três vezes, em pontos calculados do curso.</p>
+  <div class="timeline">
+    <div class="tl-day">
+      <h4>Dia 1, Fundação</h4>
+      <div class="tl-event">Briefing entregue, malha construída</div>
+      <div class="tl-event">Agentes e circulação mínima de trens</div>
+      <div class="tl-event bomb">Curveball 1 · Dados reais bagunçados: o "arquivo de chegadas" chega com inconsistências e precisa ser tratado antes de gerar trens</div>
+    </div>
+    <div class="tl-day">
+      <h4>Dia 2, Complexidade</h4>
+      <div class="tl-event">Conflitos, quebras e manutenções</div>
+      <div class="tl-event">Dashboard e estatísticas por código</div>
+      <div class="tl-event bomb">Curveball 2 · Mudança de escopo: o terminal passa a receber um 2º produto / nova ferrovia, refatorar estrutura de dados e malha</div>
+    </div>
+    <div class="tl-day">
+      <h4>Dia 3, Entrega</h4>
+      <div class="tl-event">Codificação avançada, Python/IA</div>
+      <div class="tl-event bomb">Curveball 3 · Meta de desempenho: o modelo ficou lento; é preciso otimizar o código para rodar o Parameter Variation a tempo</div>
+      <div class="tl-event milestone" style="color:#2e7d32;font-weight:600;">Apresentação final na nuvem</div>
+    </div>
+  </div>
+  <p class="footnote">Os curveballs não são pegadinhas: cada um abre um tema técnico do dia (limpeza de dados, estruturas de dados/refatoração, performance de código).</p>
+  <div class="slide-num">5</div>
+</div>
+
+<!-- ================= 6 · OBJETIVOS CHA ================= -->
+<div class="slide" id="objetivos">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">OBJETIVOS DE APRENDIZAGEM</div>
+  <h2 class="slide-title">Conteúdo · Habilidade · Atitude</h2>
+  <div class="three-col">
+    <div class="box" style="border-top:5px solid var(--navy);">
+      <h3>Conteúdo (saber)</h3>
+      <ul>
+        <li>Blocos construtores da Rail Library do AnyLogic.</li>
+        <li>Estruturação de projetos complexos.</li>
+        <li>Estruturas de dados do Java (Collections).</li>
+        <li>Quando usar bloco e quando usar código.</li>
+      </ul>
+    </div>
+    <div class="box" style="border-top:5px solid var(--gold);">
+      <h3>Habilidade (fazer)</h3>
+      <ul>
+        <li>Usar os blocos da Rail Library em projetos próprios.</li>
+        <li>Importar CAD/shapefile e converter para track.</li>
+        <li>Construir malhas por código.</li>
+        <li>Escolher a estrutura de dados certa em cada etapa.</li>
+        <li>Integrar Python e bibliotecas Java; publicar na nuvem.</li>
+      </ul>
+    </div>
+    <div class="box" style="border-top:5px solid var(--coral);">
+      <h3>Atitude (ser)</h3>
+      <ul>
+        <li>Reconhecer o valor da simulação de agentes em pátios.</li>
+        <li>Encarar mudança de escopo como parte do ofício.</li>
+        <li>Valorizar código limpo e desempenho.</li>
+        <li>Defender resultados perante stakeholders.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-num">6</div>
+</div>
+
+<!-- ================= 7 · MAPA DE COMPETÊNCIAS ================= -->
+<div class="slide" id="mapa">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">MAPA TÉCNICO</div>
+  <h2 class="slide-title">As 6 trilhas técnicas, e onde elas aparecem</h2>
+  <table>
+    <tr><th>Trilha</th><th>O que cobrimos</th><th>Onde</th></tr>
+    <tr><td><span class="tag rail">RAIL LIBRARY</span></td><td>Train/RailCar Type, Train Source/Dispose/MoveTo/Couple/Decouple/Enter/Exit, RailwayTrack, Switch, PositionOnTrack, reserva e prevenção de colisões</td><td>Dia 1–2</td></tr>
+    <tr><td><span class="tag java">JAVA</span></td><td>Collections (List, Map, Set, Queue), <code>instanceof</code>, classes Helper e <code>Stat</code>, criar e importar biblioteca Java (.jar)</td><td>Dia 1–3</td></tr>
+    <tr><td><span class="tag db">DADOS / BD</span></td><td>Banco de dados interno, Create Trains from Database, JSON, importação e limpeza de dados externos</td><td>Dia 1–2</td></tr>
+    <tr><td><span class="tag py">PYTHON</span></td><td>Integração AnyLogic ↔ Python (Pypeline/biblioteca Java), análise externa de resultados</td><td>Dia 3</td></tr>
+    <tr><td><span class="tag ia">IA</span></td><td>Integração com IA, onde ajuda no projeto de pátios, assistentes e otimização</td><td>Dia 3</td></tr>
+    <tr><td><span class="tag cloud">NUVEM &amp; GIT</span></td><td>Git no AnyLogic, AnyLogic Cloud, publicação ao fim de cada bloco</td><td>Todos os dias</td></tr>
+  </table>
+  <p class="footnote">Referência da biblioteca: <a class="ref" href="https://anylogic.help/library-reference-guides/rail-library/index.html" target="_blank">anylogic.help · Rail Library</a></p>
+  <div class="slide-num">7</div>
+</div>
+
+<!-- ================= 8 · SECTION DIA 1 ================= -->
+<div class="slide slide-section" id="dia1">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="block-num">DIA 1</div>
+  <h1>Fundação: malha e circulação</h1>
+  <p>Do CAD/shapefile à primeira circulação de trens. Ao fim do dia, o terminal já gera, transfere e elimina trens, e está na nuvem.</p>
+  <div class="day-meta">
+    <span class="pill">4h manhã + almoço + 4h tarde</span>
+    <span class="pill">2 coffee breaks</span>
+    <span class="pill">Curveball 1: dados bagunçados</span>
+  </div>
+  <div class="slide-num">8</div>
+</div>
+
+<!-- ================= 9 · DIA 1 GRADE ================= -->
+<div class="slide">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">DIA 1 · GRADE</div>
+  <h2 class="slide-title">Manhã, Introdução, Git e a malha</h2>
+  <div class="agenda-list">
+    <div class="agenda-row"><div class="time">09:00</div><div class="what"><strong>Abertura &amp; o projeto</strong><span>Apresentações, objetivo do curso, briefing do Terminal Porto Norte, como será a entrega final</span></div></div>
+    <div class="agenda-row"><div class="time">09:40</div><div class="what"><strong>Planejando um projeto de simulação</strong><span>Etapas, modelagem conceitual e análise de dados, armadilhas &amp; atalhos</span></div></div>
+    <div class="agenda-row coffee"><div class="time">10:45</div><div class="what"><strong>☕ Coffee break</strong></div></div>
+    <div class="agenda-row"><div class="time">11:00</div><div class="what"><strong>Git no AnyLogic</strong><span>Todo o material no GitHub; cada aluno cria/usa sua conta e clona o repositório do curso</span></div></div>
+    <div class="agenda-row"><div class="time">11:30</div><div class="what"><strong>Construindo a malha</strong><span>Importar CAD (layers), shapefile direto do mapa, conversão para track, primeira publicação na nuvem</span></div></div>
+    <div class="agenda-row lunch"><div class="time">13:00</div><div class="what"><strong>🍽 Almoço</strong></div></div>
+  </div>
+  <div class="tags"><span class="tag rail">RAIL LIBRARY</span><span class="tag cloud">NUVEM &amp; GIT</span><span class="tag db">DADOS</span></div>
+  <div class="slide-num">9</div>
+</div>
+
+<!-- ================= 10 · DIA 1 TARDE ================= -->
+<div class="slide">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">DIA 1 · GRADE</div>
+  <h2 class="slide-title">Tarde, Agentes e circulação (estilo Hump Yard)</h2>
+  <div class="agenda-list">
+    <div class="agenda-row"><div class="time">14:00</div><div class="what"><strong>Locomotiva e vagões</strong><span>Train Type, Rail Car Type, animação do vagão</span></div></div>
+    <div class="agenda-row"><div class="time">14:40</div><div class="what"><strong>Blocos básicos</strong><span>Train Source, Dispose, MoveTo, Couple, Decouple, Enter/Exit, gerar chegada e atender (desacoplar loco → pátio de locomotivas)</span></div></div>
+    <div class="agenda-row coffee"><div class="time">15:45</div><div class="what"><strong>☕ Coffee break</strong></div></div>
+    <div class="agenda-row"><div class="time">16:00</div><div class="what"><strong>Circulação &amp; prevenção de colisões</strong><span>RailwayTrack, Switch, PositionOnTrack, <code>instanceof</code>; reserva de linha (ResourcePool vs. reserva nativa)</span></div></div>
+    <div class="agenda-row milestone"><div class="time">17:15</div><div class="what"><strong>✓ Entregável do dia + Curveball 1</strong><span>Trens gerados, transferidos e eliminados. Chega o "arquivo de chegadas" sujo, primeiro contato com tratamento de dados. Push para a nuvem.</span></div></div>
+  </div>
+  <div class="tags"><span class="tag rail">RAIL LIBRARY</span><span class="tag java">JAVA</span><span class="tag db">DADOS</span><span class="tag cloud">NUVEM</span></div>
+  <div class="slide-num">10</div>
+</div>
+
+<!-- ================= 11 · SECTION DIA 2 ================= -->
+<div class="slide slide-section" id="dia2">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="block-num">DIA 2</div>
+  <h1>Complexidade: conflitos, dados e dashboard</h1>
+  <p>O dia do código. Pouco bloco novo, muito Java: quebras, manutenções, estruturas de dados, estatísticas e visualização, tudo programado.</p>
+  <div class="day-meta">
+    <span class="pill">4h manhã + almoço + 4h tarde</span>
+    <span class="pill">2 coffee breaks</span>
+    <span class="pill">Curveball 2: mudança de escopo</span>
+  </div>
+  <div class="slide-num">11</div>
+</div>
+
+<!-- ================= 12 · DIA 2 GRADE ================= -->
+<div class="slide">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">DIA 2 · GRADE</div>
+  <h2 class="slide-title">Manhã, Conflitos, quebras e dados</h2>
+  <div class="agenda-list">
+    <div class="agenda-row"><div class="time">09:00</div><div class="what"><strong>Conflitos, quebras e manutenções</strong><span>Inserir falhas e bloqueio de linhas; lógica de desvio com reserva</span></div></div>
+    <div class="agenda-row"><div class="time">10:00</div><div class="what"><strong>Collections do Java</strong><span>List, Map, Set, Queue, qual estrutura para qual etapa do modelo</span></div></div>
+    <div class="agenda-row coffee"><div class="time">10:45</div><div class="what"><strong>☕ Coffee break</strong></div></div>
+    <div class="agenda-row"><div class="time">11:00</div><div class="what"><strong>Dados externos: banco e JSON</strong><span>Banco interno, Create Trains from Database, importar JSON; tratar o arquivo sujo do Curveball 1</span></div></div>
+    <div class="agenda-row milestone"><div class="time">12:15</div><div class="what"><strong>⚠ Curveball 2 · Mudança de escopo</strong><span>O cliente anuncia um 2º produto / nova ferrovia, repensar estrutura de dados e malha</span></div></div>
+    <div class="agenda-row lunch"><div class="time">13:00</div><div class="what"><strong>🍽 Almoço</strong></div></div>
+  </div>
+  <div class="tags"><span class="tag rail">RAIL LIBRARY</span><span class="tag java">JAVA</span><span class="tag db">DADOS / BD</span></div>
+  <div class="slide-num">12</div>
+</div>
+
+<!-- ================= 13 · DIA 2 TARDE ================= -->
+<div class="slide">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">DIA 2 · GRADE</div>
+  <h2 class="slide-title">Tarde, Dashboard, Stat e biblioteca Java</h2>
+  <div class="agenda-list">
+    <div class="agenda-row"><div class="time">14:00</div><div class="what"><strong>Dashboard por código</strong><span>Interface de entrada, gráficos e tabelas gerados por código (não arrastados)</span></div></div>
+    <div class="agenda-row"><div class="time">14:50</div><div class="what"><strong>Classe Stat &amp; orientação a objetos</strong><span>Usar a classe Stat do repositório; ensinar classes/Helper; Parameter Variation usando a Stat, do zero</span></div></div>
+    <div class="agenda-row coffee"><div class="time">15:45</div><div class="what"><strong>☕ Coffee break</strong></div></div>
+    <div class="agenda-row"><div class="time">16:00</div><div class="what"><strong>Criar uma biblioteca Java</strong><span>Agente "relógio": usar → empacotar como biblioteca (.jar) → importar de volta no modelo</span></div></div>
+    <div class="agenda-row milestone"><div class="time">17:15</div><div class="what"><strong>✓ 3D + entregável + nuvem</strong><span>"Casinhas" 3D (estações/silos), virador de vagões por código, elementos gráficos externos. Push para a nuvem.</span></div></div>
+  </div>
+  <div class="tags"><span class="tag java">JAVA</span><span class="tag db">DADOS</span><span class="tag cloud">NUVEM</span></div>
+  <div class="slide-num">13</div>
+</div>
+
+<!-- ================= 14 · SECTION DIA 3 ================= -->
+<div class="slide slide-section" id="dia3">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="block-num">DIA 3</div>
+  <h1>Entrega: Python, IA e apresentação</h1>
+  <p>Fechar tudo com sensação de dever cumprido. Codificação avançada, integração com Python e IA, e a apresentação do projeto na nuvem, feita pelos alunos.</p>
+  <div class="day-meta">
+    <span class="pill">4h manhã + almoço + 4h tarde</span>
+    <span class="pill">2 coffee breaks</span>
+    <span class="pill">Curveball 3: desempenho</span>
+  </div>
+  <div class="slide-num">14</div>
+</div>
+
+<!-- ================= 15 · DIA 3 GRADE ================= -->
+<div class="slide">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">DIA 3 · GRADE</div>
+  <h2 class="slide-title">Manhã, Codificação avançada, Python &amp; IA</h2>
+  <div class="agenda-list">
+    <div class="agenda-row"><div class="time">09:00</div><div class="what"><strong>Codificação avançada &amp; desempenho</strong><span>Ler o próprio código em busca de gargalos computacionais</span></div></div>
+    <div class="agenda-row milestone"><div class="time">09:30</div><div class="what"><strong>⚠ Curveball 3 · Meta de desempenho</strong><span>O modelo ficou lento; refatorar (collections, lógica) para o Parameter Variation rodar a tempo</span></div></div>
+    <div class="agenda-row coffee"><div class="time">10:45</div><div class="what"><strong>☕ Coffee break</strong></div></div>
+    <div class="agenda-row"><div class="time">11:00</div><div class="what"><strong>Integração com Python &amp; IA</strong><span>AnyLogic ↔ Python, análise externa de resultados, onde a IA ajuda no projeto de pátios</span></div></div>
+    <div class="agenda-row"><div class="time">12:15</div><div class="what"><strong>Preparar a entrega</strong><span>Publicar versão final na nuvem; organizar a narrativa de resultados</span></div></div>
+    <div class="agenda-row lunch"><div class="time">13:00</div><div class="what"><strong>🍽 Almoço</strong></div></div>
+  </div>
+  <div class="tags"><span class="tag py">PYTHON</span><span class="tag ia">IA</span><span class="tag java">JAVA</span><span class="tag cloud">NUVEM</span></div>
+  <div class="slide-num">15</div>
+</div>
+
+<!-- ================= 16 · DIA 3 TARDE ================= -->
+<div class="slide">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">DIA 3 · GRADE</div>
+  <h2 class="slide-title">Tarde, Apresentação final na nuvem</h2>
+  <div class="agenda-list">
+    <div class="agenda-row"><div class="time">14:00</div><div class="what"><strong>Sprint final de polimento</strong><span>Ajustes, KPIs, animação 3D; ensaio rápido das apresentações</span></div></div>
+    <div class="agenda-row coffee"><div class="time">15:30</div><div class="what"><strong>☕ Coffee break</strong></div></div>
+    <div class="agenda-row milestone"><div class="time">15:45</div><div class="what"><strong>★ Apresentação dos projetos</strong><span>Cada participante apresenta seu Terminal Porto Norte rodando na nuvem e suas recomendações ao "cliente"</span></div></div>
+    <div class="agenda-row"><div class="time">17:15</div><div class="what"><strong>Discussão, dúvidas e encerramento</strong><span>O que cada um faria diferente, próximos passos, certificação</span></div></div>
+  </div>
+  <div class="tags"><span class="tag cloud">NUVEM</span><span class="tag ia">IA</span></div>
+  <div class="slide-num">16</div>
+</div>
+
+<!-- ================= 17 · A NUVEM EM CADA ETAPA ================= -->
+<div class="slide" id="nuvem">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">FIO CONDUTOR</div>
+  <h2 class="slide-title">A nuvem em cada etapa</h2>
+  <p class="lead">"Cloud" aparece ao fim de todo bloco no esboço, viramos isso em ritual: cada entregável sobe para o AnyLogic Cloud, criando um histórico versionado do mesmo modelo evoluindo.</p>
+  <div class="num-grid">
+    <div class="num-card"><div class="n">1</div><h3>Versão "malha"</h3><p>Fim do Dia 1 manhã, pátio importado e convertido para track.</p></div>
+    <div class="num-card"><div class="n">2</div><h3>Versão "circulação"</h3><p>Fim do Dia 1, trens gerados, transferidos e eliminados.</p></div>
+    <div class="num-card"><div class="n">3</div><h3>Versão "dashboard"</h3><p>Fim do Dia 2, estatísticas, 3D e biblioteca Java.</p></div>
+    <div class="num-card"><div class="n">4</div><h3>Versão "final"</h3><p>Dia 3, otimizada, integrada e pronta para a apresentação.</p></div>
+  </div>
+  <p class="footnote">Git no AnyLogic + AnyLogic Cloud. A troca de arquivos entre facilitador e turma é via GitHub.</p>
+  <div class="slide-num">17</div>
+</div>
+
+<!-- ================= 18 · ENTREGÁVEIS & AVALIAÇÃO ================= -->
+<div class="slide" id="entregaveis">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">O QUE SAI DAQUI</div>
+  <h2 class="slide-title">Entregáveis &amp; avaliação</h2>
+  <div class="two-col">
+    <div>
+      <h3>Cada participante entrega</h3>
+      <ul>
+        <li>Modelo do Terminal Porto Norte <strong>publicado na nuvem</strong>.</li>
+        <li>Repositório Git com o histórico do projeto.</li>
+        <li>Apresentação final de resultados e recomendações.</li>
+      </ul>
+      <div class="rec-box">
+        <h3>Critério de "dever cumprido"</h3>
+        <p>O modelo roda na nuvem, responde à pergunta do cliente (capacidade do pátio) e absorveu os 3 curveballs sem quebrar.</p>
+      </div>
+    </div>
+    <div>
+      <h3>Avaliação (PBL)</h3>
+      <table>
+        <tr><th>Dimensão</th><th>Evidência</th></tr>
+        <tr><td>Conteúdo</td><td>Uso correto da Rail Library e das estruturas de dados</td></tr>
+        <tr><td>Habilidade</td><td>Malha por código, integração, modelo na nuvem</td></tr>
+        <tr><td>Atitude</td><td>Resposta aos curveballs e clareza na apresentação</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="slide-num">18</div>
+</div>
+
+<!-- ================= 19 · MATERIAIS & ESTRUTURA ================= -->
+<div class="slide" id="materiais">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">MATERIAIS</div>
+  <h2 class="slide-title">Estrutura do material &amp; fontes</h2>
+  <div class="two-col">
+    <div>
+      <h3>Diretório do workshop (proposta)</h3>
+      <div class="box" style="font-family:Consolas,Monaco,monospace; font-size:.86em; line-height:1.7;">
+        ferrovias/<br>
+        ├── README.md<br>
+        ├── CLAUDE.md<br>
+        ├── pt_br/ &nbsp;<span style="color:var(--muted)">← slides, roteiro</span><br>
+        │&nbsp;&nbsp;&nbsp;└── estrutura_curso.html<br>
+        ├── projeto/ <span style="color:var(--muted)">← briefing, dados JSON/CSV, shapefile/DXF</span><br>
+        ├── codigo/ <span style="color:var(--muted)">← classe Stat, Helper, lib Java</span><br>
+        └── bib/ <span style="color:var(--muted)">← PDFs e referências</span>
+      </div>
+    </div>
+    <div>
+      <h3>Fontes de referência</h3>
+      <ul>
+        <li><a class="ref" href="https://anylogic.help/library-reference-guides/rail-library/index.html" target="_blank">Rail Library, guia de referência</a></li>
+        <li><a class="ref" href="https://anylogic.help/markup/converting-shapefiles.html" target="_blank">Conversão de shapefiles → markup</a></li>
+        <li>Modelos AnyLogic: Hump Yard, Classification Yard, Grain Terminal, Train Unloading, Level Junction, Railway Station</li>
+        <li>Exemplos: Create Trains from Database, Railway Track Reservation, Create Rail Yard by Code</li>
+        <li>Malhas reais: <a class="ref" href="https://www.gov.br/transportes/pt-br/assuntos/dados-de-transportes/bit/bit-mapas" target="_blank">BIT/DNIT</a> · <a class="ref" href="https://www.bts.gov/newsroom/rail-network-spatial-dataset" target="_blank">BTS Rail Network</a></li>
+        <li>Cases Genoa: simulador-integrado-sudeste, rumo-malha-sul</li>
+      </ul>
+    </div>
+  </div>
+  <p class="footnote">Bibliografia inicial já na pasta: <em>9-rails-and-trains.pdf</em> (bib/).</p>
+  <div class="slide-num">19</div>
+</div>
+
+<!-- ================= 20 · AULAS & MATERIAIS (LINKS) ================= -->
+<div class="slide" id="aulas">
+  <a href="https://genoa.com.br" target="_blank" rel="noopener" class="slide-logo-link"><img class="slide-logo" src="../../img/logo_genoa_vetor.svg" alt="Genoa"></a>
+  <div class="kicker">ÍNDICE CLICÁVEL</div>
+  <h2 class="slide-title">Aulas e materiais do curso</h2>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;">
+    <div class="box"><h3>Dia 1 · Fundação</h3>
+      <ul style="list-style:none;padding-left:0;">
+        <li>→ <a href="aula_planejando_projeto.html">Estruturando o projeto</a></li>
+        <li>→ <a href="aula_github.html">GitHub e versões</a></li>
+        <li>→ <a href="aula_construindo_malha.html">Construindo a malha</a></li>
+        <li>→ <a href="aula_logica_operacao.html">Lógica de operação</a></li>
+      </ul>
+    </div>
+    <div class="box"><h3>Dia 2 · Complexidade</h3>
+      <ul style="list-style:none;padding-left:0;">
+        <li>→ <a href="aula_java.html">Java para AnyLogic</a></li>
+        <li>→ <a href="aula_collections.html">Estruturas de dados</a></li>
+        <li>→ <a href="aula_conflitos_quebras.html">Conflitos e quebras</a></li>
+        <li>→ <a href="aula_dados.html">Dados e inputFit</a></li>
+        <li>→ <a href="aula_dashboard_stat.html">Dashboard e Stat</a></li>
+        <li>→ <a href="aula_biblioteca_java_3d.html">Biblioteca Java e 3D</a></li>
+      </ul>
+    </div>
+    <div class="box"><h3>Dia 3 · Entrega</h3>
+      <ul style="list-style:none;padding-left:0;">
+        <li>→ <a href="aula_desempenho.html">Codificação e desempenho</a></li>
+        <li>→ <a href="aula_python_ia.html">Python e IA</a></li>
+        <li>→ <a href="aula_apresentacao_final.html">Apresentação final</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="box" style="margin-top:14px;"><h3>Materiais e pastas</h3>
+    <p style="font-size:.95em;">
+      <a href="mapa_do_curso.html"><strong>Mapa do curso (aluno)</strong></a> ·
+      <a href="folha_exercicios.html">Folha de exercícios (3 dias)</a> ·
+      <a href="../README.md">README</a> ·
+      <a href="../exercicios_dia1.md">Guia de exercícios</a> ·
+      <a href="../projeto/modelos_base/">Modelos-base (.alp)</a> ·
+      <a href="../projeto/inputfit/">inputFit</a> ·
+      <a href="../projeto/cad_fonte/">CAD/DXF</a> ·
+      <a href="../mapa_rail_library.md">Mapa Rail Library</a>
+    </p>
+  </div>
+  <div class="slide-num">20</div>
+</div>
+
+<!-- ================= 21 · ENCERRAMENTO ================= -->
+<div class="slide slide-cover" id="fim">
+  <div class="kicker">PRÓXIMO PASSO</div>
+  <h1>Pronto para detalhar?</h1>
+  <h2>Esta é a espinha do curso. A partir dela, abrimos cada bloco em slides de aula, escrevemos o briefing completo do cliente, montamos os dados "sujos" e o roteiro do facilitador.</h2>
+  <div class="logos" style="margin-top:10px;">
+    <img src="../../img/Genoa_logo_branco.png" alt="Genoa">
+    <img src="../../img/anylogic_white.png" alt="AnyLogic">
+  </div>
+  <div class="slogan">Simulação &amp; Otimização with Soul</div>
+  <div class="slide-num">21</div>
+</div>
+
+<script>
+  function toggleMode(){
+    var b = document.body;
+    var btn = document.getElementById('modeBtn');
+    if(b.classList.contains('aula')){
+      b.classList.remove('aula'); b.classList.add('doc');
+      btn.textContent = 'Modo: Documento';
+    } else {
+      b.classList.remove('doc'); b.classList.add('aula');
+      btn.textContent = 'Modo: Aula';
+    }
+  }
+  // realça o link da seção visível
+  var sections = Array.from(document.querySelectorAll('.slide[id]'));
+  var links = Array.from(document.querySelectorAll('.topnav a.navlink'));
+  function onScroll(){
+    var pos = window.scrollY + 120;
+    var current = sections[0];
+    for(var i=0;i<sections.length;i++){ if(sections[i].offsetTop <= pos) current = sections[i]; }
+    links.forEach(function(l){
+      l.style.background = (l.getAttribute('href') === '#'+current.id) ? 'rgba(255,255,255,.18)' : 'transparent';
+    });
+  }
+  window.addEventListener('scroll', onScroll); onScroll();
+</script>
+</body>
+</html>
